@@ -63,8 +63,8 @@ describe("case study pipeline", () => {
     const steps = screen.getByRole("region", { name: dict.fa.projects.howItWorks });
     expect(steps).toHaveTextContent("۰۱");
     expect(steps).not.toHaveTextContent("01");
-    expect(container).toHaveTextContent("۲۰۲۵");
-    expect(container).not.toHaveTextContent("2025");
+    expect(container).toHaveTextContent("۲۰۲۶");
+    expect(container).not.toHaveTextContent("2026");
   });
 
   it("the sideways-scrolling steps can be reached from the keyboard", () => {

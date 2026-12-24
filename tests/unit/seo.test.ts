@@ -6,7 +6,7 @@ import { dict } from "@/lib/dictionary";
 import { LOCALES } from "@/lib/locale";
 import { pageCopy } from "@/lib/page-copy";
 import { projects } from "@/lib/projects";
-import { absoluteUrl, homeJsonLd, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, homeJsonLd, pageMetadata, searchSnippet } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 const copy = { title: "ScrapeGPT", description: "An LLM-assisted scraper." };
@@ -61,9 +61,8 @@ describe("pageMetadata", () => {
   });
 
   it("names him and his one title on the home page, in both languages", () => {
-    expect(pageCopy.en.home.title).toBe("Sina Amareh, Backend & AI Engineer");
-    expect(pageCopy.fa.home.title).toBe("سینا آماره، مهندس بک‌اند و AI");
-    expect(pageCopy.fa.home.title).toContain(dict.fa.hero.role);
+    expect(pageCopy.en.home.title).toBe("Sina Amareh — Backend & AI Engineer");
+    expect(pageCopy.fa.home.title).toBe("سینا آماره — مهندس بک‌اند و AI");
   });
 
   it("never says PremShop is still getting ready: it is launched", () => {
@@ -79,9 +78,12 @@ describe("pageMetadata", () => {
         pageCopy[lang].home.description,
         pageCopy[lang].projects.description,
         pageCopy[lang].privacy.meta,
-        ...projects.map((p) => (lang === "fa" ? p.summaryFa : p.summary)),
+        ...projects.map((p) => searchSnippet(lang === "fa" ? p.summaryFa : p.summary)),
       ];
-      for (const text of texts) expect(text.length, text).toBeLessThanOrEqual(160);
+      for (const text of texts) {
+        expect(text.length, text).toBeLessThanOrEqual(160);
+        expect(text).toMatch(/[.؟]$/); // whole sentences, never cut
+      }
     }
   });
 });
@@ -163,7 +165,7 @@ describe("home page structured data", () => {
         "@id": `${origin}/#person`,
         name: "Sina Amareh",
         alternateName: ["Sina Amare", "سینا آماره"],
-        jobTitle: dict[lang].hero.role,
+        jobTitle: site.role,
         sameAs: [
           "https://github.com/Sina-Amare",
           "https://www.linkedin.com/in/sina-amare-909987286/",
@@ -178,7 +180,9 @@ describe("home page structured data", () => {
       knowsAbout: string[];
       image: string;
     };
-    const shown = JSON.stringify([dict.en.about, dict.en.hero]);
+    const shown =
+      JSON.stringify([dict.en, pageCopy.en.home]) +
+      readFileSync("components/home/about.tsx", "utf8");
     for (const claim of [
       ...person.knowsAbout,
       person.alumniOf!.name,

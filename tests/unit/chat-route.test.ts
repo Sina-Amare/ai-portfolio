@@ -852,7 +852,7 @@ describe("POST /api/chat", () => {
     });
 
     it("answers from keyword matches through the normal ladder, flagged in the log", async () => {
-      const chip = ui.fa.suggestions[1]; // "PremShop چیه؟"
+      const chip = ui.fa.suggestions[0]; // "PremShop چیه؟"
       const { text, raw } = await callChat({ messages: [userMessage(chip)], lang: "fa" });
       expect(text).toContain("Sina built");
       expect(raw).toContain("data-sources");

@@ -27,4 +27,4 @@ Sina's university studies: he is pursuing an M.Sc. in Software Engineering at Is
 Sina placed 2nd in a team Python programming competition at the University of Guilan (2023). He speaks English at a professional working proficiency and Persian as his native language.
 
 ## Contact
-You can reach Sina by email at sinaamareh0263@gmail.com. His GitHub is github.com/Sina-Amare and his LinkedIn is linkedin.com/in/sina-amare-909987286. His portfolio is sinaamareh.ir, his résumé is at sinaamareh.ir/resume.pdf, and his shop is premshop.ir.
+You can reach Sina by email at sinaamareh0263@gmail.com. His GitHub is github.com/Sina-Amare and his LinkedIn is linkedin.com/in/sina-amare-909987286. His portfolio is sinaamareh.ir, his résumé is at sinaamareh.ir/resume.pdf (Persian version: sinaamareh.ir/resume-fa.pdf), and his shop is premshop.ir.

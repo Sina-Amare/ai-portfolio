@@ -917,6 +917,12 @@
     },
     {
       "q": "تجربهٔ ساخت AI agent و MCP server داری؟"
+    },
+    {
+      "q": "What did your AI agents do at work?"
+    },
+    {
+      "q": "ایجنت‌هایی که سر کار ساختی چی‌کار می‌کنن؟"
     }
   ],
   "outOfScope": [

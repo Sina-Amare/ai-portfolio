@@ -19,7 +19,7 @@ Sina does AI training and evaluation through Mercor, on contract and remotely, s
 Mercor is a company in San Francisco, California, USA, that connects experts with companies building AI models, for work such as testing models and writing reference answers and scoring rubrics. Sina works with Mercor remotely from Tehran, on contract.
 
 ## Is Sina's Mercor work full time?
-No. It is contract work, next to his own business, PremShop. So he has time for new backend and AI projects and roles.
+No. It is contract work, alongside his own business, PremShop, and it leaves him time for new backend and AI projects and roles.
 
 ## Does Sina have experience evaluating or red-teaming LLMs?
 Yes, it is part of his current work. Through Mercor he writes challenging questions that show where leading AI models make mistakes, in areas such as web research and complex reasoning, together with the reference answers and grading criteria. He uses the same thinking in his own projects: in RubricEval the model grades each criterion and plain code makes the final decision, and this site's assistant is tested with a large set of tricky messages, such as prompt injection and false claims.
@@ -82,7 +82,7 @@ PostgreSQL is his main database, and he uses Redis for caching and queues. In Pr
 Sina used Docker to package the services of the food delivery platform at Arnikup, and to run his two workplace agents on a schedule. In PremShop every code change builds the production Docker image and rehearses a deploy, a rollback and a restore on a test machine. Aigram and RubricEval run with Docker Compose.
 
 ## Tell me about a hard problem Sina solved.
-At Dekamond the AI features of Kaleri.ai cost too much to run. Sina cut those costs by about 70% with model routing, caching and prompt optimization. In PremShop the hard part was trust: people pay first and get their account afterwards, so he designed the checkout, the encrypted delivery and the refunds to protect the buyer's money and private details. For example, when two people buy the last item at the same moment, only one order goes through and the other buyer keeps their cart.
+At Dekamond the AI features of Kaleri.ai cost too much to run. Sina cut those costs by about 70% with model routing, caching and prompt optimization. In PremShop the hard part was trust: people pay first and get their account afterwards, so he designed the checkout, the encrypted delivery and the refunds to protect the buyer's money and private details.
 
 ## What projects has Sina built?
 Sina's public projects are PremShop (his own online shop, live at premshop.ir), For You (an encrypted love letter that plays like a short film), Site Assistant (this site and the assistant on it), ScrapeGPT (an AI-assisted web scraper), RubricEval (AI code evaluation where plain code makes the final decision), Aigram (an AI messenger on your own Telegram account), PromptAmp (a browser extension that turns a rough draft into a clear prompt) and Pooya Workshop (a website and admin panel for a cabinet maker). At work he also built two private agent systems: the Business Intelligence Agents, which analyze the data of every department, and the Social Research Agent, which turns daily posts on X into a short brief.
@@ -175,7 +175,7 @@ PremShop: an online shop he took from zero to launched, live at premshop.ir, and
 Yes. He taught English and Konkur (university entrance exam) students, which sharpened how he explains technical ideas and works with people.
 
 ## Can I see Sina's code or résumé?
-Yes. His code is public on GitHub at github.com/Sina-Amare, and his résumé can be downloaded from this site at sinaamareh.ir/resume.pdf. ScrapeGPT, Aigram, RubricEval, PromptAmp and For You are open source under the MIT licence.
+Yes. His code is public on GitHub at github.com/Sina-Amare, and his résumé can be downloaded from this site: in English at sinaamareh.ir/resume.pdf and in Persian at sinaamareh.ir/resume-fa.pdf. ScrapeGPT, Aigram, RubricEval, PromptAmp and For You are open source under the MIT licence.
 
 ## How is Sina's English?
 Professional working proficiency. He is comfortable interviewing, working and writing in English every day. Persian is his native language.

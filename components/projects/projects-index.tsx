@@ -41,7 +41,11 @@ export function ProjectsIndex() {
                   p.span === "full" && "sm:col-span-2 lg:col-span-3",
                 )}
               >
-                {p.span === "full" ? <SpotlightCard project={p} /> : <ProjectCard project={p} />}
+                {p.span === "full" ? (
+                  <SpotlightCard project={p} eager />
+                ) : (
+                  <ProjectCard project={p} />
+                )}
               </RevealItem>
             ))}
 

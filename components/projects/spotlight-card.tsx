@@ -9,14 +9,14 @@ import { ButtonLink } from "@/components/ui/button";
 import { Showreel } from "@/components/projects/showreel";
 
 /** The full-width card for a project people can open today: moving screens beside the story. */
-export function SpotlightCard({ project }: { project: Project }) {
+export function SpotlightCard({ project, eager }: { project: Project; eager?: boolean }) {
   const { locale, t, path } = useLocale();
   const fa = locale === "fa";
   const address = project.live!.replace("https://", "");
   return (
     <article className="glass hover:border-border-strong grid overflow-hidden rounded-[var(--radius-card)] transition-colors duration-200 lg:grid-cols-[1.4fr_1fr]">
       <div className="border-border min-w-0 border-b lg:border-e lg:border-b-0">
-        <Showreel items={project.media!.slice(0, 4)} address={address} />
+        <Showreel items={project.media!.slice(0, 5)} address={address} eager={eager} />
       </div>
       <div className="flex flex-col p-6 sm:p-8">
         <div className="eyebrow">{digits(project.year, locale)}</div>

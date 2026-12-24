@@ -112,10 +112,9 @@ export const workProjects: WorkProject[] = [
     stack: ["Python", "LangGraph", "LLM", "Docker"],
     en: {
       name: "Social Research Agent",
-      tagline:
-        "Sums up the day's social media posts that matter to a team, with a link to every source.",
+      tagline: "An AI agent that follows a team's topics on X and reports back every day",
       summary:
-        "An AI agent that reads the day's posts on X and writes a short brief with a link to each source. It also answers one-off questions. A private workplace project.",
+        "Every day it searches X for the topics, people and communities a team cares about, filters out the noise, and writes a short brief with a link to every source. It can also research a specific question on demand.",
       problem:
         "A team had to keep up with several fast-moving subjects on X (Twitter), across topic categories, specific people, communities and trends. That meant running the same searches by hand every day, reading a lot of noise and still missing posts that mattered. Focused questions, such as what a group of accounts was saying about a topic, took even longer.",
       role: "I designed and built it end to end: the workflow in LangGraph (a library for multi-step AI agents), the code that collects and filters posts, the prompts, and the scheduled Docker job that produces the daily brief.",
@@ -153,10 +152,9 @@ export const workProjects: WorkProject[] = [
     },
     fa: {
       name: "ایجنت رصد شبکه‌های اجتماعی",
-      tagline:
-        "هر روز پست‌هایی از شبکه‌های اجتماعی رو که به کار تیم میاد خلاصه می‌کنه، با لینک منبع هر کدوم.",
+      tagline: "ایجنتی که موضوع‌های مهم تیم رو توی X دنبال می‌کنه و هر روز گزارش می‌ده",
       summary:
-        "یه ایجنت AI که پست‌های هر روز X رو می‌خونه و یه گزارش کوتاه با لینک منبع می‌نویسه. به سؤال‌های موردی هم جواب می‌ده. پروژهٔ کاری و خصوصی.",
+        "هر روز موضوع‌ها، آدم‌ها و کامیونیتی‌هایی رو که برای تیم مهمن توی X می‌گرده، پست‌های بی‌ربط رو کنار می‌ذاره و یه گزارش کوتاه با لینک منبع می‌نویسه. سؤال مشخصی هم باشه، همون موقع دنبال جوابش می‌گرده.",
       problem:
         "تیم چند موضوع داغ رو توی X (توییتر) دنبال می‌کرد: دسته‌های موضوعی، آدم‌های مشخص، کامیونیتی‌ها و ترندها. برای عقب نموندن باید هر روز همون جست‌وجوها رو دستی تکرار می‌کرد، از بین کلی پست بی‌ربط رد می‌شد و باز هم ممکن بود پست مهمی از قلم بیفته. سؤال‌های مشخص، مثلاً اینکه چند تا حساب دربارهٔ یه موضوع چی می‌گن، از این هم وقت‌گیرتر بود.",
       role: "از طراحی تا اجرا با خودم بود: workflow با LangGraph (کتابخونه‌ای برای ایجنت‌های چندمرحله‌ای)، جمع‌آوری و فیلتر پست‌ها، promptها و اجرای زمان‌بندی‌شده با Docker که گزارش هر روز رو می‌سازه.",

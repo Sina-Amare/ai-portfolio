@@ -13,7 +13,15 @@ import { cn } from "@/lib/utils";
  * clock: when it fills up, the next screen comes. So pausing it, scrolling away and reduced motion
  * (no bar animation at all) stop the slides with no timer to keep in step.
  */
-export function Showreel({ items, address }: { items: MediaItem[]; address: string }) {
+export function Showreel({
+  items,
+  address,
+  eager,
+}: {
+  items: MediaItem[];
+  address: string;
+  eager?: boolean;
+}) {
   const { locale, t } = useLocale();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.35 });
@@ -52,6 +60,7 @@ export function Showreel({ items, address }: { items: MediaItem[]; address: stri
                 src={m.src}
                 alt={i === at ? caption(m) : ""}
                 fill
+                loading={eager && i === 0 ? "eager" : undefined}
                 sizes="(min-width: 1180px) 660px, (min-width: 1024px) 58vw, 100vw"
                 className="object-cover object-top"
               />

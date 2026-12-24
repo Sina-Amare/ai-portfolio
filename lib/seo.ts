@@ -16,6 +16,17 @@ export function languageAlternates(path: string) {
   return { en: path, fa: localizedPath(path, "fa"), "x-default": path };
 }
 
+/** As many whole sentences of `text` as a search result shows (about 160 characters). */
+export function searchSnippet(text: string, max = 160): string {
+  const [first = text, ...rest] = text.match(/[^.!?؟]+[.!?؟]+\s*/g) ?? [text];
+  let out = first;
+  for (const sentence of rest) {
+    if ((out + sentence).trim().length > max) break;
+    out += sentence;
+  }
+  return out.trim();
+}
+
 /**
  * Full metadata for one localized page. Everything a link preview reads is set
  * explicitly because Next merges metadata shallowly: a page that sets

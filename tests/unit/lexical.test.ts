@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { ui } from "@/lib/i18n";
 import { describe, it, expect } from "vitest";
 import golden from "@/eval/golden.json";
 import { getKnowledgeBase } from "@/lib/rag/kb";
@@ -40,14 +41,15 @@ describe("lexicalRetrieve (the committed knowledge base)", () => {
   });
 
   it("searches a Persian suggestion chip with its English twin", () => {
-    const [first] = lexicalRetrieve(chunks, "الان روی چی کار می‌کنی؟", 5);
-    expect(first!.chunk.section).toBe("What is Sina working on now?");
+    const [first] = lexicalRetrieve(chunks, ui.fa.suggestions[1]!, 5);
+    expect(first!.chunk.text).toMatch(/at work|workplace agent/i);
     expect(first!.score).toBeGreaterThanOrEqual(LEXICAL_THRESHOLD);
   });
 
   it("finds the English notes for what Persian visitors ask about", () => {
     expect(top("کجا درس خوندی؟").chunk.section).toMatch(/study|Education/);
-    expect(top("حقوق مدنظرت چقدره؟").chunk.section).toMatch(/salary/);
+    expect(top("حقوق مدنظرت چقدره؟").chunk.section).toMatch(/salary|Compensation/);
+    expect(top("الان روی چی کار می‌کنی؟").chunk.section).toMatch(/now/i);
     expect(top("ایجنت‌های کاری چه مشکلی رو حل کردن؟").chunk.text).toMatch(/workplace agent/);
     // «آدرس» holds «درس», but it isn't about his studies.
     expect(top("آدرس پرم‌شاپ چیه؟").chunk.text).toMatch(/premshop\.ir/);

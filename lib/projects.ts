@@ -58,35 +58,35 @@ export const projects: Project[] = [
     featured: true,
     span: "full",
     summary:
-      "Most foreign services charge in dollars, and people in Iran pay in toman. PremShop closes that gap. I built all of it, from the storefront to the admin panel, and I run the business.",
+      "An online shop where people in Iran buy subscriptions and gift cards for foreign services and pay in toman. The idea, the whole platform and the launch were mine, and I run the business.",
     summaryFa:
-      "جایی برای خرید اشتراک سرویس‌های خارجی با تومان. از ویترین و پنل مدیریت تا ربات تلگرامش رو خودم ساختم و خودم هم می‌گردونمش.",
+      "اینجا می‌شه اشتراک و گیفت‌کارت سرویس‌های خارجی رو با تومان خرید. از ایده و طراحی تا کدنویسی و راه‌اندازی با خودم بود و الان هم خودم می‌گردونمش.",
     problem:
-      "Most foreign services charge in dollars, and people in Iran pay in toman, the local money. A shop can stand in between, but then the buyer has a new worry: paying and getting nothing. So the system does the careful part. It keeps account details safe and holds me to what the product page promised.",
-    role: "I'm the founder. The idea, the product, the code and the daily running of the shop are all mine.",
+      "Most foreign services charge in dollars, and people in Iran pay in toman, the local money. A shop can stand in between, but the buyer still worries about paying and getting nothing. So trust came first when I designed it: the delivery time and the warranty are clear before anyone pays, every order can be followed step by step, and account details reach the buyer safely.",
+    role: "I'm the founder. I came up with the idea, designed the product, built the storefront, the admin panel and the Telegram bot, launched it, and run it day to day.",
     highlights: [
       {
-        title: "The last item sells once",
-        body: "If two people buy the last item at the same moment, one gets it and the other's cart stays as it was. The stock and the discount are claimed together, or not at all.",
+        title: "From the first visit to the renewal",
+        body: "A search that understands the different ways people type Persian, sign-in with a one-time code, cart, checkout, order tracking, warranty claims, refunds, reviews and renewals. It is one complete system, designed and built by me.",
       },
       {
-        title: "The database guards the money",
-        body: "PostgreSQL itself refuses a refund larger than the payment, or one marked done without a recorded transfer, even if the code above it has a mistake.",
+        title: "Money and stock always add up",
+        body: "The price, the stock and the discount are worked out again at the moment of purchase and saved together. PostgreSQL has its own rules for refunds, so a mistake in the code can't pay back more than the customer paid.",
       },
       {
-        title: "Account details stay private",
-        body: "What a buyer receives is stored encrypted and opens with a one-time code. Every look at it is recorded, mine included, and it is deleted when its time is up.",
+        title: "Customers' details stay private",
+        body: "What a customer receives is stored encrypted and opens only with a one-time code. Every access is recorded, mine included, and old details are deleted on a schedule.",
       },
       {
-        title: "Every release is rehearsed",
-        body: "Each code change goes to a test machine first. A broken version is sent on purpose to see the working one come back, and a backup is restored.",
+        title: "Every release has a way back",
+        body: "GitHub Actions tests each change and rehearses the release with Docker: a new version goes up, the previous one is brought back, and a backup is restored. If a release goes wrong, the way back has already been tried.",
       },
     ],
     outcomes: [
-      "Live at premshop.ir, with accounts, checkout, delivery, warranty, refunds and renewals.",
-      "One panel runs the whole shop, from orders and payments to reviews and reports.",
-      "A Telegram bot keeps customers posted on their orders.",
-      "Automated tests run on every code change, many of them in a real browser.",
+      "Launched and open at premshop.ir.",
+      "One panel for products, orders, payments, refunds, reviews and reports.",
+      "A Telegram bot that keeps customers posted on their orders.",
+      "Thousands of automated tests on every change, many of them in a real browser.",
     ],
     architecture: [
       "Cart",
@@ -98,31 +98,31 @@ export const projects: Project[] = [
     ],
     fa: {
       problem:
-        "بیشتر سرویس‌های خارجی پولشون رو به دلار می‌گیرن و خریدار ایرانی تومان داره. یه فروشگاه می‌تونه این وسط کار رو راه بندازه، ولی خریدار یه نگرانی دیگه پیدا می‌کنه: نکنه پول بدم و چیزی دستم نرسه؟ برای همین هر جا دقت می‌خواد، کار رو سپردم به خود سیستم. اطلاعات اکانت رو امن نگه می‌داره و حواسش هست قولی که توی صفحهٔ محصول دادم یادم نره.",
-      role: "همه‌ش با خودمه: ایده، طراحی محصول، کدنویسی و گردوندن هر روز فروشگاه.",
+        "بیشتر سرویس‌های خارجی پولشون رو به دلار می‌گیرن و خریدار ایرانی تومان داره. یه فروشگاه می‌تونه این وسط کار رو راه بندازه، ولی خریدار نگرانه که پول بده و چیزی دستش نرسه. برای همین موقع ساختنش اعتماد خریدار از همه‌چیز مهم‌تر بود: زمان تحویل و گارانتی قبل از پرداخت معلومه، سفارش قدم‌به‌قدم پیگیری می‌شه و اطلاعات اکانت امن به دست خریدار می‌رسه.",
+      role: "بنیان‌گذارشم. ایده‌ش مال خودم بود، محصول رو خودم طراحی کردم، ویترین و پنل مدیریت و ربات تلگرامش رو ساختم، راهش انداختم و هر روز هم خودم می‌گردونمش.",
       highlights: [
         {
-          title: "آخرین موجودی دو بار فروخته نمی‌شه",
-          body: "اگه دو نفر هم‌زمان آخرین موجودی رو بخوان، سفارش یکی ثبت می‌شه و سبد خرید اون یکی دست‌نخورده می‌مونه. موجودی و تخفیف هم یا با هم کم می‌شن یا هیچ‌کدوم.",
+          title: "از اولین بازدید تا تمدید",
+          body: "جستجویی که مدل‌های مختلف فارسی نوشتن رو می‌فهمه، ورود با کد یک‌بارمصرف، سبد خرید، ثبت و پیگیری سفارش، گارانتی، بازپرداخت، نظر خریدارها و تمدید. یه سیستم کامله که از اول تا آخرش رو خودم طراحی کردم و ساختم.",
         },
         {
-          title: "حساب پول با خود دیتابیسه",
-          body: "بازپرداخت نمی‌تونه از مبلغ خرید بیشتر بشه و تا واریزش ثبت نشه، انجام‌شده حساب نمی‌شه. این رو خود PostgreSQL نگه می‌داره، حتی اگه جای دیگهٔ کد اشتباهی باشه.",
+          title: "حساب پول و موجودی همیشه درسته",
+          body: "قیمت، موجودی و تخفیف لحظهٔ خرید دوباره حساب می‌شن و با هم ثبت می‌شن. بازپرداخت رو هم خود PostgreSQL کنترل می‌کنه؛ حتی اگه یه جای کد اشتباه باشه، بیشتر از پولی که خریدار داده برنمی‌گرده.",
         },
         {
           title: "اطلاعات خریدار محرمانه می‌مونه",
-          body: "چیزی که خریدار تحویل می‌گیره رمزنگاری‌شده ذخیره می‌شه و با کد یک‌بارمصرف باز می‌شه. هر کسی بازش کنه ثبت می‌شه، حتی خودم. مهلتش هم که تموم بشه، پاک می‌شه.",
+          body: "چیزی که خریدار تحویل می‌گیره رمزنگاری‌شده ذخیره می‌شه و فقط با کد یک‌بارمصرف باز می‌شه. هر کسی بازش کنه ثبت می‌شه، حتی خودم. مهلتش هم که تموم بشه، پاک می‌شه.",
         },
         {
-          title: "هر نسخه اول تمرین می‌شه",
-          body: "هر تغییر اول روی یه ماشین آزمایشی بالا میاد. اونجا عمداً یه نسخهٔ خراب هم فرستاده می‌شه تا معلوم بشه نسخهٔ سالم خودش برمی‌گرده یا نه. یه بکاپ هم بازیابی می‌شه.",
+          title: "هر نسخه راه برگشت داره",
+          body: "هر تغییر اول با GitHub Actions تست می‌شه و انتشارش هم با Docker تمرین می‌شه: نسخهٔ جدید بالا میاد، نسخهٔ قبلی برمی‌گرده و یه بکاپ بازیابی می‌شه. اگه یه روز نسخه‌ای مشکل داشته باشه، راه برگشتش از قبل امتحان شده.",
         },
       ],
       outcomes: [
-        "فروشگاه روی premshop.ir بازه؛ با حساب کاربری، ثبت سفارش، تحویل، گارانتی، بازپرداخت و تمدید.",
-        "همه‌چیز از یه پنل اداره می‌شه، از سفارش و پرداخت تا نظر خریدارها و گزارش.",
-        "یه ربات تلگرام هم داره که مشتری رو از وضعیت سفارشش باخبر می‌کنه.",
-        "با هر تغییر کد تست‌های خودکار اجرا می‌شن، خیلی‌هاشون توی مرورگر واقعی.",
+        "راه افتاده و روی premshop.ir بازه.",
+        "یه پنل برای همه‌چیز: محصول، سفارش، پرداخت، بازپرداخت، نظر خریدارها و گزارش.",
+        "یه ربات تلگرام که مشتری رو از وضعیت سفارشش باخبر می‌کنه.",
+        "هزاران تست خودکار که با هر تغییر اجرا می‌شن، خیلی‌هاشون توی مرورگر واقعی.",
       ],
       architecture: [
         "سبد خرید",
@@ -138,9 +138,8 @@ export const projects: Project[] = [
       {
         type: "image",
         src: "/projects/premshop/storefront.webp",
-        caption:
-          "The home page. The headline says “dollar subscriptions, paid in toman”. Every screen here uses sample data, prices included.",
-        captionFa: "صفحهٔ اول فروشگاه. همهٔ این تصویرها با اطلاعات و قیمت‌های نمونه گرفته شدن.",
+        caption: "The storefront. Products and prices in these pictures are samples.",
+        captionFa: "صفحهٔ اول فروشگاه؛ محصول‌ها و قیمت‌های این عکس‌ها نمونه‌ان.",
       },
       {
         type: "image",
@@ -157,17 +156,15 @@ export const projects: Project[] = [
       {
         type: "image",
         src: "/projects/premshop/order.webp",
-        caption:
-          "A delivered order. The buyer opens the account details here with a one-time code.",
-        captionFa:
-          "یه سفارش تحویل‌شده. خریدار همین‌جا با یه کد یک‌بارمصرف، اطلاعات خریدش رو باز می‌کنه.",
+        caption: "The order page, where the customer opens what they bought.",
+        captionFa: "صفحهٔ سفارش، جایی که خریدار اطلاعات خریدش رو می‌بینه.",
       },
       {
         type: "image",
         src: "/projects/premshop/panel.webp",
         caption:
-          "The panel I run the shop from, with the orders waiting for delivery and their deadlines.",
-        captionFa: "پنلی که فروشگاه رو باهاش می‌گردونم، با سفارش‌های توی صف تحویل و مهلت هر کدوم.",
+          "The panel I run the shop with: orders waiting for delivery, nearest deadline first.",
+        captionFa: "پنلی که فروشگاه رو باهاش می‌گردونم: سفارش‌های توی صف، به‌ترتیب مهلت تحویل.",
       },
       {
         type: "image",
@@ -180,21 +177,20 @@ export const projects: Project[] = [
   {
     slug: "scrapegpt",
     name: "ScrapeGPT",
-    tagline: "Turns web pages into clean tables. AI suggests what to extract, you approve.",
-    taglineFa:
-      "صفحه‌های وب رو به جدول تمیز تبدیل می‌کنه. AI پیشنهاد می‌ده چی رو برداره، تأییدش با خودته.",
+    tagline: "AI-assisted web scraping, from a link to a clean table",
+    taglineFa: "استخراج داده از وب با کمک AI؛ از لینک صفحه تا جدول تمیز",
     year: 2026,
     stack: ["FastAPI", "PostgreSQL", "LiteLLM", "React", "TypeScript", "Playwright", "SQLAlchemy"],
     repo: "https://github.com/Sina-Amare/scrape-gpt",
     featured: true,
     span: "wide",
     summary:
-      "Paste a link, choose the columns you want, and download the data as CSV, JSON or Excel. Whatever the AI suggests is tested on the real page first.",
+      "A web app that turns web pages into structured data. Give it a link and the AI works out what can be extracted. You review the plan, choose how far it crawls, and export CSV, JSON or Excel.",
     summaryFa:
-      "لینک صفحه رو می‌دی، ستون‌هایی رو که می‌خوای انتخاب می‌کنی و فایل CSV یا JSON یا Excel می‌گیری. پیشنهادهای AI هم اول روی خود صفحه امتحان می‌شن.",
+      "یه وب‌اپ که صفحه‌های وب رو به دادهٔ مرتب تبدیل می‌کنه. لینک رو می‌دی، AI می‌گه چه اطلاعاتی می‌شه ازش برداشت، خودت تأیید می‌کنی و تعیین می‌کنی چند صفحه رو بخونه، آخرش هم خروجی CSV یا JSON یا Excel می‌گیری.",
     problem:
       "Copying data from a website by hand is slow. The usual fix is a script that keeps an address, called a selector, for each piece of data on the page. When the site changes its layout, that script can quietly hand you an empty file. I wanted a tool that finds the selectors itself and tells me when it comes back with nothing.",
-    role: "I designed and built all of it: the backend that fetches and crawls pages, the AI step, and the web app you work in.",
+    role: "I designed and built the full stack: a FastAPI and PostgreSQL backend that fetches and crawls pages, an AI layer that works with different model providers, and the React web app.",
     highlights: [
       {
         title: "AI suggests, code checks",
@@ -202,7 +198,7 @@ export const projects: Project[] = [
       },
       {
         title: "An empty table counts as a failure",
-        body: "If the sample check finds no rows, the full run won't start. A run that ends with no rows is marked as failed, and it says why: nothing matched, every page failed, or the site blocked it. Tests check that each of these ends as a failure.",
+        body: "If the sample check finds no rows, the full run won't start. A run that ends with no rows is marked as failed, and it says why: nothing matched, every page failed, or the site blocked it.",
       },
       {
         title: "After a crash, it picks up where it stopped",
@@ -210,14 +206,14 @@ export const projects: Project[] = [
       },
       {
         title: "It keeps links out of your own network",
-        body: "A pasted link could point at your private network, an attack known as SSRF. ScrapeGPT refuses private addresses and checks every redirect and the address it really connects to. Two optional browser tools can't be checked that way, so they need a firewall.",
+        body: "A pasted link could point at your private network, an attack known as SSRF. The built-in fetcher refuses private addresses and checks every redirect and the address it really connects to.",
       },
     ],
     outcomes: [
-      "More than 750 automated tests, all passing in the last recorded run.",
-      "In the run pictured here, it read 96 foods from one calories.info page and kept a link to the source on every row.",
-      "With the optional browser installed, it can flip a page's own switches, like Metric and Imperial, and read each version.",
-      "It's open source under the MIT license, and you run it yourself with your own AI key, which is stored encrypted.",
+      "Every result shows how complete each column is, and each row keeps a link to its source page.",
+      "With a real browser attached, it works a page's own controls, like a Metric and Imperial switch, and reads each version.",
+      "Open source (MIT) and self-hosted. You bring your own AI key, and it is stored encrypted.",
+      "More than 750 automated tests.",
     ],
     architecture: [
       "Paste a link",
@@ -230,7 +226,7 @@ export const projects: Project[] = [
     fa: {
       problem:
         "اینکه اطلاعات یه سایت رو دستی کپی کنی، خیلی وقت می‌بره. راه معمولش اینه که یه برنامه بنویسی و آدرس هر تیکهٔ صفحه رو بهش بدی؛ به این آدرس می‌گن selector. ولی چیدمان سایت که عوض بشه، همون برنامه ممکنه بی‌سروصدا یه فایل خالی بهت بده. می‌خواستم ابزاری داشته باشم که selectorها رو خودش پیدا کنه و اگه دست‌خالی برگشت، بهم بگه.",
-      role: "همه‌ش رو خودم طراحی کردم و ساختم: بک‌اندی که صفحه‌ها رو می‌گیره و می‌خونه، بخش AI و وب‌اپی که توش کار می‌کنی.",
+      role: "کل سیستم رو خودم طراحی کردم و ساختم: بک‌اند با FastAPI و PostgreSQL که صفحه‌ها رو می‌گیره و می‌خونه، بخش AI که با سرویس‌های مختلف کار می‌کنه و وب‌اپش با React.",
       highlights: [
         {
           title: "AI پیشنهاد می‌ده، کد چک می‌کنه",
@@ -238,7 +234,7 @@ export const projects: Project[] = [
         },
         {
           title: "جدول خالی رو نتیجه حساب نمی‌کنه",
-          body: "اگه امتحان اولیه هیچ ردیفی پیدا نکنه، استخراج اصلی شروع نمی‌شه. اگه آخر کار هم ردیفی نباشه، اجرا ناموفق ثبت می‌شه و دلیلش رو می‌بینی: چیزی پیدا نشده، همهٔ صفحه‌ها خطا دادن یا سایت جلوش رو گرفته. تست‌ها چک می‌کنن که هر سه حالت ناموفق ثبت بشن.",
+          body: "اگه امتحان اولیه هیچ ردیفی پیدا نکنه، استخراج اصلی شروع نمی‌شه. اگه آخر کار هم ردیفی نباشه، اجرا ناموفق ثبت می‌شه و دلیلش رو می‌بینی: چیزی پیدا نشده، همهٔ صفحه‌ها خطا دادن یا سایت جلوش رو گرفته.",
         },
         {
           title: "وسط کار قطع بشه، از همون‌جا ادامه می‌ده",
@@ -246,14 +242,14 @@ export const projects: Project[] = [
         },
         {
           title: "حواسش هست لینک سر از شبکهٔ خودت درنیاره",
-          body: "ممکنه یه لینک به‌جای سایت، به شبکهٔ داخلی خودت اشاره کنه؛ به این حمله می‌گن SSRF. برنامه آدرس داخلی رو قبول نمی‌کنه و هر redirect و آدرسی رو که واقعاً بهش وصل می‌شه هم بررسی می‌کنه. دو تا ابزار اختیاری مرورگر این بررسی آخر رو ندارن و فایروال می‌خوان.",
+          body: "ممکنه یه لینک به‌جای سایت، به شبکهٔ داخلی خودت اشاره کنه؛ به این حمله می‌گن SSRF. بخشی که صفحه رو می‌گیره آدرس داخلی رو قبول نمی‌کنه و هر redirect و آدرسی رو که واقعاً بهش وصل می‌شه هم بررسی می‌کنه.",
         },
       ],
       outcomes: [
-        "بیشتر از ۷۵۰ تست خودکار داره که توی آخرین اجرای ثبت‌شده همه‌شون پاس شدن.",
-        "توی اجرایی که عکسش رو می‌بینی، ۹۶ خوراکی رو از یه صفحهٔ calories.info خونده و لینک منبع رو کنار هر ردیف نگه داشته.",
-        "اگه مرورگر اختیاریش رو نصب کنی، دکمه‌های خود صفحه مثل Metric و Imperial رو هم می‌زنه و هر حالت رو جدا می‌خونه.",
-        "متن‌بازه (مجوز MIT) و خودت اجراش می‌کنی، با کلید AI خودت که رمزنگاری‌شده ذخیره می‌شه.",
+        "کنار هر نتیجه معلومه هر ستون چقدر کامل پر شده و هر ردیف لینک صفحهٔ منبعش رو داره.",
+        "با مرورگر واقعی هم کار می‌کنه؛ دکمه‌های خود صفحه، مثلاً Metric و Imperial، رو می‌زنه و هر حالت رو جدا می‌خونه.",
+        "متن‌بازه (MIT) و روی سیستم خودت اجرا می‌شه، با کلید AI خودت که رمزنگاری‌شده ذخیره می‌شه.",
+        "بیشتر از ۷۵۰ تست خودکار داره.",
       ],
       architecture: [
         "لینک صفحه",
@@ -295,32 +291,32 @@ export const projects: Project[] = [
   {
     slug: "aigram",
     name: "Aigram",
-    tagline: "Your own Telegram, with an AI co-pilot beside every chat",
-    taglineFa: "تلگرام خودت، با یه دستیار AI کنار هر چت",
+    tagline: "A self-hosted Telegram messenger with AI in every chat",
+    taglineFa: "پیام‌رسان تلگرام روی سرور خودت، با AI توی هر چت",
     year: 2025,
     stack: ["Python", "Telethon", "FastAPI", "JavaScript", "Gemini", "OpenRouter", "Docker"],
     repo: "https://github.com/Sina-Amare/aigram",
     featured: true,
     span: "normal",
     summary:
-      "Read and send your Telegram messages in a web app you run yourself. Ask AI for a summary, a translation or an answer; you see it first and decide what to send.",
+      "A full messenger for your own Telegram account that runs on your own server and installs on your phone. Inside any chat, the AI can answer questions about the history, summarize, translate, create images and work with voice.",
     summaryFa:
-      "پیام‌های تلگرامت رو توی وب‌اپ خودت می‌خونی و می‌فرستی. از AI خلاصه و ترجمه می‌گیری یا سؤال می‌پرسی؛ جواب اول به خودت نشون داده می‌شه و ارسالش دست توئه.",
+      "یه پیام‌رسان کامل برای اکانت تلگرام خودت، که روی سرور خودت اجرا می‌شه و روی گوشی هم نصب می‌شه. توی هر چت می‌تونی از AI دربارهٔ حرف‌های قبلی بپرسی، خلاصه و ترجمه بگیری، عکس بسازی یا با ویس کار کنی.",
     problem:
       "To get AI help with a Telegram chat, you usually copy the text into another app, or you give someone else's bot access to your account. I put the AI next to the chat instead, in a web app you run yourself. Your login and your AI keys stay with you.",
-    role: "I built all of it in Python and plain JavaScript: the Telegram connection, the web app, the AI part and the tests.",
+    role: "I built it end to end in Python and JavaScript: the Telegram connection, the FastAPI web app, the AI layer with its fallback between providers, and the tests.",
     highlights: [
       {
         title: "AI answers come to you first",
-        body: "In the web app, an AI answer opens in a side panel and stays there until you decide what to do with it. A test runs every AI action and fails if any of them sends a message.",
+        body: "In the web app, an AI answer opens in a side panel and stays there until you decide what to do with it. The other person sees nothing unless you send it.",
       },
       {
         title: "The web app sends from one place only",
-        body: "Telegram can limit an account that sends too much, so one module does all the sending, editing and deleting, and a test looks for stray send calls. Reads and writes share one speed limit. If Telegram asks for a wait, it waits or tells you how long.",
+        body: "Telegram can limit an account that sends too much. So all sending, editing and deleting in the web app goes through one path that keeps a safe pace. If Telegram asks for a wait, it waits or tells you how long.",
       },
       {
         title: "Live updates without extra requests",
-        body: "The web app and the Telegram client run in one process and share one login. New messages and typing indicators come from the stream Telegram already sends. If the browser can't get its live link back, the page asks every six seconds instead.",
+        body: "The web app and the Telegram client run in one process and share one login. New messages and typing indicators come from the stream Telegram already sends.",
       },
       {
         title: "When a quota runs out, a backup steps in",
@@ -344,19 +340,19 @@ export const projects: Project[] = [
     fa: {
       problem:
         "وسط یه چت که از AI کمک بخوای، معمولاً باید متن رو ببری توی یه برنامهٔ دیگه یا اکانتت رو بدی دست ربات یه نفر دیگه. من دستیار رو گذاشتم کنار خود چت، توی وب‌اپی که خودت اجراش می‌کنی. این‌طوری هم اکانتت دست خودت می‌مونه، هم کلیدهای AI.",
-      role: "همه‌ش رو خودم با Python و جاوااسکریپت ساده ساختم: اتصال به تلگرام، وب‌اپ، بخش AI و تست‌ها.",
+      role: "از اول تا آخرش رو خودم با Python و جاوااسکریپت ساختم: اتصال به تلگرام، وب‌اپ با FastAPI، بخش AI که اگه یه سرویس جواب نده می‌ره سراغ بعدی، و تست‌ها.",
       highlights: [
         {
           title: "جواب AI اول به خودت می‌رسه",
-          body: "توی وب‌اپ، جواب کنار چت باز می‌شه و همون‌جا می‌مونه تا خودت تصمیم بگیری باهاش چی‌کار کنی. یه تست همهٔ کارهای AI رو اجرا می‌کنه و اگه یکی‌شون پیامی بفرسته، خطا می‌ده.",
+          body: "توی وب‌اپ، جواب کنار چت باز می‌شه و همون‌جا می‌مونه تا خودت تصمیم بگیری باهاش چی‌کار کنی. تا نفرستیش، طرف مقابل چیزی نمی‌بینه.",
         },
         {
           title: "وب‌اپ فقط از یه مسیر پیام می‌فرسته",
-          body: "تلگرام ممکنه اکانتی رو که زیاد پیام می‌فرسته محدود کنه. برای همین توی وب‌اپ فقط یه بخش از کد پیام می‌فرسته، ویرایش یا پاک می‌کنه و یه تست حواسش به بقیهٔ کد هست. بین درخواست‌ها هم فاصله می‌ندازه و اگه تلگرام بگه صبر کن، صبر می‌کنه یا می‌گه چقدر طول می‌کشه.",
+          body: "تلگرام ممکنه اکانتی رو که زیاد پیام می‌فرسته محدود کنه. برای همین فرستادن، ویرایش و پاک کردن پیام توی وب‌اپ فقط از یه مسیر رد می‌شه که بین درخواست‌ها فاصله می‌ندازه. اگه تلگرام بگه صبر کن، صبر می‌کنه یا می‌گه چقدر طول می‌کشه.",
         },
         {
           title: "پیام تازه بدون درخواست اضافه می‌رسه",
-          body: "وب‌اپ و اتصال تلگرام توی یه برنامه و با یه لاگین کار می‌کنن. پیام تازه و «در حال نوشتن» از همون جریانی میاد که تلگرام خودش می‌فرسته. اگه اتصال زندهٔ مرورگر قطع بشه و برنگرده، صفحه هر شش ثانیه یه بار خودش سر می‌زنه.",
+          body: "وب‌اپ و اتصال تلگرام توی یه برنامه و با یه لاگین کار می‌کنن. پیام تازه و «در حال نوشتن» از همون جریانی میاد که تلگرام خودش می‌فرسته.",
         },
         {
           title: "سهمیهٔ یه کلید تموم بشه، کار نمی‌خوابه",
@@ -411,8 +407,8 @@ export const projects: Project[] = [
   {
     slug: "promptamp",
     name: "PromptAmp",
-    tagline: "Turns rough drafts into clear prompts, right in the browser",
-    taglineFa: "درخواست خامت رو همون‌جا توی مرورگر به یه prompt واضح تبدیل می‌کنه.",
+    tagline: "A browser extension that turns rough drafts into clear prompts",
+    taglineFa: "اکستنشن مرورگری که درخواست خام رو به یه prompt دقیق تبدیل می‌کنه",
     year: 2026,
     stack: ["TypeScript", "Manifest V3", "Playwright", "WXT", "Vitest"],
     repo: "https://github.com/Sina-Amare/promptamp",
@@ -420,9 +416,9 @@ export const projects: Project[] = [
     featured: true,
     span: "normal",
     summary:
-      "A browser extension that rewrites a rough draft as a clear prompt, right where you typed it. You compare the two and choose. It works with your own API key.",
+      "It works right inside the text box, on ChatGPT and almost any other site. One click rewrites your draft, you compare the two versions, and nothing changes until you accept. It works with OpenAI, Anthropic, Gemini and most other AI services, using your own key.",
     summaryFa:
-      "یه اکستنشن مرورگر که درخواست خامت رو همون‌جا که نوشتی به یه prompt واضح تبدیل می‌کنه. هر دو نسخه رو می‌بینی و خودت انتخاب می‌کنی. با کلید API خودت کار می‌کنه.",
+      "همون‌جا توی کادر متن کار می‌کنه، روی ChatGPT و تقریباً هر سایت دیگه. با یه کلیک متنت از نو نوشته می‌شه، دو نسخه رو مقایسه می‌کنی و تا قبول نکنی چیزی عوض نمی‌شه. با OpenAI و Anthropic و Gemini و بیشتر سرویس‌های AI دیگه کار می‌کنه، با کلید خودت.",
     problem:
       "In the middle of work, people type a half-finished request into an AI tool and get a vague answer. There is plenty of advice on writing better prompts, but few people stop to read it at that moment. PromptAmp puts the help inside the text box: one button writes a clearer version, and nothing changes until you accept it.",
     role: "I designed and built the whole extension in TypeScript: the code that writes into other sites' text boxes, the connections to AI services, the settings and the tests.",
@@ -433,11 +429,11 @@ export const projects: Project[] = [
       },
       {
         title: "If one AI service fails, the next takes over",
-        body: "You can set up several AI services in order. If one rejects your key or your quota runs out, the next one gets the draft and you are told. If a model refuses, it stops there on purpose. I didn't want a tool that asks around until some model says yes. Tests cover both.",
+        body: "You can set up several AI services in order. If one rejects your key or your quota runs out, the next one gets the draft and you are told. If a model refuses, it stops there on purpose. I didn't want a tool that asks around until some model says yes.",
       },
       {
         title: "Pasted code should come back unchanged",
-        body: "Drafts often mix a short request with pasted code or a log. The model is told to copy that part exactly and rewrite only the request. Before you accept, you can see every change word by word. A separate script tests the rule on real models.",
+        body: "Drafts often mix a short request with pasted code or a log. The model is told to copy that part exactly and rewrite only the request. Before you accept, you can see every change word by word.",
       },
       {
         title: "Your key stays away from web pages",
@@ -468,11 +464,11 @@ export const projects: Project[] = [
         },
         {
           title: "اگه یه سرویس AI جواب نده، نوبت بعدیه",
-          body: "می‌تونی چند سرویس AI رو به‌ترتیب اضافه کنی. اگه یکی کلیدت رو قبول نکنه یا سهمیه‌ت تموم بشه، متنت می‌ره برای بعدی و بهت هم می‌گه. ولی اگه خود مدل درخواست رو رد کنه، عمداً سراغ سرویس دیگه نمی‌ره. نمی‌خواستم ابزاری بسازم که اون‌قدر بپرسه تا یکی قبول کنه. هر دو حالت تست شده.",
+          body: "می‌تونی چند سرویس AI رو به‌ترتیب اضافه کنی. اگه یکی کلیدت رو قبول نکنه یا سهمیه‌ت تموم بشه، متنت می‌ره برای بعدی و بهت هم می‌گه. ولی اگه خود مدل درخواست رو رد کنه، عمداً سراغ سرویس دیگه نمی‌ره. نمی‌خواستم ابزاری بسازم که اون‌قدر بپرسه تا یکی قبول کنه.",
         },
         {
           title: "کدی که paste کردی باید همون بمونه",
-          body: "خیلی وقت‌ها کنار یه درخواست کوتاه، کد یا لاگ هم paste می‌کنی. از مدل خواستم اون بخش رو عیناً نگه داره و فقط درخواست رو بهتر بنویسه. قبل از تأیید می‌تونی کلمه‌به‌کلمه ببینی چی عوض شده. یه اسکریپت جدا هم همین رو روی مدل‌های واقعی امتحان می‌کنه.",
+          body: "خیلی وقت‌ها کنار یه درخواست کوتاه، کد یا لاگ هم paste می‌کنی. از مدل خواستم اون بخش رو عیناً نگه داره و فقط درخواست رو بهتر بنویسه. قبل از تأیید می‌تونی کلمه‌به‌کلمه ببینی چی عوض شده.",
         },
         {
           title: "کلیدت دست صفحه‌های وب نمی‌افته",
@@ -509,24 +505,24 @@ export const projects: Project[] = [
   {
     slug: "rubric-eval",
     name: "RubricEval",
-    tagline: "Reviews code against a rubric and shows the evidence for every score",
-    taglineFa: "کد رو با فهرست معیارهای خودت (rubric) بررسی می‌کنه و برای هر نمره مدرک نشون می‌ده.",
+    tagline: "An AI code-review platform that shows the evidence for every score",
+    taglineFa: "پلتفرم بررسی کد با AI که برای هر نمره مدرک نشون می‌ده",
     year: 2025,
     stack: ["FastAPI", "PostgreSQL", "LiteLLM", "Next.js", "Python", "TypeScript", "SQLAlchemy"],
     repo: "https://github.com/Sina-Amare/rubric-eval",
     featured: true,
     span: "wide",
     summary:
-      "A web app that reviews code against criteria you write. An AI model grades each one, its evidence is checked against the files, and fixed rules decide.",
+      "Write your criteria, submit a GitHub repository or a ZIP file, and watch the AI grade each one live. Every score comes with evidence from the code itself, and fixed rules make the final decision.",
     summaryFa:
-      "یه وب‌اپ برای بررسی کد. معیارها رو تو می‌نویسی، مدل AI به هر کدوم نمره می‌ده و تصمیم آخر با قانون‌های ثابته. مدرک هر نمره هم با فایل‌های اصلی چک می‌شه.",
+      "معیارهات رو می‌نویسی، ریپوی GitHub یا فایل ZIP رو می‌دی و نمره دادن AI رو زنده می‌بینی. هر نمره مدرکی از خود کد داره و قبول یا رد شدن آخر کار با قانون‌های ثابته.",
     problem:
       "Ask an AI model to review some code and you get an opinion. Change a few words in the question and the opinion can change too, with no way to see why. In RubricEval you first write a rubric, a list of what matters and how much. The model grades one criterion at a time, and ordinary code makes the final decision.",
     role: "I designed and built all of it: the FastAPI backend, the job queue, the grading engine and the Next.js web app.",
     highlights: [
       {
         title: "The model grades, code decides",
-        body: "Some criteria are must-pass checks, and the rest have weights. The model grades them one at a time. Then a small function with no AI in it decides: accept, reject or review by hand. The same grades always give the same decision, and unit tests cover the rules.",
+        body: "Some criteria are must-pass checks, and the rest have weights. The model grades them one at a time. Then a small function with no AI in it decides: accept, reject or review by hand. The same grades always give the same decision.",
       },
       {
         title: "Every quote is checked",
@@ -538,12 +534,13 @@ export const projects: Project[] = [
       },
       {
         title: "A crash doesn't lose the review",
-        body: "Reviews wait in a queue in the database, and a worker takes each one on a five-minute lease. If it crashes, the next worker to start after the lease ends runs the review again, and a test covers this. The live page also catches up after a dropped connection.",
+        body: "Reviews wait in a queue in the database, and a worker takes each one on a five-minute lease. If it crashes, the next worker to start after the lease ends runs the review again. The live page also catches up after a dropped connection.",
       },
     ],
     outcomes: [
-      "More than 75 backend tests run on every change, along with a small golden set: two sample projects with a known answer.",
-      "The whole flow runs offline with a built-in test model, so you can try it without an API key.",
+      "Turns code review into a process you can repeat and trace, from the criteria to the final decision.",
+      "Every change is tested against sample projects whose right answer is already known.",
+      "The whole flow also runs offline with a built-in test model, so you can try it without an API key.",
       "Open source (MIT), and it starts with Docker Compose.",
     ],
     architecture: [
@@ -561,7 +558,7 @@ export const projects: Project[] = [
       highlights: [
         {
           title: "مدل نمره می‌ده، کد تصمیم می‌گیره",
-          body: "بعضی معیارها شرط لازمن و بقیه وزن دارن. مدل به هر کدوم جدا نمره می‌ده. بعد یه تابع کوچیک که هیچ AI توش نیست تصمیم می‌گیره: قبول، رد یا بازبینی دستی. نمره‌ها یکی باشن، تصمیم هم همیشه یکیه. قانون‌هاش هم تست دارن.",
+          body: "بعضی معیارها شرط لازمن و بقیه وزن دارن. مدل به هر کدوم جدا نمره می‌ده. بعد یه تابع کوچیک که هیچ AI توش نیست تصمیم می‌گیره: قبول، رد یا بازبینی دستی. نمره‌ها یکی باشن، تصمیم هم همیشه یکیه.",
         },
         {
           title: "هر مدرک با فایل اصلی چک می‌شه",
@@ -573,12 +570,13 @@ export const projects: Project[] = [
         },
         {
           title: "ارزیابی وسط کار گم نمی‌شه",
-          body: "کارها توی صفی داخل دیتابیس می‌مونن و هر worker کارش رو با مهلت پنج‌دقیقه‌ای برمی‌داره. اگه crash کنه، اولین worker که بعد از این مهلت بالا بیاد همون ارزیابی رو از اول اجرا می‌کنه و این هم تست شده. صفحهٔ زنده هم بعد از قطع و وصل شدن عقب نمی‌مونه.",
+          body: "کارها توی صفی داخل دیتابیس می‌مونن و هر worker کارش رو با مهلت پنج‌دقیقه‌ای برمی‌داره. اگه crash کنه، اولین worker که بعد از این مهلت بالا بیاد همون ارزیابی رو از اول اجرا می‌کنه. صفحهٔ زنده هم بعد از قطع و وصل شدن عقب نمی‌مونه.",
         },
       ],
       outcomes: [
-        "با هر تغییر، بیشتر از ۷۵ تست بک‌اند اجرا می‌شه، همراه با یه golden set کوچیک: دو پروژهٔ نمونه که جوابشون از قبل معلومه.",
-        "کل مسیر بدون اینترنت هم با یه مدل آزمایشی اجرا می‌شه، پس برای امتحان کردنش کلید API لازم نیست.",
+        "بررسی کد می‌شه یه کار تکرارپذیر که از معیارها تا تصمیم آخرش معلومه.",
+        "هر تغییر روی پروژه‌های نمونه‌ای تست می‌شه که جواب درستشون از قبل معلومه.",
+        "کل مسیر بدون اینترنت و با یه مدل آزمایشی هم اجرا می‌شه، پس برای امتحان کردنش کلید API لازم نیست.",
         "متن‌بازه (MIT) و با Docker Compose بالا میاد.",
       ],
       architecture: [

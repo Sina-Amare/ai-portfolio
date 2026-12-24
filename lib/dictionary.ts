@@ -43,7 +43,7 @@ export const dict = {
       number: "01",
       eyebrow: "Selected work",
       title: "Things I've built",
-      description: "My own online shop, and a few open-source tools.",
+      description: "My own online shop, and the open-source tools I've built.",
       all: "All projects",
     },
     work: {
@@ -238,7 +238,7 @@ export const dict = {
       number: "۰۱",
       eyebrow: "نمونه‌کارها",
       title: "چیزهایی که ساختم",
-      description: "فروشگاه آنلاین خودم، با چند تا ابزار که کدشون بازه.",
+      description: "فروشگاه آنلاین خودم و ابزارهای متن‌بازی که ساختم.",
       all: "همهٔ پروژه‌ها",
     },
     work: {

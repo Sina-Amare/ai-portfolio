@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { getProject, projects } from "@/lib/projects";
 import { CaseStudy } from "@/components/projects/case-study";
 import { toLocale } from "@/lib/locale";
-import { pageMetadata } from "@/lib/seo";
+import { pageMetadata, searchSnippet } from "@/lib/seo";
 
 type Params = { params: Promise<{ lang: string; slug: string }> };
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const lang = toLocale(raw);
   return pageMetadata(lang, `/projects/${slug}`, {
     title: project.name,
-    description: lang === "fa" ? project.summaryFa : project.summary,
+    description: searchSnippet(lang === "fa" ? project.summaryFa : project.summary),
   });
 }
 

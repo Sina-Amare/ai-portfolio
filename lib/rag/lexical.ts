@@ -97,6 +97,7 @@ const FA_TERMS: [RegExp, string][] = [
   [/اهل کجا|کجایی|کجا زندگی/, "based tehran"],
   [/پروژه/, "project"],
   [/کسب ?و ?کار/, "business"],
+  [/(?<!\p{L})الان(?!\p{L})|این روز ?ها/u, "working now premshop mercor"],
   [/سایت|فروشگاه/, "website shop"],
   [/ایجنت/, "agent"],
   [/ایجنت(?:های)? کاری/, "workplace"],

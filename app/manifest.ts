@@ -7,10 +7,10 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${site.name} — ${site.role}`,
     short_name: site.name,
-    description: "Python backend & AI/LLM engineer. Ask my AI assistant anything about my work.",
+    description: "Backend and AI engineer, founder of PremShop. Ask the assistant about my work.",
     start_url: "/",
     background_color: "#0a0a0b",
     theme_color: "#0a0a0b",
-    icons: [{ src: "/icon", sizes: "32x32", type: "image/png" }],
+    icons: [{ src: "/icon.png", sizes: "96x96", type: "image/png" }],
   };
 }
