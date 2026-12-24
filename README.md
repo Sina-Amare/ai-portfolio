@@ -135,17 +135,21 @@ its own gate, so the answer ladder still runs; `/admin` flags those turns "Keywo
 [`lib/rag/providers.ts`](lib/rag/providers.ts) builds an ordered list of model rungs, only from
 providers whose key is set. The order depends on the answer's language:
 
-| Order | English                                                | Persian                                                |
-| ----- | ------------------------------------------------------ | ------------------------------------------------------ |
-| 1     | **Groq**: GPT-OSS 120B → Qwen3.8 27B                   | **Gemini** 3.1 Flash-Lite → 3.5 Flash-Lite → 3.6 Flash |
-| 2     | **Gemini** 3.1 Flash-Lite → 3.5 Flash-Lite → 3.6 Flash | **OpenRouter** (free): Nemotron 3 Ultra → 3.5 Super    |
-| 3     | **OpenRouter** (free): Nemotron 3.5 Super → 3 Ultra    | **Groq**: GPT-OSS 120B → Qwen3.8 27B                   |
+| Order | English                                   | Persian                                   |
+| ----- | ----------------------------------------- | ----------------------------------------- |
+| 1     | **Groq**: GPT-OSS 120B                    | **Gemini** 3.1 Flash-Lite                 |
+| 2     | **Groq**: Qwen3.8 27B                     | **Groq**: Qwen3.8 27B                     |
+| 3     | **Gemini** 3.1 Flash-Lite                 | **Gemini** 3.5 Flash-Lite                 |
+| 4     | **Gemini** 3.5 Flash-Lite                 | **Groq**: GPT-OSS 120B                    |
+| 5     | **Gemini** 3.6 Flash                      | **Gemini** 3.6 Flash                      |
+| 6     | **OpenRouter** (free): Nemotron 3.5 Super | **OpenRouter** (free): Nemotron 3.5 Super |
 
-English leads with Groq for the fastest first token; Persian leads with Gemini, whose Persian is
-better. Each model is tried on every comma-separated key before the next model (the starting
-key rotates per request), a rung that answers 429 sits out for a minute, and the whole request
-shares one 50-second budget, so the visitor always gets either an answer or a graceful error
-message. Keys stay on the server: the browser only ever calls `/api/chat`.
+English leads with Groq for the fastest first token; Persian leads with Gemini 3.1, whose Persian
+is the most natural, then alternates providers. Each model is tried on every comma-separated key
+before the next model (the starting key rotates per request). A rung that answers 429 sits out for
+a minute; a model that answers 503 or stays silent for 8 seconds rests on every key. The whole
+request shares one 50-second budget, so the visitor always gets either an answer or a graceful
+error message. Keys stay on the server: the browser only ever calls `/api/chat`.
 
 ---
 

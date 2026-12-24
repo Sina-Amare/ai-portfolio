@@ -20,6 +20,11 @@ relevance gate → Groq/Gemini/OpenRouter failover ladder (streamed). Analytics 
   Super (0.8 s). The three Gemini models, the embedding model and Nemotron 3 Ultra were checked and still
   answer. `content/chatbot.md` re-embedded (1 chunk), eval 136/136, 528 tests.
 
+- 2026-12-24 model ladder: every production key was tested inside a Vercel preview build (4 Google, 1 Groq,
+  3 OpenRouter, Telegram) and all are valid. Nvidia took the free Nemotron 3 Ultra down (404 on every key), so it
+  is out; the other free OpenRouter models were rate-limited upstream or weak in Persian. Persian now goes Gemini
+  3.1 → Qwen3.8 on Groq → Gemini 3.5 → GPT-OSS → Gemini 3.6 → Nemotron 3.5 Super. The same test showed models
+  reading «ارشد مهندسی نرم‌افزار» as a senior job, so the notes now say «دانشجوی کارشناسی ارشد».
 - 2026-12-24 assistant update (live since the same day): the notes follow the wording the owner
   approved for the site and résumé (Mercor as evaluation work, no test counts, no must-haves as strengths, no
   «بنیان‌گذار»), carry the new technical notes, and have Persian sections for every project and the work history.
