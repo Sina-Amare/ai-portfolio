@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <title>سینا آماره، مهندس بک‌اند و AI، رزومه</title>
+    <style>
+      /* The words are typed so that PDF readers, and résumé parsers that use them, return them whole and in order:
+         - digits as 0-9: the font draws them as Persian digits (some readers turn «۲۰۲۶» into «۶۲۰۲»);
+         - the ezafe after ه as the one letter «ۀ» (many readers swap the two characters of «هٔ»);
+         - no brackets, and web addresses on lines without Persian;
+         - every Latin name in a <bdi>.
+         The font is Vazirmatn, rebuilt for this page: fonts/vazirmatn-resume.py says why. */
+      @font-face {
+        font-family: Vazirmatn;
+        font-weight: 400;
+        src: url("fonts/vazirmatn-resume-400.woff2");
+      }
+      @font-face {
+        font-family: Vazirmatn;
+        font-weight: 600;
+        src: url("fonts/vazirmatn-resume-600.woff2");
+      }
+      @font-face {
+        font-family: Vazirmatn;
+        font-weight: 700;
+        src: url("fonts/vazirmatn-resume-700.woff2");
+      }
+      @page {
+        size: A4;
+        margin: 10mm 15mm 8mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font:
+          400 9pt/1.44 Vazirmatn,
+          sans-serif;
+        font-feature-settings: "ss20";
+        color: #23211d;
+        font-variant-ligatures: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2 {
+        font-weight: 700;
+        color: #14120f;
+      }
+      h1 {
+        font-size: 23pt;
+        line-height: 1.2;
+      }
+      .title {
+        font-size: 11.5pt;
+        font-weight: 600;
+        color: #9a5b0e;
+      }
+      .contact {
+        color: #4d4942;
+      }
+      .title + .contact {
+        margin-top: 1mm;
+      }
+      h2 {
+        margin: 2mm 0 0.8mm;
+        padding-bottom: 0.3mm;
+        border-bottom: 0.6pt solid #d8d3c8;
+        font-size: 11.5pt;
+        line-height: 1.25;
+      }
+      h3 {
+        font-size: 9.9pt;
+        font-weight: 600;
+        line-height: 1.38;
+        color: #14120f;
+        break-after: avoid;
+      }
+      .meta {
+        color: #5b564d;
+      }
+      .entry + .entry {
+        margin-top: 1.4mm;
+      }
+      ul {
+        padding-right: 4.2mm;
+      }
+      li {
+        padding-right: 0.4mm;
+      }
+      li::marker {
+        color: #9a5b0e;
+      }
+      .skills {
+        padding-right: 0;
+        list-style: none;
+      }
+      .skills li {
+        padding-right: 0;
+      }
+      b {
+        font-weight: 600;
+        color: #14120f;
+      }
+      /* Lines without Persian: Latin digits, and every address or list keeps its own direction. */
+      [lang="en"] {
+        font-feature-settings: normal;
+      }
+      [lang="en"] :is(a, bdi) {
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+      .link {
+        color: #9a5b0e;
+      }
+      bdi,
+      .keep {
+        white-space: nowrap;
+      }
+      /* An invisible right-to-left mark after a last Latin word: PDFBox (Tika) takes a line's direction from
+         its left end. The space keeps the mark out of the word, so that a search still finds it. */
+      :is(p, h3, li):not([lang]):has(> bdi:last-child)::after {
+        content: " \200F";
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>سینا آماره</h1>
+      <p class="title">مهندس بک‌اند و <bdi>AI</bdi></p>
+      <p class="contact">تهران، ایران · آمادۀ همکاری به‌صورت دورکاری</p>
+      <p class="contact" lang="en">
+        <a href="mailto:sinaamareh0263@gmail.com">sinaamareh0263@gmail.com</a
+        ><span id="phone"></span>
+      </p>
+      <p class="contact" lang="en">
+        <a href="https://sinaamareh.ir">sinaamareh.ir</a> ·
+        <a href="https://github.com/Sina-Amare">github.com/Sina-Amare</a> ·
+        <a href="https://www.linkedin.com/in/sina-amare-909987286/"
+          >linkedin.com/in/sina-amare-909987286</a
+        >
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>خلاصه</h2>
+        <p>
+          مهندس بک‌اند و هوش مصنوعی، بنیان‌گذار فروشگاه آنلاین پرم‌شاپ. محصول را از ایده تا
+          راه‌اندازی پیش می‌برم: پلتفرم وب با <bdi>Python</bdi>، <bdi>Django</bdi>
+          <span class="keep">و <bdi>FastAPI</bdi></span
+          >، و ایجنت <bdi>AI</bdi> با <bdi>LangGraph</bdi> و <bdi>MCP</bdi>. در کار قبلی‌ام هزینۀ
+          اجرای هوش مصنوعی را حدود 70 درصد کم کردم.
+        </p>
+      </section>
+
+      <section>
+        <h2>سوابق شغلی</h2>
+
+        <div class="entry">
+          <h3>بنیان‌گذار و مهندس نرم‌افزار، فروشگاه آنلاین پرم‌شاپ</h3>
+          <p class="meta">2026 تاکنون · تهران، ایران</p>
+          <p class="meta" lang="en">
+            <a class="link" href="https://premshop.ir">premshop.ir</a> ·
+            <a class="link" href="https://github.com/Sina-Amare/premshop"
+              >github.com/Sina-Amare/premshop</a
+            >
+          </p>
+          <ul>
+            <li>
+              ایده، ساخت و راه‌اندازی فروشگاه آنلاین اشتراک دیجیتال و گیفت‌کارت، و مدیریت صفر تا صد
+              آن.
+            </li>
+            <li>
+              ساخت کامل پلتفرم با <bdi>Python</bdi>، <bdi>Django</bdi>، <bdi>PostgreSQL</bdi> و
+              <bdi>Redis</bdi>: ویترین، حساب کاربری، ثبت و مدیریت سفارش، پنل مدیریت و ربات تلگرام.
+            </li>
+            <li>حفاظت از اطلاعات مشتریان با رمزنگاری، ثبت دسترسی‌ها و پشتیبان‌گیری آزمایش‌شده.</li>
+            <li>
+              راه‌اندازی تست خودکار با <bdi>GitHub Actions</bdi> و استقرار با <bdi>Docker</bdi>، با
+              امکان بازگشت به نسخۀ قبل.
+            </li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>آموزش و ارزیابی مدل‌های هوش مصنوعی، همکاری قراردادی با <bdi>Mercor</bdi></h3>
+          <p class="meta">آوریل 2026 تاکنون · سان‌فرانسیسکو، آمریکا · دورکاری</p>
+          <ul>
+            <li>
+              طراحی سؤال‌های چالشی که نشان می‌دهند مدل‌های پیشرفتۀ هوش مصنوعی در تحقیق وب و استدلال
+              پیچیده کجا خطا می‌کنند.
+            </li>
+            <li>تهیۀ پاسخ مرجع و معیارهای نمره‌دهی برای سنجش مدل‌ها.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>توسعه‌دهندۀ نرم‌افزار، شرکت <bdi>Dekamond</bdi></h3>
+          <p class="meta">2025 · شش ماه · تهران، ایران · نیمه‌حضوری</p>
+          <ul>
+            <li>
+              کاهش حدود 70 درصدی هزینۀ اجرای هوش مصنوعی با انتخاب مدل مناسب هر کار، کش و بهینه‌سازی
+              پرامپت.
+            </li>
+            <li>
+              ساخت قابلیت‌های هوش مصنوعی برای <bdi>Kaleri.ai</bdi>، شامل سیستم‌های <bdi>RAG</bdi> و
+              گردش‌کارهای <bdi>AI</bdi> با <bdi>LangGraph</bdi> و <bdi>FastAPI</bdi>.
+            </li>
+            <li>
+              خودکارسازی کارها با <bdi>Python</bdi>، جمع‌آوری داده از وب و ساخت ابزارهای داخلی برای
+              تیم‌های مختلف شرکت.
+            </li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>توسعه‌دهندۀ <bdi>Django</bdi>، شرکت <bdi>Arnikup</bdi></h3>
+          <p class="meta">2024 · شش ماه، شامل دو ماه کارآموزی · تهران، ایران · دورکاری</p>
+          <ul>
+            <li>
+              ساخت <bdi>API</bdi> پلتفرم سفارش غذا با <bdi>Django REST Framework</bdi> و
+              <bdi>PostgreSQL</bdi> در تیمی پنج‌نفره.
+            </li>
+            <li>
+              انتقال پردازش سفارش‌ها و اعلان‌ها به پس‌زمینه با <bdi>Celery</bdi> و <bdi>Redis</bdi>،
+              و راه‌اندازی <bdi>Docker</bdi>.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>پروژه‌ها</h2>
+        <ul class="projects">
+          <li>
+            <b
+              >ایجنت‌های هوش مصنوعی برای تحلیل کسب‌وکار و رصد شبکه‌های اجتماعی، سیستم‌های داخلی یک
+              شرکت:</b
+            >
+            تحلیل همۀ دپارتمان‌ها با معیارهای از پیش تعیین‌شدۀ کسب‌وکار، نوشتن گزارش و پیشنهاد برای
+            مدیران، و تبدیل پست‌های روزانۀ <bdi>X</bdi> به گزارش‌های کوتاه با ذکر منبع. ساخته‌شده با
+            <bdi>LangGraph</bdi> و سرور <bdi>MCP</bdi> اختصاصی.
+          </li>
+          <li>
+            <b>وب‌اپلیکیشن <bdi>ScrapeGPT</bdi>:</b> تبدیل صفحه‌های وب به دادۀ ساختاریافته؛ هوش
+            مصنوعی پیشنهاد می‌دهد چه چیزی استخراج شود.
+            <p class="meta" lang="en">
+              <a class="link" href="https://github.com/Sina-Amare/scrape-gpt"
+                >github.com/Sina-Amare/scrape-gpt</a
+              >
+              · <bdi>Python, FastAPI, PostgreSQL, React</bdi>
+            </p>
+          </li>
+          <li>
+            <b>ابزار <bdi>RubricEval</bdi>:</b> بازبینی و نمره‌دهی کد با هوش مصنوعی بر اساس معیارهای
+            دلخواه، با نمایش مدرک هر نمره.
+            <p class="meta" lang="en">
+              <a class="link" href="https://github.com/Sina-Amare/rubric-eval"
+                >github.com/Sina-Amare/rubric-eval</a
+              >
+              · <bdi>Python, FastAPI, Next.js</bdi>
+            </p>
+          </li>
+          <li>
+            <b>افزونۀ مرورگر <bdi>PromptAmp</bdi>:</b> تبدیل پیش‌نویس خام به پرامپت روشن. در فروشگاه
+            افزونه‌های <bdi>Firefox</bdi> منتشر شده است.
+            <p class="meta" lang="en">
+              <a class="link" href="https://github.com/Sina-Amare/promptamp"
+                >github.com/Sina-Amare/promptamp</a
+              >
+              · <bdi>TypeScript</bdi>
+            </p>
+          </li>
+          <li>
+            <b>دستیار هوش مصنوعی <a href="https://sinaamareh.ir">سایت شخصی</a>:</b> پاسخ به سؤال‌ها
+            دربارۀ کارهایم به فارسی و انگلیسی، با <bdi>RAG</bdi> و <bdi>Next.js</bdi>.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>مهارت‌ها</h2>
+        <ul class="skills">
+          <li>
+            <b>بک‌اند:</b> <bdi>Python</bdi>، <bdi>Django</bdi>، <bdi>Django REST Framework</bdi>،
+            <bdi>FastAPI</bdi>، <bdi>REST API</bdi>، <bdi>PostgreSQL</bdi>، <bdi>SQL</bdi>،
+            <bdi>Redis</bdi>، <bdi>Celery</bdi>
+          </li>
+          <li>
+            <b>هوش مصنوعی:</b> ساخت ایجنت، <bdi>LangGraph</bdi>، سرور <bdi>MCP</bdi>،
+            <bdi>RAG</bdi>، اتصال به <bdi>LLM</bdi>، ارزیابی <bdi>LLM</bdi>، مهندسی پرامپت
+          </li>
+          <li>
+            <b>ایجنت‌های کدنویسی:</b> <bdi>Claude Code</bdi>، <bdi>Codex</bdi>، <bdi>Cursor</bdi>،
+            <bdi>Antigravity</bdi>
+          </li>
+          <li>
+            <b>فرانت‌اند:</b> <bdi>TypeScript</bdi>، <bdi>React</bdi>، <bdi>Next.js</bdi>،
+            <bdi>Tailwind CSS</bdi>
+          </li>
+          <li>
+            <b>تست و استقرار:</b> <bdi>Docker</bdi>، <bdi>Linux</bdi>، <bdi>Git</bdi>،
+            <bdi>CI/CD</bdi>، <bdi>GitHub Actions</bdi>، <bdi>pytest</bdi>، <bdi>Playwright</bdi>
+          </li>
+          <li><b>زبان‌ها:</b> انگلیسی در سطح کاری حرفه‌ای، فارسی زبان مادری</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>تحصیلات</h2>
+        <div class="entry">
+          <h3>کارشناسی ارشد مهندسی نرم‌افزار، دانشگاه آزاد اسلامی، واحد علوم و تحقیقات</h3>
+          <p class="meta">2025 تاکنون · تهران، ایران</p>
+        </div>
+        <div class="entry">
+          <h3>کارشناسی علوم کامپیوتر، دانشگاه گیلان</h3>
+          <p class="meta">2020 تا 2024 · رشت، ایران</p>
+          <ul>
+            <li>مقام دوم مسابقۀ تیمی برنامه‌نویسی <bdi>Python</bdi> دانشگاه در 2023</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

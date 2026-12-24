@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sina Amareh, Backend & AI Engineer, Résumé</title>
+    <style>
+      /* Static files on purpose: Chromium embeds variable fonts as Type 3, which some parsers dislike. */
+      @font-face {
+        font-family: Inter;
+        font-weight: 400;
+        src: url("fonts/inter-latin-400-normal.woff2");
+      }
+      @font-face {
+        font-family: Inter;
+        font-weight: 600;
+        src: url("fonts/inter-latin-600-normal.woff2");
+      }
+      @font-face {
+        font-family: "Bricolage Grotesque";
+        font-weight: 700;
+        src: url("fonts/bricolage-grotesque-latin-700-normal.woff2");
+      }
+      @page {
+        size: A4;
+        margin: 10mm 15mm 8mm;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font: 400 9.2pt/1.37 Inter, sans-serif;
+        color: #23211d;
+        /* Ligatures (fi, fl) come out as odd characters in some résumé parsers. */
+        font-variant-ligatures: none;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      h1,
+      h2 {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 700;
+        color: #14120f;
+      }
+      h1 {
+        font-size: 25pt;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .title {
+        margin-top: 1.2mm;
+        font-size: 11.5pt;
+        font-weight: 600;
+        color: #9a5b0e;
+      }
+      .contact {
+        color: #4d4942;
+      }
+      .title + .contact {
+        margin-top: 1.6mm;
+      }
+      h2 {
+        margin: 2.6mm 0 1mm;
+        padding-bottom: 0.7mm;
+        border-bottom: 0.6pt solid #d8d3c8;
+        font-size: 11.5pt;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: 9.9pt;
+        font-weight: 600;
+        line-height: 1.35;
+        color: #14120f;
+        break-after: avoid;
+      }
+      /* Dates sit right under the job, in reading order: parsers keep them attached. */
+      .meta {
+        color: #5b564d;
+      }
+      .entry + .entry {
+        margin-top: 1.8mm;
+      }
+      ul {
+        margin-top: 0.4mm;
+        padding-left: 4.2mm;
+      }
+      li {
+        padding-left: 0.4mm;
+      }
+      li::marker {
+        color: #9a5b0e;
+      }
+      .projects li + li {
+        margin-top: 0.4mm;
+      }
+      .skills {
+        padding-left: 0;
+        list-style: none;
+      }
+      .skills li {
+        padding-left: 0;
+      }
+      b {
+        font-weight: 600;
+        color: #14120f;
+      }
+      .link {
+        color: #9a5b0e;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sina Amareh</h1>
+      <p class="title">Backend & AI Engineer</p>
+      <p class="contact">
+        Tehran, Iran (UTC+3:30), available remotely ·
+        <a href="mailto:sinaamareh0263@gmail.com">sinaamareh0263@gmail.com</a><span id="phone"></span>
+      </p>
+      <p class="contact">
+        <a href="https://sinaamareh.ir">sinaamareh.ir</a> ·
+        <a href="https://github.com/Sina-Amare">github.com/Sina-Amare</a> ·
+        <a href="https://www.linkedin.com/in/sina-amare-909987286/"
+          >linkedin.com/in/sina-amare-909987286</a
+        >
+      </p>
+    </header>
+
+    <main>
+      <section>
+        <h2>Summary</h2>
+        <p>
+          Backend and AI engineer who takes products from idea to launch. Builds web platforms with Python, Django and FastAPI, and AI agents with LangGraph and MCP. Cut AI running costs by about 70% in a previous role.
+        </p>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+
+        <div class="entry">
+          <h3>Founder & Software Engineer, PremShop</h3>
+          <p class="meta">
+            2026 – Present · Tehran, Iran ·
+            <a class="link" href="https://premshop.ir">premshop.ir</a> ·
+            <a class="link" href="https://github.com/Sina-Amare/premshop"
+              >github.com/Sina-Amare/premshop</a
+            >
+          </p>
+          <ul>
+            <li>
+              Took an online shop for digital subscriptions and gift cards from idea to launch, and run the business.
+            </li>
+            <li>
+              Built the full platform with Python, Django, PostgreSQL and Redis: storefront, customer accounts, checkout, order management, admin panel and a Telegram bot.
+            </li>
+            <li>Protected customer data with encryption, access logging and tested backups.</li>
+            <li>
+              Set up automated testing with GitHub Actions and Docker deployment with rollback.
+            </li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>AI Training & Evaluation (Contract), Mercor</h3>
+          <p class="meta">Apr 2026 – Present · San Francisco, CA, USA (Remote)</p>
+          <ul>
+            <li>
+              Write challenging questions that show where leading AI models fail in web research and complex reasoning.
+            </li>
+            <li>Prepare the reference answers and grading criteria used to score the models.</li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>Software Developer, Dekamond</h3>
+          <p class="meta">2025 (6 months) · Tehran, Iran (Hybrid)</p>
+          <ul>
+            <li>
+              Cut AI running costs by about 70% through model routing, caching and prompt optimization.
+            </li>
+            <li>
+              Built AI features for Kaleri.ai, including RAG systems and AI workflows with LangGraph
+              and FastAPI.
+            </li>
+            <li>
+              Developed Python automation, web scraping and internal tools for teams across the
+              company.
+            </li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <h3>Django Developer, Arnikup</h3>
+          <p class="meta">2024 (6 months, including a 2-month internship) · Tehran, Iran (Remote)</p>
+          <ul>
+            <li>
+              Built REST APIs for a food delivery platform with Django REST Framework and PostgreSQL,
+              in a team of five.
+            </li>
+            <li>
+              Moved order processing and notifications to background tasks with Celery and Redis, and set up Docker.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <ul class="projects">
+          <li>
+            <b>AI Agents for Business Analysis and Research (private company systems):</b> analyze every
+            department against predefined business criteria, write reports with recommendations for
+            managers, and turn daily posts on X into short briefs with sources. Built with LangGraph
+            and a custom MCP server.
+          </li>
+          <li>
+            <b>ScrapeGPT:</b> web app that turns web pages into structured data, with AI suggesting what to extract. Python, FastAPI, PostgreSQL, React.
+            <a class="link" href="https://github.com/Sina-Amare/scrape-gpt"
+              >github.com/Sina-Amare/scrape-gpt</a
+            >
+          </li>
+          <li>
+            <b>RubricEval:</b> AI code review tool that scores code against custom criteria and shows the evidence for each score. Python, FastAPI, Next.js.
+            <a class="link" href="https://github.com/Sina-Amare/rubric-eval"
+              >github.com/Sina-Amare/rubric-eval</a
+            >
+          </li>
+          <li>
+            <b>PromptAmp:</b> browser extension, published on Firefox Add-ons, that turns rough drafts into clear AI prompts. TypeScript.
+            <a class="link" href="https://github.com/Sina-Amare/promptamp"
+              >github.com/Sina-Amare/promptamp</a
+            >
+          </li>
+          <li>
+            <b>AI Assistant on <a href="https://sinaamareh.ir">sinaamareh.ir</a>:</b> answers questions about my work in English and Persian. RAG, Next.js.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Skills</h2>
+        <ul class="skills">
+          <li>
+            <b>Backend:</b> Python, Django, Django REST Framework, FastAPI, REST APIs, PostgreSQL, SQL,
+            Redis, Celery
+          </li>
+          <li>
+            <b>AI:</b> AI agents, LangGraph, MCP servers, RAG, LLM integration, prompt engineering, LLM
+            evaluation
+          </li>
+          <li><b>AI coding agents:</b> Claude Code, Codex, Cursor, Antigravity</li>
+          <li><b>Frontend:</b> TypeScript, React, Next.js, Tailwind CSS</li>
+          <li>
+            <b>Testing and DevOps:</b> Docker, Linux, Git, CI/CD (GitHub Actions), pytest, Playwright
+          </li>
+          <li><b>Languages:</b> English (professional), Persian (native)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="entry">
+          <h3>M.Sc. Software Engineering, Islamic Azad University, Science and Research Branch</h3>
+          <p class="meta">2025 – Present · Tehran, Iran</p>
+        </div>
+        <div class="entry">
+          <h3>B.Sc. Computer Science, University of Guilan</h3>
+          <p class="meta">2020 – 2024 · Rasht, Iran</p>
+          <ul>
+            <li>2nd place, university team programming competition (Python, 2023)</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

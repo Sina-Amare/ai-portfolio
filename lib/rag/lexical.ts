@@ -79,18 +79,47 @@ function indexOf(chunks: KBChunk[]): Index {
 }
 
 /**
- * The query's terms: its Latin-script words plus the canonical name of any
- * project or employer it names, in any spelling («اسکرپ», "Kaleri", "BI agents").
- * ponytail: the notes are English (two workplace-agent summaries aside, whose
- * Persian function words would make any Persian question look on-topic), so
- * Persian words are dropped: a Persian question reaches the index through the
- * Latin terms and names in it, and a Persian suggestion chip through its English
- * twin (same place in lib/i18n). A FA→EN term map is the upgrade if Persian
- * fallback recall matters.
+ * What Persian visitors ask about, in the words the English notes use. Matched
+ * inside the folded text (no ZWNJ), so «پروژه‌هات» and «پروژه‌هایی» both count.
+ * ponytail: the topics the golden set asks about, not a dictionary; add a row
+ * when `/admin` shows a Persian "Keyword fallback" question being declined.
+ */
+const FA_TERMS: [RegExp, string][] = [
+  [/(?<!آ)درس|دانشگاه|تحصیل|ارشد/, "study university"], // not «آدرس»
+  [/سابقه|تجربه/, "experience"],
+  [/رزومه/, "résumé"],
+  [/مهارت|تکنولوژی|ابزار/, "skill stack"],
+  [/سبک کار|روش کار/, "working style"],
+  [/حقوق|دستمزد/, "salary"],
+  [/کار جدید|همکاری|استخدام|در دسترس/, "available work"],
+  [/تماس|ایمیل|لینکدین/, "contact email"],
+  [/انگلیسی/, "english"],
+  [/اهل کجا|کجایی|کجا زندگی/, "based tehran"],
+  [/پروژه/, "project"],
+  [/کسب ?و ?کار/, "business"],
+  [/سایت|فروشگاه/, "website shop"],
+  [/ایجنت/, "agent"],
+  [/ایجنت(?:های)? کاری/, "workplace"],
+  [/هوش مصنوعی/, "ai"],
+  [/بررسی/, "review"],
+  [/تست/, "test"],
+  [/چت/, "chatbot chat"],
+  [/ذخیره/, "save"],
+  [/مدل/, "model"],
+];
+
+/**
+ * The query's terms: its Latin-script words, the canonical name of any project
+ * or employer it names, in any spelling («اسکرپ», "Kaleri", "BI agents"), and
+ * for Persian its topics (FA_TERMS) or, for a suggestion chip, its English twin
+ * (same place in lib/i18n). Other Persian words are dropped: the few Persian
+ * notes would make any Persian question look on-topic by its function words.
  */
 function queryTerms(query: string): string[] {
-  const twin = CHIP_TWINS.get(normalize(query)) ?? "";
-  const terms = new Set(tokenize(`${query} ${twin} ${entitiesIn(query).join(" ")}`));
+  const folded = normalize(query);
+  const twin = CHIP_TWINS.get(folded);
+  const topics = twin ?? FA_TERMS.flatMap(([re, en]) => (re.test(folded) ? en : [])).join(" ");
+  const terms = new Set(tokenize(`${query} ${topics} ${entitiesIn(query).join(" ")}`));
   return [...terms].filter((t) => LATIN.test(t));
 }
 const CHIP_TWINS = new Map(ui.fa.suggestions.map((q, i) => [normalize(q), ui.en.suggestions[i]]));
@@ -110,7 +139,9 @@ export function lexicalRetrieve(chunks: KBChunk[], query: string, k: number): Sc
     const d = ix.df.get(t) ?? 0;
     return Math.log(1 + (n - d + 0.5) / (d + 0.5));
   };
-  const terms = queryTerms(query).map((t) => [t, idf(t)] as const);
+  // A name counts double: ten projects have "tests", and the one asked about comes first.
+  const named = new Set(tokenize(entitiesIn(query).join(" ")));
+  const terms = queryTerms(query).map((t) => [t, idf(t) * (named.has(t) ? 2 : 1)] as const);
   const total = terms.reduce((a, [, w]) => a + w, 0);
   if (!total) return [];
   const scored: ScoredChunk[] = [];

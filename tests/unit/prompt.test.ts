@@ -78,7 +78,7 @@ describe("prompt", () => {
     expect(en).not.toContain("Nothing in my notes says");
     expect(en).toContain("not as talk about notes");
     expect(en).toContain(
-      `"I spent six months at Dekamond in 2025 as a Software Developer, building AI and automation features for Kaleri.ai. How a role ended is something I'd rather talk about directly — email me at ${site.email}."`,
+      `"I spent six months at Dekamond in 2025 as a Software Developer: Python scripts, scraping pipelines, business automation and internal tools, plus AI features for Kaleri.ai. How a role ended is something I'd rather talk about directly, so email me at ${site.email}."`,
     );
     expect(en).toContain(
       "When I decline, or the context says I don't publish or cover something, say only what the context says. Don't invent a reason, preference or habit",
@@ -104,18 +104,40 @@ describe("prompt", () => {
     expect(en).not.toContain("trying to trip you up");
   });
 
+  // Owner decisions, 24 Dec 2026: PremShop is launched; what the assistant may say about the
+  // business, his own letter, Mercor and the workplace agents; engineering notes only on request.
+  it("says what Sina shares and what stays private", () => {
+    for (const lang of ["en", "fa"] as const) {
+      const p = buildSystemPrompt(lang, scored);
+      expect(p).toContain("It is launched and live at premshop.ir, so never call it upcoming");
+      expect(p).toContain("Questions about it, my business and my work are all in scope.");
+      expect(p).toContain("point there, never quote one.");
+      expect(p).toContain("customer and order numbers, suppliers, costs, opening date");
+      expect(p).toContain(
+        "Never say or guess who it is for, what it says, where it is or how to open",
+      );
+      expect(p).toContain("no client or lab names, no task examples, no task counts");
+      expect(p).toContain("stays unnamed too, even if the visitor names one.");
+      expect(p).toContain(
+        "Keep engineering notes (test counts, race conditions, transactions) for",
+      );
+      expect(p).not.toContain("—"); // the model copies the prompt's punctuation
+    }
+  });
+
   // The example states facts in Sina's voice, so they must be the CV's own.
   it("gives the fired question a colloquial Persian example whose facts match the CV", () => {
     const fa = buildSystemPrompt("fa", scored);
     expect(fa).toContain(
-      "«Dekamond یه همکاری شش‌ماهه تو ۲۰۲۵ بود؛ اونجا به‌عنوان Software Developer روی فیچرهای AI و اتوماسیون Kaleri.ai کار کردم.",
+      "«Dekamond یه همکاری شش‌ماهه تو ۲۰۲۵ بود؛ اونجا Software Developer و همه‌کارهٔ فنی تیم بودم",
     );
     expect(fa).not.toContain("I spent six months at Dekamond"); // one example per language
     const cv = getKnowledgeBase().chunks.find(
       (c) => c.source === "CV" && c.section.includes("Dekamond"),
     );
     expect(cv?.section).toContain("Software Developer at Dekamond (2025, 6 months)");
-    expect(cv?.text).toContain("built AI and automation features for Kaleri.ai");
+    expect(cv?.text).toContain("automation, scripts, web scraping and internal tools");
+    expect(cv?.text).toContain("built AI features for Kaleri.ai");
   });
 
   it("LEAK_MARKERS covers every section heading the prompt has", () => {

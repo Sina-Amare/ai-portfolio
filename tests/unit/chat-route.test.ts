@@ -827,11 +827,11 @@ describe("POST /api/chat", () => {
   // got the error reply, though the answer ladder worked. (Questions here are not
   // asked elsewhere in the file: the embedding cache would skip the failing call.)
   describe("when the embedding API is down", () => {
-    const scrapegpt = {
-      id: "scrapegpt#0",
-      source: "Project: ScrapeGPT",
+    const premshop = {
+      id: "premshop#0",
+      source: "Project: PremShop",
       section: "Overview",
-      text: "ScrapeGPT is my self-hosted, AI-assisted web scraper.",
+      text: "PremShop is my own online shop for digital subscriptions and gift cards.",
       embedding: [0, 0, 1],
     };
     let warn: ReturnType<typeof vi.spyOn>;
@@ -841,7 +841,7 @@ describe("POST /api/chat", () => {
       vi.mocked(getKnowledgeBase).mockReturnValue({
         ...kb,
         count: 2,
-        chunks: [...kb.chunks, scrapegpt],
+        chunks: [...kb.chunks, premshop],
       });
       warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     });
@@ -852,21 +852,21 @@ describe("POST /api/chat", () => {
     });
 
     it("answers from keyword matches through the normal ladder, flagged in the log", async () => {
-      const chip = ui.fa.suggestions[0]; // "ScrapeGPT چیه؟"
+      const chip = ui.fa.suggestions[1]; // "PremShop چیه؟"
       const { text, raw } = await callChat({ messages: [userMessage(chip)], lang: "fa" });
       expect(text).toContain("Sina built");
       expect(raw).toContain("data-sources");
       expect(streamText).toHaveBeenCalledTimes(1);
       // Grounded on the chunk the keywords found, not on everything.
-      expect(capture.system).toContain(scrapegpt.text);
+      expect(capture.system).toContain(premshop.text);
       expect(capture.system).not.toContain("Sina built RAG systems at Dekamond.");
       // The error's status and message only, never the question.
       expect(warn).toHaveBeenCalledWith(
         "[chat] embedding failed → lexical fallback: Embedding rate-limited (429)",
       );
       const [, outcome, turn] = vi.mocked(noteChat).mock.calls[0]!;
-      expect(outcome).toEqual({ outcome: "answered", topic: "Project: ScrapeGPT", chip: true });
-      expect(turn).toMatchObject({ retrieval: "lexical", sources: ["Project: ScrapeGPT"] });
+      expect(outcome).toEqual({ outcome: "answered", topic: "Project: PremShop", chip: true });
+      expect(turn).toMatchObject({ retrieval: "lexical", sources: ["Project: PremShop"] });
 
       // A keyword-grounded chip answer isn't cached: asking again runs the ladder again.
       await callChat({ messages: [userMessage(chip)], lang: "fa" });

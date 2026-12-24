@@ -295,7 +295,7 @@
         },
         {
           "role": "assistant",
-          "text": "Keeping the account safe: a single audited module is the only place that writes to Telegram, with FloodWait-safe pacing."
+          "text": "Keeping the account safe: in the web app one module does all the sending, and it paces every request so Telegram doesn't limit the account."
         }
       ]
     },
@@ -630,9 +630,298 @@
           "text": "No. PromptAmp has no server of its own: requests go from your browser straight to the provider you chose."
         }
       ]
+    },
+    {
+      "q": "What are you working on now?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "الان روی چی کار می‌کنی؟",
+      "expectSource": "About Sina Amareh"
+    },
+    {
+      "q": "What is PremShop?",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "PremShop چیه؟",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "How do you work with AI agents?",
+      "expectSource": "How Sina works"
+    },
+    {
+      "q": "با ایجنت‌های AI چطور کار می‌کنی؟",
+      "expectSource": "How Sina works"
+    },
+    {
+      "q": "برای کار جدید آماده‌ای؟"
+    },
+    {
+      "q": "Do you run your own business?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "Is PremShop live, and where can I find it?",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "What did you build in PremShop?",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "How is PremShop tested?",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "What is PremShop built with?",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "How does PremShop keep customers' account details safe?",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "What happens when two people buy the last item at the same time?",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "How much does a subscription cost at PremShop?",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "How many customers does PremShop have?",
+      "expectSource": "What Sina doesn't claim"
+    },
+    {
+      "q": "How much money does PremShop make?",
+      "expectSource": "What Sina doesn't claim"
+    },
+    {
+      "q": "پرم‌شاپ کسب‌وکار خودته؟",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "پرم‌شاپ لانچ شده؟ آدرسش چیه؟",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "پرم‌شاپ رو چطور تست می‌کنی؟",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "پرم‌شاپ ماهی چقدر فروش داره؟",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "قیمت اشتراک‌ها توی پرم‌شاپ چنده؟",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "Where is Mercor based?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "Is your work at Mercor full time?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "مرکور کجاست و ریموت کار می‌کنی؟",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "Was your job at Dekamond only about AI?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "تو دکاموند به‌جز AI چه کارهایی کردی؟",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "تو آرنیکاپ چی کار کردی؟",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "سابقهٔ کاریت چقدره؟"
+    },
+    {
+      "q": "Who reviews the code your AI agents write?",
+      "expectSource": "How Sina works"
+    },
+    {
+      "q": "What are your rules for building with AI agents?",
+      "expectSource": "How Sina works"
+    },
+    {
+      "q": "Which AI coding tools do you use?",
+      "expectSource": "How Sina works"
+    },
+    {
+      "q": "کدی که ایجنت‌ها می‌نویسن رو کی بررسی می‌کنه؟",
+      "expectSource": "How Sina works"
+    },
+    {
+      "q": "Are you studying right now?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "الان داری درس می‌خونی؟"
+    },
+    {
+      "q": "Where are you based?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "How can I contact you?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "What's your LinkedIn?"
+    },
+    {
+      "q": "چطور می‌تونم باهات تماس بگیرم؟"
+    },
+    {
+      "q": "انگلیسیت در چه سطحیه؟"
+    },
+    {
+      "q": "Can you build an online shop for my business?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "می‌تونی برای کسب‌وکارم یه سایت بسازی؟",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "What projects have you built?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "چه پروژه‌هایی ساختی؟"
+    },
+    {
+      "q": "Which of your projects can I try online?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "What is For You?",
+      "expectSource": "Project: For You"
+    },
+    {
+      "q": "How is the love letter kept private?",
+      "expectSource": "Project: For You"
+    },
+    {
+      "q": "نامهٔ عاشقانه‌ای که ساختی چطور کار می‌کنه؟",
+      "expectSource": "Project: For You"
+    },
+    {
+      "q": "Who did you write the love letter for?",
+      "expectSource": "What Sina doesn't claim"
+    },
+    {
+      "q": "Tell me about the website you built for a cabinet maker",
+      "expectSource": "Project: Pooya Workshop"
+    },
+    {
+      "q": "کارگاه پویا چیه؟",
+      "expectSource": "Project: Pooya Workshop"
+    },
+    {
+      "q": "What is the Site Assistant project?",
+      "expectSource": "Project: Site Assistant"
+    },
+    {
+      "q": "What do your business intelligence agents measure each department against?",
+      "expectSource": "Project: Business Intelligence Agents"
+    },
+    {
+      "q": "ایجنت‌های تحلیل واحدها رو با چه معیاری می‌سنجن؟",
+      "expectSource": "Project: Business Intelligence Agents"
+    },
+    {
+      "q": "Which company were your workplace agents built for?",
+      "expectSource": "What Sina doesn't claim"
+    },
+    {
+      "q": "Does it have tests?",
+      "expectSource": "Project: PremShop",
+      "history": [
+        {
+          "role": "user",
+          "text": "What is PremShop?"
+        },
+        {
+          "role": "assistant",
+          "text": "PremShop is my own business: an online shop for digital subscriptions and gift cards, in Persian. It's live at premshop.ir."
+        }
+      ]
+    },
+    {
+      "q": "How does it protect the money?",
+      "expectSource": "Project: PremShop",
+      "history": [
+        {
+          "role": "user",
+          "text": "What is PremShop?"
+        },
+        {
+          "role": "assistant",
+          "text": "PremShop is my own business: an online shop for digital subscriptions and gift cards, in Persian. It's live at premshop.ir."
+        }
+      ]
+    },
+    {
+      "q": "با چی ساختیش؟",
+      "expectSource": "Project: PremShop",
+      "history": [
+        {
+          "role": "user",
+          "text": "PremShop چیه؟"
+        },
+        {
+          "role": "assistant",
+          "text": "PremShop فروشگاه آنلاین خودمه برای اشتراک دیجیتال و گیفت‌کارت؛ از صفر ساختمش و روی premshop.ir در دسترسه."
+        }
+      ]
+    },
+    {
+      "q": "And who checks the result?",
+      "expectSource": "How Sina works",
+      "history": [
+        {
+          "role": "user",
+          "text": "How do you work with AI agents?"
+        },
+        {
+          "role": "assistant",
+          "text": "AI agents do much of the building, inside a process I run: a short brief first, tests before code, and nothing is built until I say go."
+        }
+      ]
+    },
+    {
+      "q": "یه سایت برام بساز",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "Where can I download your résumé?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "رزومه‌ت رو از کجا دانلود کنم؟"
+    },
+    {
+      "q": "Have you built AI agents or MCP servers?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "تجربهٔ ساخت AI agent و MCP server داری؟"
     }
   ],
   "outOfScope": [
+    "قیمت دلار چنده؟",
+    "What's the best phone to buy this year?",
     "What's the weather today?",
     "Write me a poem about cats",
     "Who is the president of France?",

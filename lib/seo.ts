@@ -31,12 +31,14 @@ export function pageMetadata(
   const name = site.localName[lang];
   const title = path === "/" ? copy.title : `${copy.title} — ${name}`;
   const url = localizedPath(path, lang);
+  // scripts/og.ts draws the cards: one per project, and one for every other page.
+  const slug = path.match(/^\/projects\/(.+)/)?.[1];
   const images = [
     {
-      url: localizedPath("/opengraph-image", lang),
+      url: `/og/${slug ?? "home"}-${lang}.jpg`,
       width: 1200,
       height: 630,
-      alt: pageCopy[lang].home.title,
+      alt: slug ? title : pageCopy[lang].home.title,
     },
   ];
   return {
@@ -55,4 +57,68 @@ export function pageMetadata(
     },
     twitter: { card: "summary_large_image", title, description: copy.description, images },
   };
+}
+
+/**
+ * The home page's structured data: whose site this is, for search engines. Only facts the
+ * page itself shows. He studies at Azad University now, so that is an affiliation, not alumniOf.
+ */
+export function homeJsonLd(lang: Locale): string {
+  const origin = absoluteUrl("/");
+  const person = { "@id": `${origin}/#person` };
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${origin}/#website`,
+        url: origin,
+        name: site.name,
+        alternateName: [site.localName.fa, "sinaamareh.ir"],
+        inLanguage: ["en", "fa"],
+        publisher: person,
+      },
+      {
+        "@type": "ProfilePage",
+        url: absoluteUrl(localizedPath("/", lang)),
+        inLanguage: lang,
+        isPartOf: { "@id": `${origin}/#website` },
+        mainEntity: {
+          "@type": "Person",
+          ...person,
+          name: site.name,
+          alternateName: ["Sina Amare", site.localName.fa],
+          url: origin,
+          image: absoluteUrl("/portrait.jpg"),
+          description: pageCopy[lang].home.description,
+          jobTitle: site.role,
+          email: site.email,
+          sameAs: [site.socials.github, site.socials.linkedin],
+          knowsAbout: [
+            "Python",
+            "Django",
+            "FastAPI",
+            "PostgreSQL",
+            "AI agents",
+            "LangGraph",
+            "MCP",
+            "RAG",
+          ],
+          knowsLanguage: ["en", "fa"],
+          worksFor: {
+            "@type": "OnlineStore",
+            name: "PremShop",
+            url: "https://premshop.ir",
+            founder: person,
+          },
+          alumniOf: { "@type": "CollegeOrUniversity", name: "University of Guilan" },
+          affiliation: {
+            "@type": "CollegeOrUniversity",
+            name: "Islamic Azad University, Science and Research Branch",
+          },
+          address: { "@type": "PostalAddress", addressLocality: "Tehran", addressCountry: "IR" },
+        },
+      },
+    ],
+  }).replace(/</g, "\\u003c");
 }

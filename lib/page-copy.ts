@@ -7,12 +7,12 @@ export const pageCopy = {
     home: {
       title: `${site.name} — ${site.role}`,
       description:
-        "Python backend & AI/LLM engineer. Resilient backend services, multi-provider LLM apps, and RAG. Ask my AI assistant anything about my work.",
+        "Backend and AI engineer in Tehran, and the founder of PremShop. See my projects and experience, or ask the AI assistant about my work.",
     },
     projects: {
       title: "Projects",
       description:
-        "Open-source projects and two workplace agents by Sina Amareh, with the problems, workflows, and engineering decisions behind them.",
+        "PremShop, open-source tools and two private AI agents by Sina Amareh: what each one does and how it was built.",
     },
     privacy: {
       meta: "What this site measures, what it deliberately doesn't, and how long anything is kept.",
@@ -33,7 +33,7 @@ export const pageCopy = {
         "the pages you open, in order (for example, / then /projects)",
         "active time on each page: time only counts while the tab is visible and you have scrolled, clicked, tapped or typed in the last minute",
         "which sections of a page were on screen, and for how long",
-        "a few actions: asking the assistant a question (a suggested one or your own), sending the contact form, downloading the résumé, following a link to another site such as GitHub, LinkedIn or email, opening an image gallery or the command palette, and switching language",
+        "a few actions: asking the assistant a question (a suggested one or your own), sending the contact form, downloading the résumé, following a link to another site such as GitHub, LinkedIn or email, opening an image gallery or the command menu, and switching language",
         "your chat with the assistant: each question you ask and the reply you got, whether it was answered, and the topic the answer drew on (more below)",
         "the referring site's hostname (for example, google.com), never the full URL or search terms",
         "country, city and timezone, which Vercel derives from your connection; nothing is read from your device",
@@ -46,14 +46,14 @@ export const pageCopy = {
         "Pages opened less than 30 minutes apart count as one visit. To know that, the server keeps a short-lived pointer from your pseudonymous visitor ID to your current visit, which expires after 30 minutes without activity. It lives on the server, not on your device.",
       ipTitle: "Your IP address is never stored",
       ip: "To distinguish visitors without identifying them, the server makes a one-way SHA-256 hash of your IP address and browser user-agent, combined with a secret salt. Only the hash is stored; the IP address itself is never stored, logged, or retained.",
-      salt: "The salt changes each calendar month and expires with it. After that, even I cannot recompute the hashes or link visitors across months. The dashboard therefore reports visitors and returning visitors within the current month.",
+      salt: "The salt changes each calendar month, and the old one is deleted soon after. From then on, even I cannot recompute the hashes or link visitors across months. The dashboard therefore reports visitors and returning visitors within the current month.",
       retentionTitle: "Retention",
       retention:
-        "Chat questions and replies are kept for 30 days. Each visit's record (the other details above, without any IP address) is kept for 90 days. Daily and monthly totals are kept for at most 400 days. All of it expires automatically.",
+        "Chat questions and replies are kept for 30 days. Each visit's record (the other details above, without any IP address) is kept for 90 days. Daily and monthly totals are kept for at most 400 days. All of it expires automatically. I also get a daily summary through Telegram: totals, sources and chat topics, and a few visits with their city, device and actions. It never includes the text of a chat, and it stays in my Telegram until I delete it.",
       botsTitle: "Automated traffic",
       bots: "Crawlers, bots and automated browsers are filtered out before anything is recorded, so the counts reflect people rather than machines.",
       chatTitle: "The assistant and the contact form",
-      chat: "When you ask the assistant a question, the conversation is sent to the AI providers that generate the answer (Groq, Google Gemini and OpenRouter) and handled under their terms. This site also keeps your questions and the assistant's replies for 30 days, linked to your anonymous visit (never to a name or IP address), so I can see what people ask and improve the answers. Only I can read them, in the private dashboard, and they are deleted automatically after 30 days. Please don't share sensitive personal information in the chat.",
+      chat: "When you ask the assistant a question, the conversation is sent to the AI providers that generate the answer (Groq, Google Gemini and OpenRouter) and handled under their terms. This site also keeps your questions and the assistant's replies for 30 days, linked to the ID of your visit (never to a name or IP address), so I can see what people ask and improve the answers. Only I can read them, in the private dashboard, and they are deleted automatically after 30 days. Please don't share sensitive personal information in the chat.",
       contactForm:
         "A message you send through the contact form, with the name and email you enter, is delivered to me through Telegram and isn't stored on this site.",
       contactTitle: "Questions, or want your data removed?",
@@ -255,14 +255,14 @@ export const pageCopy = {
   fa: {
     skip: "برو به محتوای اصلی",
     home: {
-      title: `${site.localName.fa} — توسعه‌دهندهٔ بک‌اند و AI`,
+      title: `${site.localName.fa} — مهندس بک‌اند و AI`,
       description:
-        "من سینا آماره‌ام؛ با Python بک‌اند و برنامه‌های AI می‌سازم. از پروژه‌ها و تجربه‌هام از دستیار سایت بپرس.",
+        "من سینا آماره‌ام، مهندس بک‌اند و AI و بنیان‌گذار PremShop. پروژه‌ها و تجربه‌هام رو اینجا ببین یا از دستیار سایت بپرس.",
     },
     projects: {
       title: "پروژه‌ها",
       description:
-        "پروژه‌های متن‌باز و دو ایجنت کاری سینا آماره؛ با توضیح مسئله، مسیر کار و تصمیم‌های فنی.",
+        "فروشگاه PremShop، ابزارهای متن‌باز و دو ایجنت AI از سینا آماره؛ هر کدوم چه کاری می‌کنه و چطور ساخته شده.",
     },
     privacy: {
       meta: "این سایت چه اطلاعاتی از بازدیدها نگه می‌داره و تا کی؟",
@@ -270,13 +270,13 @@ export const pageCopy = {
       title: "این سایت از بازدیدها چی می‌فهمه؟",
       intro:
         "بازدیدها رو اندازه می‌گیرم تا بدونم کسی سایت رو می‌خونه یا نه و کدوم بخش‌ها ارزش بهتر شدن دارن. تبلیغ و پروفایل‌سازی در کار نیست و آمار بازدید به کسی فروخته یا داده نمی‌شه.",
-      cookiesTitle: "بدون cookie تحلیلی یا ردیابی بین سایت‌ها",
+      cookiesTitle: "بدون cookie برای آمار، بدون ردیابی بین سایت‌ها",
       cookies:
         "برای آمار بازدیدها cookie نمی‌ذارم و چیزی روی دستگاهت ذخیره نمی‌کنم. این سایت تو رو در سایت‌های دیگه دنبال نمی‌کنه و بازدیدت رو با دادهٔ جای دیگه کنار هم نمی‌ذاره.",
       preferences:
-        "چند چیز روی دستگاهت می‌مونه، اون هم فقط وقتی ازشون استفاده کنی. اگه با دکمهٔ EN / فا زبان رو انتخاب کنی، یک cookie به اسم locale برای یک سال ذخیره می‌شه تا دفعهٔ بعد سایت با همون زبان باز بشه. تمی که انتخاب می‌کنی توی حافظهٔ مرورگرت می‌مونه، و گفت‌وگوی بازت با دستیار هم توی session storage همین تب، تا وقتی تب رو ببندی. هیچ‌کدوم از این‌ها برای آمار استفاده نمی‌شن.",
+        "چند چیز روی دستگاهت می‌مونه، اون هم فقط وقتی ازشون استفاده کنی. اگه با دکمهٔ EN / فا زبان رو انتخاب کنی، یه cookie به اسم locale برای یک سال ذخیره می‌شه تا دفعهٔ بعد سایت با همون زبان باز بشه. تمی که انتخاب می‌کنی توی حافظهٔ مرورگرت می‌مونه، و گفت‌وگوی بازت با دستیار هم توی session storage همین تب، تا وقتی تب رو ببندی. هیچ‌کدوم از این‌ها برای آمار استفاده نمی‌شن.",
       adminCookie:
-        "تنها cookieهای دیگه مال خودمه: وقتی وارد صفحهٔ مدیریت می‌شم، یک cookie برای ورود و یک نشانه ذخیره می‌شه که بازدیدهای خودم توی آمار نیاد. بازدیدکننده‌ها هیچ‌کدوم رو نمی‌گیرن.",
+        "تنها cookieهای دیگه مال خودمه: وقتی وارد صفحهٔ مدیریت می‌شم، یه cookie برای ورود و یه نشانه ذخیره می‌شه که بازدیدهای خودم توی آمار نیاد. برای بازدیدکننده‌ها هیچ‌کدوم ذخیره نمی‌شه.",
       recordedTitle: "چه چیزهایی ثبت می‌شن؟",
       recordedLead: "برای هر بازدید، سرور این‌ها رو ثبت می‌کنه:",
       recorded: [
@@ -284,27 +284,27 @@ export const pageCopy = {
         "صفحه‌هایی که باز می‌کنی، به ترتیب؛ مثلاً ⁦/⁩ و بعد ⁦/projects⁩",
         "زمان فعال روی هر صفحه؛ فقط وقتی حساب می‌شه که تب جلوی چشمت باشه و توی یک دقیقهٔ اخیر اسکرول، کلیک، لمس یا تایپ کرده باشی",
         "اینکه کدوم بخش‌های صفحه جلوی چشمت بودن و چقدر",
-        "چند کار مشخص: پرسیدن سؤال از دستیار (سؤال پیشنهادی یا سؤال خودت)، فرستادن فرم تماس، دانلود رزومه، رفتن به سایت‌های دیگه مثل GitHub، LinkedIn یا ایمیل، باز کردن گالری تصویر یا پالت فرمان، و عوض کردن زبان",
+        "چند کار مشخص: پرسیدن سؤال از دستیار (سؤال پیشنهادی یا سؤال خودت)، فرستادن فرم تماس، دانلود رزومه، رفتن به سایت‌های دیگه مثل GitHub و LinkedIn یا ایمیل، باز کردن گالری تصویر یا منوی دسترسی سریع، و عوض کردن زبان",
         "گفت‌وگوت با دستیار: هر سؤالی که می‌پرسی و جوابی که می‌گیری، اینکه جواب داده شد یا نه و موضوعی که جواب ازش کمک گرفته (پایین‌تر بیشتر توضیح دادم)",
-        "نام سایت ارجاع‌دهنده، مثلاً google.com؛ آدرس کامل یا عبارت جست‌وجو ثبت نمی‌شه",
-        "کشور، شهر و منطقهٔ زمانی که Vercel از اتصالت تشخیص می‌ده؛ چیزی از دستگاهت خوانده نمی‌شه",
+        "اسم سایتی که ازش اومدی، مثلاً google.com؛ آدرس کامل یا عبارت جست‌وجو ثبت نمی‌شه",
+        "کشور، شهر و منطقهٔ زمانی که Vercel از اتصالت تشخیص می‌ده؛ چیزی از دستگاهت خونده نمی‌شه",
         "نوع دستگاه (دسکتاپ، موبایل یا تبلت) و نوع مرورگر، از user-agent مرورگرت",
         "ساعت و روز هفته به وقت خودت",
-        "یک شناسهٔ ناشناس برای بازدیدکننده که پایین توضیحش دادم",
+        "یه شناسه برای هر بازدیدکننده که اسم و IP توش نیست؛ پایین توضیحش دادم",
       ],
-      visitTitle: "یک بازدید چطور تشخیص داده می‌شه؟",
+      visitTitle: "یه بازدید چطور تشخیص داده می‌شه؟",
       visit:
-        "صفحه‌هایی که با فاصلهٔ کمتر از ۳۰ دقیقه باز بشن یک بازدید حساب می‌شن. برای این کار سرور یک اشاره‌گر کوتاه‌مدت از شناسهٔ ناشناست به بازدید فعلیت نگه می‌داره که بعد از ۳۰ دقیقه بی‌فعالیتی پاک می‌شه. این اشاره‌گر روی سروره، نه روی دستگاهت.",
+        "صفحه‌هایی که با فاصلهٔ کمتر از ۳۰ دقیقه باز بشن یک بازدید حساب می‌شن. برای این کار سرور یادش می‌مونه که بازدید فعلی مال کدوم شناسه‌ست و بعد از ۳۰ دقیقه بی‌فعالیتی پاکش می‌کنه. این اطلاعات روی سروره، نه روی دستگاهت.",
       ipTitle: "آدرس IP ذخیره نمی‌شه",
-      ip: "برای اینکه بشه بازدیدهای یک نفر رو شمرد، سرور از IP و اطلاعات مرورگرش همراه با یک مقدار محرمانه، یک hash یک‌طرفه با SHA-256 می‌سازه. فقط همون hash ذخیره می‌شه؛ خود IP نه ذخیره می‌شه، نه توی log می‌مونه.",
-      salt: "اون مقدار محرمانه هر ماه عوض می‌شه و قبلی از بین می‌ره. بعد از اون حتی خودم هم نمی‌تونم hashهای ماه قبل رو دوباره بسازم یا بازدیدهای چند ماه رو به هم وصل کنم. برای همین آمار بازدیدکننده‌ها و برگشتی‌ها توی داشبورد فقط مربوط به ماه جاریه.",
+      ip: "برای اینکه بشه بازدیدهای یک نفر رو شمرد، سرور از IP و اطلاعات مرورگرش همراه با یه مقدار محرمانه، یه hash یک‌طرفه با SHA-256 می‌سازه. فقط همون hash ذخیره می‌شه؛ خود IP نه ذخیره می‌شه، نه توی log می‌مونه.",
+      salt: "اون مقدار محرمانه هر ماه عوض می‌شه و قبلی کمی بعدش پاک می‌شه. از اون به بعد حتی خودم هم نمی‌تونم hashهای ماه قبل رو دوباره بسازم یا بازدیدهای چند ماه رو به هم وصل کنم. برای همین آمار بازدیدکننده‌ها و برگشتی‌ها توی داشبورد فقط مربوط به ماه جاریه.",
       retentionTitle: "اطلاعات تا کی می‌مونن؟",
       retention:
-        "سؤال‌ها و جواب‌های چت ۳۰ روز می‌مونن. سابقهٔ هر بازدید (بقیهٔ موارد بالا، بدون IP) ۹۰ روز می‌مونه و شمارنده‌های روزانه و ماهانه حداکثر ۴۰۰ روز. همه‌شون خودکار پاک می‌شن.",
+        "سؤال‌ها و جواب‌های چت ۳۰ روز می‌مونن. سابقهٔ هر بازدید (بقیهٔ موارد بالا، بدون IP) ۹۰ روز می‌مونه و شمارنده‌های روزانه و ماهانه حداکثر ۴۰۰ روز. همه‌شون خودکار پاک می‌شن. هر روز هم یه خلاصه از بازدیدهای روز قبل توی تلگرام برام میاد: تعدادشون، از کجا اومدن، موضوع چت‌ها، و چند بازدید با شهر، نوع دستگاه و کارهایی که توی سایت انجام شده. متن چت‌ها هیچ‌وقت توش نیست و این خلاصه تا وقتی پاکش نکنم توی تلگرامم می‌مونه.",
       botsTitle: "بازدید ربات‌ها",
       bots: "بازدید ربات‌ها، خزنده‌ها و مرورگرهای خودکار قبل از ثبت آمار کنار گذاشته می‌شه تا عددها بازدید آدم‌ها رو نشون بدن.",
       chatTitle: "دستیار و فرم تماس",
-      chat: "وقتی از دستیار سؤال می‌پرسی، گفت‌وگو برای ساختن جواب به سرویس‌های AI فرستاده می‌شه (Groq، Google Gemini و OpenRouter) و طبق شرایط خودشون پردازش می‌شه. این سایت هم سؤال‌هات و جواب‌های دستیار رو ۳۰ روز نگه می‌داره، وصل به بازدید ناشناست (نه به اسم یا IP)، تا ببینم مردم چی می‌پرسن و جواب‌ها رو بهتر کنم. فقط خودم توی داشبورد خصوصی می‌بینمشون و بعد از ۳۰ روز خودکار پاک می‌شن. لطفاً اطلاعات شخصی حساس رو توی چت ننویس.",
+      chat: "وقتی از دستیار سؤال می‌پرسی، گفت‌وگو برای ساختن جواب به سرویس‌های AI فرستاده می‌شه (Groq و Google Gemini و OpenRouter) و طبق شرایط خودشون پردازش می‌شه. این سایت هم سؤال‌هات و جواب‌های دستیار رو ۳۰ روز نگه می‌داره، وصل به شناسهٔ همون بازدید (نه به اسم یا IP)، تا ببینم مردم چی می‌پرسن و جواب‌ها رو بهتر کنم. فقط خودم توی داشبورد خصوصی می‌بینمشون و بعد از ۳۰ روز خودکار پاک می‌شن. لطفاً اطلاعات شخصی حساس رو توی چت ننویس.",
       contactForm:
         "پیامی که با فرم تماس می‌فرستی، همراه اسم و ایمیلی که وارد می‌کنی، از طریق تلگرام به دستم می‌رسه و روی این سایت ذخیره نمی‌شه.",
       contactTitle: "سؤال داری یا می‌خوای اطلاعاتت پاک بشه؟",

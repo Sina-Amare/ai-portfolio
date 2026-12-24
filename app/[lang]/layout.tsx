@@ -62,17 +62,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     metadataBase: new URL(site.url),
     title: { default: home.title, template: `%s — ${name}` },
     description: home.description,
-    keywords: [
-      "Sina Amareh",
-      "Python developer",
-      "Backend engineer",
-      "AI engineer",
-      "LLM",
-      "RAG",
-      "FastAPI",
-      "Django",
-      "Next.js",
-    ],
     authors: [{ name, url: site.url }],
     creator: name,
     robots: { index: true, follow: true },
@@ -114,45 +103,6 @@ export default async function RootLayout({
             <Tracker />
           </LocaleProvider>
         </ThemeProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Person",
-              name: site.name,
-              jobTitle: site.role,
-              url: site.url,
-              email: site.email,
-              sameAs: [site.socials.github, site.socials.linkedin],
-              knowsAbout: [
-                "Python",
-                "FastAPI",
-                "Django",
-                "RAG",
-                "LLM application engineering",
-                "PostgreSQL",
-                "Docker",
-              ],
-              knowsLanguage: ["English", "Persian"],
-              alumniOf: [
-                {
-                  "@type": "CollegeOrUniversity",
-                  name: "University of Guilan",
-                },
-                {
-                  "@type": "CollegeOrUniversity",
-                  name: "Islamic Azad University",
-                },
-              ],
-              address: {
-                "@type": "PostalAddress",
-                addressLocality: "Tehran",
-                addressCountry: "IR",
-              },
-            }),
-          }}
-        />
       </body>
     </html>
   );

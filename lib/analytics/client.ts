@@ -49,7 +49,10 @@ export function linkEvent(href: string, origin: string): [EventName, string?] | 
     return null;
   }
   if (url.protocol === "mailto:") return ["outbound", "email"];
-  if (url.origin === origin) return url.pathname === site.resume ? ["resume_download"] : null;
+  if (url.origin === origin)
+    return (Object.values(site.resume) as string[]).includes(url.pathname)
+      ? ["resume_download"]
+      : null;
   const host = url.hostname.replace(/^www\./, "");
   if (host === "mail.google.com") return ["outbound", "email"];
   if (host === "linkedin.com") return ["outbound", "linkedin"];

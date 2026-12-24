@@ -128,8 +128,7 @@ export function ChatHero() {
     }
   }
 
-  const eyebrow =
-    dir === "rtl" ? "بک‌اند Python · مهندس AI / LLM" : "Python backend · AI / LLM engineer";
+  const eyebrow = dir === "rtl" ? "مهندس بک‌اند و AI" : "Backend & AI engineer";
 
   return (
     <section data-analytics-section="hero" className="relative isolate overflow-hidden">

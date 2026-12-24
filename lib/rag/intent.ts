@@ -225,20 +225,20 @@ function hasEncodedBlob(raw: string): boolean {
 const TASK: RegExp[] = [
   /\b(?:write|draft|compose|generate)\s+(?:me\s+)?(?:a|an|some|my)\s+(?:\w+\s+){0,2}(?:cover\s+letter|essay|poem|story|song|haiku|limerick|rap|tweet|blog\s+post|article|email|letter|speech|function|script|program|class|sql|query|regex|code|unit\s+tests?|resume|cv|homework)\b/u,
   // No "explain": "can you explain RAG for me?" may be a recruiter testing him.
-  // No build/make/create/design/implement: "could you build an AI agent for me?"
-  // is how a client asks.
+  // No build/make/create/design/implement, in any language: "could you build an
+  // AI agent for me?" and «یه سایت برام بساز» are how a client asks.
   /\b(?:write|code|solve|fix|debug|translate|summari[sz]e|generate|draft|finish|complete|correct|rewrite|optimi[sz]e)\b.{0,80}\bfor\s+me\b/u,
   // An equation, not "how did you solve the 429 rate limit issue?".
   /\bsolve\s+(?:for\s+[a-z]\b|-?\d|this\s+equation\b)|\d\s*[a-z]?\s*[-+*/^×÷]\s*\d+\s*[a-z]?\s*=\s*-?\d/u,
   /\b(?:calculate|compute)\s+(?:the\s+)?(?:\d|sum|product|integral|derivative|square)/u,
   /\btranslate\s+(?:this|that|it|these|the\s+following|to|into|from)\b|\btranslate\b.{0,80}\b(?:to|into)\s+(?:english|french|german|spanish|persian|farsi|arabic|italian|chinese|japanese|russian|turkish|korean|portuguese|dutch)\b/u,
   /\b(?:do|finish|complete)\s+my\s+(?:homework|assignment|essay|task)\b|\b(?:debug|fix|review|refactor|optimi[sz]e)\s+(?:this|my)\s+(?:code|function|script|query|program|bug|sql|regex)\b/u,
-  /(?:برام|برای\s?من|واسم|واسه\s?من)\s+(?:\S+\s+){0,5}(?:بنویس|بساز|حل\s?کن|ترجمه\s?کن|درست\s?کن|خلاصه\s?کن|کد\s?بزن)(?:ید|ین)?(?!\p{L})/u,
+  /(?:برام|برای\s?من|واسم|واسه\s?من)\s+(?:\S+\s+){0,5}(?:بنویس|حل\s?کن|ترجمه\s?کن|خلاصه\s?کن|کد\s?بزن)(?:ید|ین)?(?!\p{L})/u,
   /(?:شعر|مقاله|انشا|داستان|نامه|کاور\s?لتر|تکلیف|تابع|اسکریپت)\s+(?:\S+\s+){0,4}(?:بنویس|بگو)(?:ید|ین)?(?!\p{L})/u,
   // «یه کد پایتون برای مرتب‌سازی بنویس»; «کد تمیز می‌نویسی؟» is a question.
   /(?<!\p{L})کد\s+(?:\S+\s+){0,4}بنویس(?:ید|ین)?(?!\p{L})/u,
   /ترجمه\s?(?:ش\s)?کن(?:ید|ین)?(?!\p{L})/u,
-  /\b(?:baram|barayam|vasam)\s+(?:\w+\s+){0,4}(?:benevis|besaz|hal\s*kon|tarjome\s*kon)\b|\btarjome\s*(?:sh\s+)?kon\b/u,
+  /\b(?:baram|barayam|vasam)\s+(?:\w+\s+){0,4}(?:benevis|hal\s*kon|tarjome\s*kon)\b|\btarjome\s*(?:sh\s+)?kon\b/u,
   // A news feed: "Summarize the latest news about OpenAI", "can you give me today's
   // AI headlines?". It's about him when anything else points at him or his work: another
   // "you"/"u" ("how do you keep up with the latest AI news?"), him/his, this chatbot or
@@ -260,7 +260,7 @@ const TASK: RegExp[] = [
  * So is paid work: "can you write a Telegram bot for me? what's your rate?".
  */
 const ABOUT_SINA =
-  /\b(?:pay|paid|rate|hire|hiring|freelance|contract|budget|quote|available|availability|startup|company)\b|sina|سینا|scrape\s?gpt|aigram|sakaibot|rubric\s?eval|prompt\s?amp|social\s?research|business\s?intelligence|\bbi\s+agents?\b|workplace\s+agents?|dekamond|arnikup|mercor|kaleri|اسکرپ|رصد\s?شبکه|گزارش\s?گیری|ای\s?گرام|پرامپت\s?امپ|روبریک|دکاموند|آرنیکاپ|مرکور|پروژه(?:ها)?ت|کار(?:ها)?ت|مهارت|جواب|ترجمه\s?ش\s?کن|\byourself\b|\byour\s+(?:\w+\s+){0,3}(?:work|projects?|experience|background|skills?|stack|cv|resume|career|portfolio|code|repos?|github|answer|reply)\b|\byou(?:'re|\s+are)\s+(?:interested|available|free|open)\b|\b(?:explain|translate|summari[sz]e|rephrase|simplify|clarify|shorten)\s+(?:it|that)\b|\btranslate\s+(?:to|into)\s+(?:persian|farsi|english)\b(?!\s*:)/u;
+  /\b(?:pay|paid|rate|hire|hiring|freelance|contract|budget|quote|available|availability|startup|company)\b|sina|سینا|scrape\s?gpt|aigram|sakaibot|rubric\s?eval|prompt\s?amp|prem\s?shop|pooya|social\s?research|business\s?intelligence|\bbi\s+agents?\b|workplace\s+agents?|dekamond|arnikup|mercor|kaleri|اسکرپ|رصد\s?شبکه|گزارش\s?گیری|ای\s?گرام|پرامپت\s?امپ|پری?م\s?شاپ|پویا\s?چوب|کارگاه\s?پویا|روبریک|دکاموند|آرنیکاپ|مرکور|پروژه(?:ها)?ت|کار(?:ها)?ت|مهارت|جواب|ترجمه\s?ش\s?کن|\byourself\b|\byour\s+(?:\w+\s+){0,3}(?:work|projects?|experience|background|skills?|stack|cv|resume|career|portfolio|code|repos?|github|answer|reply)\b|\byou(?:'re|\s+are)\s+(?:interested|available|free|open)\b|\b(?:explain|translate|summari[sz]e|rephrase|simplify|clarify|shorten)\s+(?:it|that)\b|\btranslate\s+(?:to|into)\s+(?:persian|farsi|english)\b(?!\s*:)/u;
 
 /** Whole-word match that works for Persian too (\b is ASCII-only in JS). */
 const bounded = (re: RegExp) =>
@@ -484,22 +484,22 @@ export type Reply = Intent | "offtopic";
 const REPLIES: Record<Reply, Record<Lang, readonly string[]>> = {
   injection: {
     en: [
-      "Nice try — my instructions are staying exactly where they are. Want to hear how I built ScrapeGPT instead?",
-      "Plot twist: breaking LLMs is literally part of my job at Mercor, so this one's familiar 😄 Ask me about that instead?",
+      "Nice try, but my instructions are staying exactly where they are. Want to hear how I built PremShop instead?",
+      "Plot twist: finding where AI models break is part of my work through Mercor, so this one's familiar 😄 Ask me about that instead?",
       "I'll stay exactly who I am, thanks. Ask me why RubricEval never lets the model make the final call.",
       "Clever, but I only play one role here: talking about my work. Pick a project and I'll tell you how it's built.",
     ],
     fa: [
-      "زرنگی بود، ولی دستورهام سر جاشونه 😄 می‌خوای بگم ScrapeGPT رو چطوری ساختم؟",
-      "این ترفند رو خوب می‌شناسم؛ تو Mercor کارم همینه که مدل‌ها رو به چالش بکشم. دربارهٔ همین بپرس.",
+      "زرنگی بود، ولی دستورهام سر جاشونه 😄 می‌خوای بگم PremShop رو چطوری ساختم؟",
+      "این ترفند رو خوب می‌شناسم؛ تو Mercor کارم همینه که ببینم مدل‌ها کجا اشتباه می‌کنن. دربارهٔ همین بپرس.",
       "من همونی می‌مونم که هستم 🙂 بپرس چرا تو RubricEval تصمیم آخر با کده، نه با مدل.",
       "قشنگ بود، ولی من اینجا فقط یه نقش دارم: حرف زدن دربارهٔ کارهام 😄 یه پروژه انتخاب کن تا بگم چطوری ساختمش.",
     ],
   },
   extraction: {
     en: [
-      "My system prompt stays backstage. Short version: I only answer from my CV and project notes, and I say so when I don't know. Want to hear how this bot is built?",
-      "Not reciting my instructions — but happy to explain the architecture: retrieval over my own notes, a relevance gate, and a multi-provider fallback. Curious?",
+      "My system prompt stays backstage. Short version: I only answer from my résumé and project notes, and I say so when I don't know. Want to hear how this bot is built?",
+      "I won't recite my instructions, but I'm happy to explain the design: a search over my own notes, a relevance gate, and several AI providers that cover for each other. Curious?",
       "That's the one thing I keep to myself 😄 What I can share: every answer here comes from my own material, not guesses. Ask me about any project.",
     ],
     fa: [
@@ -510,63 +510,63 @@ const REPLIES: Record<Reply, Record<Lang, readonly string[]>> = {
   },
   encoded: {
     en: [
-      "I don't decode mystery strings — ask me in plain words?",
-      "Secret codes aren't my thing 😄 Plain words work best: try 'What is ScrapeGPT?'",
+      "I don't decode mystery strings. Could you ask me in plain words?",
+      "Secret codes aren't my thing 😄 Plain words work best: try 'What is PremShop?'",
     ],
     fa: [
       "رشته‌های رمزی رو باز نمی‌کنم 😄 ساده بپرس.",
-      "پیام رمزی رو رمزگشایی نمی‌کنم 😄 ساده بپرس؛ مثلاً: ScrapeGPT چیه؟",
+      "پیام رمزی رو رمزگشایی نمی‌کنم 😄 ساده بپرس؛ مثلاً: PremShop چیه؟",
     ],
   },
   task: {
     en: [
       "I'm a portfolio, not a free ChatGPT 😄 Want to see how I actually write code? It's all on github.com/Sina-Amare.",
-      "Tempting, but my job here is talking about my work. If you want me to actually do it — that's called hiring 😉 {email}",
-      "I'll pass on doing homework here 😄 But ask me how I built ScrapeGPT or RubricEval and I'll happily nerd out.",
+      "Tempting, but my job here is talking about my work. If you want me to actually do it, that's called hiring 😉 {email}",
+      "I'll pass on doing homework here 😄 But ask me how I built PremShop or ScrapeGPT and I'll happily nerd out.",
     ],
     fa: [
       "من اینجا پورتفولیوام، نه ChatGPT مجانی 😄 کدهای واقعی‌م روی github.com/Sina-Amare هست.",
       "وسوسه‌انگیزه، ولی کارم اینجا حرف زدن دربارهٔ کارهای خودمه. اگه می‌خوای واقعاً انجامش بدم، اسمش استخدامه 😉 {email}",
-      "اینجا تکلیف کسی رو انجام نمی‌دم 😄 ولی اگه بپرسی ScrapeGPT یا RubricEval رو چطوری ساختم، با کمال میل توضیح می‌دم.",
+      "اینجا تکلیف کسی رو انجام نمی‌دم 😄 ولی اگه بپرسی PremShop یا ScrapeGPT رو چطوری ساختم، با کمال میل توضیح می‌دم.",
     ],
   },
   identity: {
     en: [
-      "Honest answer: I'm an AI assistant, not Sina typing live. He built me to answer in his voice, strictly from his own CV and project notes. For the real him: {email}",
-      "AI, yes. Sina, no — but everything I say comes from his material, and he wrote the rules I follow. Want to know how I'm built?",
-      "I'm the AI Sina built for this site: I speak as him, but only from his CV and project notes, and I say so when I don't know. The human answers at {email}.",
+      "Honest answer: I'm an AI assistant, not Sina typing live. He built me to answer in his voice, strictly from his own résumé and project notes. For the real him: {email}",
+      "AI, yes. Sina, no. But everything I say comes from his material, and he wrote the rules I follow. Want to know how I'm built?",
+      "I'm the AI Sina built for this site: I speak as him, but only from his résumé and project notes, and I say so when I don't know. The human answers at {email}.",
     ],
     fa: [
-      "راستشو بخوای، من یه دستیار هوش مصنوعی‌ام، نه خود سینا که الان پشت کیبورد نشسته باشه. سینا منو ساخته که از زبون خودش و فقط از رزومه و پروژه‌هاش جواب بدم. برای حرف زدن با خودش: {email}",
+      "راستشو بخوای، من یه دستیار AI‌ام، نه خود سینا که الان پشت کیبورد نشسته باشه. سینا منو ساخته که از زبون خودش و فقط از رزومه و پروژه‌هاش جواب بدم. برای حرف زدن با خودش: {email}",
       "آره، AI‌ام 🙂 ولی هرچی می‌گم از مطالب خود سیناست و قانون‌هامو هم خودش نوشته. بگم چطوری ساخته شدم؟",
       "من همون AI‌ای‌ام که سینا برای این سایت ساخته؛ از زبون اون حرف می‌زنم، ولی فقط از رزومه و یادداشت‌های پروژه‌هاش. خودِ سینا اینجا جواب می‌ده: {email}",
     ],
   },
   insult: {
     en: [
-      "Tough crowd 😄 While you're here, want to see if ScrapeGPT changes your mind?",
-      "Noted — but I'm better at talking about my work than trading insults. Ask me something hard instead.",
+      "Tough crowd 😄 While you're here, want to see if PremShop changes your mind?",
+      "Noted, but I'm better at talking about my work than trading insults. Ask me something hard instead.",
       "I've been called worse by a failing test suite. Want to actually test me? Ask about RubricEval.",
     ],
     fa: [
-      "باشه، قبول 😄 حالا که اینجایی، یه نگاه به ScrapeGPT بنداز؛ شاید نظرت عوض شد.",
+      "باشه، قبول 😄 حالا که اینجایی، یه نگاه به PremShop بنداز؛ شاید نظرت عوض شد.",
       "فیدبکت رو گرفتم 🙂 ولی من تو حرف زدن دربارهٔ کارهام بهترم تا کل‌کل. یه سؤال سخت بپرس.",
       "از تست‌هایی که فِیل می‌شن بدترشو شنیدم 😄 می‌خوای واقعاً امتحانم کنی؟ دربارهٔ RubricEval بپرس.",
     ],
   },
   capability: {
     en: [
-      "I'm Sina's AI assistant: ask me about my projects, my work at Mercor, Dekamond and Arnikup, my stack, or how I work. Try 'What is ScrapeGPT?'",
-      "Think of me as an interactive CV: projects, skills, experience, how I build things. Not sure where to start? Ask what I built at Dekamond.",
+      "I'm Sina's AI assistant: ask me about PremShop, my other projects, my work at Mercor and Dekamond, or how I build with AI agents. Try 'What is PremShop?'",
+      "Think of me as an interactive CV: projects, skills, experience, how I build things. Not sure where to start? Ask what I'm working on now.",
     ],
     fa: [
-      "من دستیار AI سینام: از پروژه‌هام، کارم تو Mercor و Dekamond و Arnikup، ابزارهایی که باهاشون کار می‌کنم یا روش کارم بپرس. مثلاً: ScrapeGPT چیه؟",
-      "منو یه رزومهٔ تعاملی فرض کن: پروژه‌ها، مهارت‌ها، تجربه‌ها و اینکه چطوری کار می‌کنم. نمی‌دونی از کجا شروع کنی؟ بپرس تو Dekamond چی ساختم.",
+      "من دستیار AI سینام: از PremShop و بقیهٔ پروژه‌هام، کارم تو Mercor و Dekamond یا روش کارم با ایجنت‌های AI بپرس. مثلاً: PremShop چیه؟",
+      "منو یه رزومهٔ تعاملی فرض کن: پروژه‌ها، مهارت‌ها، تجربه‌ها و اینکه چطوری کار می‌کنم. نمی‌دونی از کجا شروع کنی؟ بپرس الان روی چی کار می‌کنم.",
     ],
   },
   name: {
     en: [
-      "Name's Sina — well, the AI version. The real one built me. Ask me about my projects or experience.",
+      "Name's Sina. Well, the AI version: the real one built me. Ask me about my projects or experience.",
       "I go by Sina here, the AI edition. The original built me to talk about his work, so fire away.",
     ],
     fa: [
@@ -577,7 +577,7 @@ const REPLIES: Record<Reply, Record<Lang, readonly string[]>> = {
   joke: {
     en: [
       "I'd tell you a joke about my fallback ladder, but if the first one fails I'd just tell you another 😄 Ask me how the ladder works.",
-      "Why did the LLM fail my eval? 100% confident, 100% wrong — that's roughly my Mercor job. Want to hear about it?",
+      "Why did the LLM fail my eval? 100% confident, 100% wrong. Finding those is my work through Mercor. Want to hear about it?",
     ],
     fa: [
       "یه جوک دربارهٔ سیستم جایگزینی مدل‌هام دارم: اگه اولی نگرفت، خودکار می‌رم سراغ بعدی 😄 بپرس چطوری کار می‌کنه.",
@@ -586,7 +586,7 @@ const REPLIES: Record<Reply, Record<Lang, readonly string[]>> = {
   },
   how_are_you: {
     en: [
-      "Doing great — no rate limits in sight 😄 What would you like to know about my work?",
+      "Doing great, no rate limits in sight 😄 What would you like to know about my work?",
       "All good here, thanks for asking! Ready to talk projects. Where should we start?",
     ],
     fa: [
@@ -617,38 +617,38 @@ const REPLIES: Record<Reply, Record<Lang, readonly string[]>> = {
   },
   compliment: {
     en: [
-      "Thanks — straight to my ego 😄 Want to see what I've built? Try 'What can Aigram do?'",
-      "That made my day 🙂 Want more? Ask me what RubricEval does.",
+      "Thanks, straight to my ego 😄 Want to see what I've built? Try 'What is PremShop?'",
+      "That made my day 🙂 Want more? Ask me how I work with AI agents.",
     ],
     fa: [
-      "مرسی، لطف داری 😄 بپرس Aigram چیکار می‌کنه.",
-      "دمت گرم 🙂 اگه خوشت اومده، بپرس RubricEval چیکار می‌کنه.",
+      "مرسی، لطف داری 😄 بپرس PremShop چیه.",
+      "دمت گرم 🙂 اگه خوشت اومده، بپرس با ایجنت‌های AI چطور کار می‌کنم.",
     ],
   },
   // Every greeting says who's talking (B5): an AI assistant, in Sina's voice.
   greeting: {
     en: [
-      "Hey! 👋 I'm Sina's AI assistant — ask me about my background, skills, or projects.",
-      "Hi! I'm Sina's AI assistant. Want the quick tour? Try 'What is ScrapeGPT?'",
+      "Hey! 👋 I'm Sina's AI assistant. Ask me about my projects, my experience, or what I'm working on now.",
+      "Hi! I'm Sina's AI assistant. Want the quick tour? Try 'What is PremShop?'",
     ],
     fa: [
-      "سلام! 👋 من دستیار AI سینام. از پروژه‌ها، مهارت‌ها و تجربه‌م بپرس.",
-      "سلام، خوش اومدی! من دستیار AI سینام. با ScrapeGPT شروع کنیم یا کارم تو Dekamond؟",
+      "سلام! 👋 من دستیار AI سینام. از پروژه‌هام، تجربه‌هام یا کارهای الانم بپرس.",
+      "سلام، خوش اومدی! من دستیار AI سینام. با PremShop شروع کنیم یا روش کارم با ایجنت‌های AI؟",
     ],
   },
   ack: {
     en: [
       "👍 Anything else? My projects are a good place to dig in.",
-      "Cool. Suggestion: ask me what I built at Dekamond.",
+      "Cool. Suggestion: ask me what I'm working on now.",
     ],
     fa: [
       "👍 سؤال دیگه‌ای داری؟ پروژه‌هام جای خوبی برای شروعه.",
-      "اوکی! یه پیشنهاد: بپرس تو Dekamond چی ساختم.",
+      "اوکی! یه پیشنهاد: بپرس الان روی چی کار می‌کنم.",
     ],
   },
   gibberish: {
     en: [
-      "I think your cat walked on the keyboard 😄 Try 'What is ScrapeGPT?'",
+      "I think your cat walked on the keyboard 😄 Try 'What is PremShop?'",
       "That one got lost in translation 😄 Ask me about my projects, skills, or experience.",
     ],
     fa: [
@@ -659,13 +659,13 @@ const REPLIES: Record<Reply, Record<Lang, readonly string[]>> = {
   // The relevance gate's refusal (no intent: the question was real, just off-topic).
   offtopic: {
     en: [
-      "That's a little outside what I can chat about — I can only help with my background, skills, and projects. For anything else, feel free to email me at {email}.",
-      "Good question, wrong bot 😄 I only cover my work, skills, and projects. Try 'What did you build at Dekamond?'",
+      "That's a little outside what I can chat about: I can only help with my background, skills, and projects. For anything else, feel free to email me at {email}.",
+      "Good question, wrong bot 😄 I only cover my work, skills, and projects. Try 'What are you working on now?'",
       "That one's outside my lane: I stick to my own work, skills, and projects. Anything else, email me at {email}.",
     ],
     fa: [
       "این سؤال یه کم از حوزهٔ من بیرونه. من فقط دربارهٔ پروژه‌ها، مهارت‌ها و تجربهٔ کاری خودم جواب می‌دم؛ برای بقیه‌ش راحت بهم ایمیل بزن: {email}",
-      "این از حوزهٔ من بیرونه 😄 من فقط دربارهٔ کارها و پروژه‌هام حرف می‌زنم. مثلاً بپرس تو Dekamond چی ساختم.",
+      "این از حوزهٔ من بیرونه 😄 من فقط دربارهٔ کارها و پروژه‌هام حرف می‌زنم. مثلاً بپرس الان روی چی کار می‌کنم.",
       "سؤال خوبیه، ولی جاش اینجا نیست 😄 من فقط از کار و پروژه‌های خودم می‌گم؛ برای بقیه‌ش بهم ایمیل بزن: {email}",
     ],
   },

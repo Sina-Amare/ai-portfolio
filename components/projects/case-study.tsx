@@ -9,6 +9,7 @@ import { ArchDiagram } from "@/components/projects/arch-diagram";
 import { MediaGallery } from "@/components/projects/media-gallery";
 import { Reveal } from "@/components/motion/reveal";
 import { GitHubIcon } from "@/components/icons";
+import { ButtonLink } from "@/components/ui/button";
 import { digits } from "@/lib/locale";
 
 /** Project case study with localized structure and content. */
@@ -78,11 +79,16 @@ export function CaseStudy({ project }: { project: Project }) {
                   </dd>
                 </div>
               </dl>
+              {project.live && (
+                <ButtonLink href={project.live} external size="md" className="mt-5 w-full">
+                  {p.visit} <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
+                </ButtonLink>
+              )}
               <a
                 href={project.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-text border-border-strong hover:border-accent/60 mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm transition-colors"
+                className="text-text border-border-strong hover:border-accent/60 mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2.5 text-sm transition-colors"
               >
                 <GitHubIcon className="h-4 w-4" /> {p.viewRepo}
                 <ArrowUpRight className="h-3.5 w-3.5" />

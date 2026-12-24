@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import type { UIMessage } from "ai";
-import { isFollowUp, rankTurn, retrievalQuery, retrieve } from "@/lib/rag/retrieve";
+import { entitiesIn, isFollowUp, rankTurn, retrievalQuery, retrieve } from "@/lib/rag/retrieve";
 import type { KBChunk } from "@/lib/rag/types";
 
 const chunks: KBChunk[] = [
@@ -74,6 +74,24 @@ describe("retrievalQuery", () => {
     );
   });
 
+  it("knows PremShop and the newer projects by name, in both languages", () => {
+    expect(entitiesIn("پرم‌شاپ چیه؟")).toEqual(["PremShop"]);
+    expect(entitiesIn("پریم شاپ و Prem Shop")).toEqual(["PremShop"]);
+    expect(entitiesIn("نامه‌ی عاشقانه‌ت چطور کار می‌کنه؟")).toEqual(["For You love letter"]);
+    expect(entitiesIn("What is For You?")).toEqual(["For You love letter"]);
+    expect(entitiesIn("What was the hardest part for you?")).toEqual([]);
+    expect(entitiesIn("سایت کابینت‌ساز رو تو ساختی؟")).toEqual(["Pooya Workshop"]);
+    expect(entitiesIn("Tell me about the Site Assistant")).toEqual(["Site Assistant"]);
+    const fa = chat(
+      ["user", "PremShop چیه؟"],
+      ["assistant", "PremShop فروشگاه آنلاین خودمه."],
+      ["user", "چرا ساختیش؟"],
+      ["assistant", "چون پرداخت دلاری از ایران سخته."],
+      ["user", "چطور تستش می‌کنی؟"],
+    );
+    expect(retrievalQuery(fa)).toBe("PremShop چرا ساختیش؟ چطور تستش می‌کنی؟");
+  });
+
   it("carries nothing when the turns already name one, or every mention is ambiguous", () => {
     const named = chat(["user", "What is Aigram?"], ["user", "And ScrapeGPT's tests?"]);
     expect(retrievalQuery(named)).toBe("What is Aigram? And ScrapeGPT's tests?");
@@ -135,6 +153,7 @@ describe("isFollowUp", () => {
       "What about the frontend?",
       "Why?",
       "Tell me more",
+      "What was the hardest part?",
       "محدودیت‌هاش چیه؟",
       "چطوری تستش کردی؟",
       "اینو بیشتر توضیح بده لطفا",
@@ -149,6 +168,7 @@ describe("isFollowUp", () => {
       "What's your biggest weakness?",
       "Where did you study?",
       "Why did you leave Dekamond?",
+      "What was the hardest part of your degree?",
       "What is the capital of France?",
       "دستور پخت قورمه‌سبزی رو بهم بگو",
     ]) {

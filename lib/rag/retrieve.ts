@@ -39,10 +39,16 @@ export function messageText(m: UIMessage): string {
  * employer with the spellings visitors and answers use, Persian included.
  */
 const ALIASES: [string, RegExp][] = [
+  ["PremShop", /prem\s?shop|پری?م[\s\u200c]?شاپ/i],
+  // Capitals only (no `i`): "what was the hardest part for you?" isn't the project.
+  // "love letter" is in the name because "for" and "you" alone say nothing to a search.
+  ["For You love letter", /\bFor You\b|\bfor-you\b|[Ll]ove letter|نامه\S{0,2}\s?(?:ی\s)?عاشقانه/],
+  ["Site Assistant", /site assistant|دستیار (?:این )?سایت/i],
   ["ScrapeGPT", /scrape\s?gpt|اسکرپ/i],
   ["Aigram", /aigram|sakai\s?bot|[اآ]ی[\s‌]?گرام/i],
   ["RubricEval", /rubric\s?eval|github[\s-]code[\s-]review|روبریک/i],
   ["PromptAmp", /prompt\s?amp|پرامپت[\s‌]?امپ/i],
+  ["Pooya Workshop", /pooya|کابینت[\s\u200c]?ساز|پویا[\s\u200c]?چوب|کارگاه[\s\u200c]?پویا/i],
   [
     "Business Intelligence Agents",
     /business intelligence agents?|\bbi agents?\b|ایجنت[\s‌]?(?:های[\s‌]?)?(?:تحلیل|مالی)/i,
@@ -106,7 +112,7 @@ export function retrievalQuery(messages: UIMessage[]): string {
  * rewrite of the question is the upgrade (docs/yagni.md).
  */
 const LEANS_BACK =
-  /\b(?:it|its|it's|itself|this|that|these|those|they|them|their|there|then|else|more|also|too|same|differently|instead)\b|^(?:and|but|so|what about|how about)\b|(?:^|\s)(?:این|اون|همین|همون|اینو|اونو|اینا|اونا|بیشتر|دیگه)(?=[\s؟?.!،]|$)|\S{2,}ش(?:و|رو)?(?=[\s؟?.!،]|$)/iu;
+  /\b(?:it|its|it's|itself|this|that|these|those|they|them|their|there|then|else|more|also|too|same|differently|instead)\b|^(?:and|but|so|what about|how about)\b|\bhardest part\b(?! of\b)|(?:^|\s)(?:این|اون|همین|همون|اینو|اونو|اینا|اونا|بیشتر|دیگه)(?=[\s؟?.!،]|$)|\S{2,}ش(?:و|رو)?(?=[\s؟?.!،]|$)/iu;
 
 export function isFollowUp(question: string): boolean {
   return question.split(/\s+/).filter(Boolean).length <= 3 || LEANS_BACK.test(question);

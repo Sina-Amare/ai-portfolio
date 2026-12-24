@@ -24,7 +24,32 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      // The name a saved résumé gets: "resume.pdf" would be lost among everyone else's.
+      {
+        source: "/resume.pdf",
+        headers: [
+          { key: "Content-Disposition", value: 'inline; filename="Sina-Amareh-Resume.pdf"' },
+        ],
+      },
+      {
+        source: "/resume-fa.pdf",
+        headers: [
+          { key: "Content-Disposition", value: 'inline; filename="Sina-Amareh-Resume-FA.pdf"' },
+        ],
+      },
     ];
+  },
+  // RubricEval's page used its repository's old name.
+  async redirects() {
+    return ["", "/fa"].map((lang) => ({
+      source: `${lang}/projects/github-code-review`,
+      destination: `${lang}/projects/rubric-eval`,
+      permanent: true,
+    }));
+  },
+  // Browsers ask for this address by themselves when a tab shows a PDF, like the résumé.
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/icon.png" }];
   },
 };
 

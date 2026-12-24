@@ -7,28 +7,24 @@ import { Container } from "../ui/container";
 import { SectionHeading } from "../ui/section-heading";
 import { ButtonLink } from "../ui/button";
 import { Reveal } from "../motion/reveal";
+import { Timeline } from "./timeline";
 
 // Skill tags stay in Latin in both languages — that's how engineers read them.
 const stackItems = {
-  ai: [
-    "RAG",
-    "LangGraph",
-    "Multi-provider failover",
-    "Prompt design",
-    "Token budgeting",
-    "LLM evaluation",
-  ],
-  backend: ["FastAPI", "Django/DRF", "Async APIs", "Celery", "JWT"],
-  infra: ["PostgreSQL", "Redis", "Docker", "SQLAlchemy/Alembic", "Linux"],
+  ai: ["AI agents", "LangGraph", "MCP", "RAG", "Prompt engineering", "LLM evaluation"],
+  backend: ["Python", "Django/DRF", "FastAPI", "REST APIs", "Celery"],
+  infra: ["PostgreSQL", "Redis", "Docker", "GitHub Actions", "Linux"],
+  agents: ["Claude Code", "Codex", "Cursor", "Antigravity"],
 } as const;
 
 export function About() {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const a = t.about;
   const stackGroups = [
     { label: a.stackLabel.ai, items: stackItems.ai },
     { label: a.stackLabel.backend, items: stackItems.backend },
     { label: a.stackLabel.infra, items: stackItems.infra },
+    { label: a.stackLabel.agents, items: stackItems.agents },
   ];
 
   return (
@@ -83,7 +79,7 @@ export function About() {
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={site.resume} external variant="outline" size="md">
+              <ButtonLink href={site.resume[locale]} external variant="outline" size="md">
                 <FileText className="h-4 w-4" /> {t.nav.resume}
               </ButtonLink>
               <ButtonLink href={site.socials.emailCompose} external variant="ghost" size="md">
@@ -95,21 +91,9 @@ export function About() {
           {/* Right: experience + education + recognition */}
           <Reveal delay={0.1}>
             <div className="eyebrow">{a.experienceLabel}</div>
-            <div className="mt-4 space-y-6">
-              {a.experience.map((e) => (
-                <div key={e.org} className="border-border border-s ps-4">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h3 className="text-sm font-medium">
-                      {e.role} <span className="text-accent-text">· {e.org}</span>
-                    </h3>
-                    <span className="text-muted shrink-0 font-mono text-[11px]">{e.period}</span>
-                  </div>
-                  <p className="text-muted mt-1.5 text-[13px] leading-relaxed">{e.note}</p>
-                </div>
-              ))}
-            </div>
+            <Timeline items={a.experience} />
 
-            <div className="eyebrow mt-8">{a.educationLabel}</div>
+            <div className="eyebrow mt-10">{a.educationLabel}</div>
             <div className="mt-4 space-y-4">
               {a.education.map((e) => (
                 <div key={e.degree} className="border-border border-s ps-4">

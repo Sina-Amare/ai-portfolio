@@ -40,9 +40,18 @@ describe("lexicalRetrieve (the committed knowledge base)", () => {
   });
 
   it("searches a Persian suggestion chip with its English twin", () => {
-    const r = lexicalRetrieve(chunks, "ایجنت‌های کاری چه مشکلی رو حل کردن؟", 5);
-    expect(r[0]!.score).toBeGreaterThanOrEqual(LEXICAL_THRESHOLD);
-    expect(r.map((s) => s.chunk.source)).toContain("Project: Social Research Agent");
+    const [first] = lexicalRetrieve(chunks, "الان روی چی کار می‌کنی؟", 5);
+    expect(first!.chunk.section).toBe("What is Sina working on now?");
+    expect(first!.score).toBeGreaterThanOrEqual(LEXICAL_THRESHOLD);
+  });
+
+  it("finds the English notes for what Persian visitors ask about", () => {
+    expect(top("کجا درس خوندی؟").chunk.section).toMatch(/study|Education/);
+    expect(top("حقوق مدنظرت چقدره؟").chunk.section).toMatch(/salary/);
+    expect(top("ایجنت‌های کاری چه مشکلی رو حل کردن؟").chunk.text).toMatch(/workplace agent/);
+    // «آدرس» holds «درس», but it isn't about his studies.
+    expect(top("آدرس پرم‌شاپ چیه؟").chunk.text).toMatch(/premshop\.ir/);
+    expect(lexicalRetrieve(chunks, "آدرس بهترین رستوران کجاست؟", 5)).toEqual([]);
   });
 
   it("keeps a follow-up on the project the chat is about", () => {

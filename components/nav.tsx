@@ -19,7 +19,7 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const pathname = useBarePath();
-  const { t, path } = useLocale();
+  const { locale, t, path } = useLocale();
   // The server renders "Ctrl K" (most visitors); Macs switch to ⌘K on hydration.
   const mac = useSyncExternalStore(noSubscribe, onMac, () => false);
 
@@ -115,7 +115,7 @@ export function Nav() {
               </Link>
             ))}
             <a
-              href={site.resume}
+              href={site.resume[locale]}
               target="_blank"
               rel="noopener noreferrer"
               className="text-text border-border-strong hover:border-accent/60 ms-2 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition-colors"
@@ -166,7 +166,7 @@ export function Nav() {
                 </Link>
               ))}
               <a
-                href={site.resume}
+                href={site.resume[locale]}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}

@@ -7,6 +7,7 @@ import { Container } from "../ui/container";
 import { SectionHeading } from "../ui/section-heading";
 import { ButtonLink } from "../ui/button";
 import { ProjectCard } from "../projects/project-card";
+import { SpotlightCard } from "../projects/spotlight-card";
 import { Reveal, RevealGroup, RevealItem } from "../motion/reveal";
 
 export function Featured() {
@@ -23,12 +24,12 @@ export function Featured() {
           />
         </Reveal>
 
-        {/* Four featured projects tile as a clean 2×2; three columns would
-            leave an orphan card on its own row. */}
+        {/* The project people can open today gets the full row; the other four
+            tile as a clean 2×2 (three columns would leave an orphan card). */}
         <RevealGroup className="mt-10 grid gap-4 sm:grid-cols-2">
           {featuredProjects.map((p) => (
-            <RevealItem key={p.slug}>
-              <ProjectCard project={p} />
+            <RevealItem key={p.slug} className={p.span === "full" ? "sm:col-span-2" : undefined}>
+              {p.span === "full" ? <SpotlightCard project={p} /> : <ProjectCard project={p} />}
             </RevealItem>
           ))}
         </RevealGroup>

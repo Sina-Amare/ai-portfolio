@@ -15,6 +15,8 @@
     "test:e2e": "playwright test",
     "embed": "tsx --env-file=.env.local scripts/embed.ts",
     "eval": "tsx --env-file=.env.local scripts/rag-eval.ts",
+    "resume": "node --env-file=.env.local scripts/resume.mjs",
+    "og": "tsx scripts/og.ts",
     "eval:ci": "tsx scripts/rag-eval.ts",
     "eval:lexical": "tsx scripts/rag-eval.ts --lexical",
     "redteam": "tsx --env-file=.env.local scripts/redteam.ts"

@@ -514,6 +514,13 @@ body {
 }
 
 /* Typing indicator + streaming caret */
+/* The current screen's bar in a project showreel: its end brings the next screen. */
+@keyframes reel {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @keyframes blink {
   0%,
   80%,

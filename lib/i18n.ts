@@ -59,7 +59,7 @@ export const ui = {
       "An AI that answers in Sina's own voice — grounded in his real CV & projects, so no made-up answers.",
     heroHeadline: "Ask me anything about my work.",
     heroSubtitle:
-      "From multi-provider RAG systems to crash-tolerant backends — ask me about anything I've built.",
+      "Projects, experience, how I work. Ask in English or Persian.",
     placeholder: "Ask about my experience, projects, or stack…",
     send: "Send",
     stop: "Stop",
@@ -77,9 +77,9 @@ export const ui = {
     savedNotice: "Chats are saved for 30 days to improve the assistant",
     privacy: "Privacy",
     suggestions: [
+      "What is PremShop?",
+      "What did your AI agents do at work?",
       "What is ScrapeGPT?",
-      "What problems did your workplace agents solve?",
-      "What can Aigram do?",
       "Are you open to new roles?",
     ],
   },
@@ -106,9 +106,9 @@ export const ui = {
     savedNotice: "گفت‌وگوها ۳۰ روز نگه داشته می‌شن تا دستیار بهتر بشه",
     privacy: "حریم خصوصی",
     suggestions: [
+      "PremShop چیه؟",
+      "ایجنت‌هایی که سر کار ساختی چی‌کار می‌کنن؟",
       "ScrapeGPT چیه؟",
-      "ایجنت‌های کاری چه مشکلی رو حل کردن؟",
-      "Aigram چه کارهایی می‌کنه؟",
       "برای کار جدید پایه‌ای؟",
     ],
   },

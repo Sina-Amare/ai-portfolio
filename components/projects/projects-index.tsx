@@ -8,6 +8,7 @@ import { useLocale } from "@/components/locale-provider";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { ProjectCard } from "@/components/projects/project-card";
+import { SpotlightCard } from "@/components/projects/spotlight-card";
 import { WorkProjects } from "@/components/projects/work-projects";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
 import { GitHubIcon } from "@/components/icons";
@@ -26,21 +27,25 @@ export function ProjectsIndex() {
             description={t.projects.description}
           />
 
-          {/* Bento: at lg the two "wide" projects each take 2 of 3 columns and pair
-            with a narrow cell — [wide|normal] / [normal|wide] — so four projects
-            tile exactly. The GitHub link, which is only a footnote, becomes a
-            short full-width strip on its own row instead of a stretched card.
-            Below lg everything is one column wide (a clean 2×2 on sm), since a
+          {/* Bento: PremShop takes the first row. At lg the two "wide" projects each
+            take 2 of 3 columns and pair with a narrow cell, [wide|normal] /
+            [normal|wide], and the last project pairs with the GitHub tile. Below
+            lg everything else is one column wide (a clean 2×3 on sm), since a
             2-col span there would leave holes. */}
           <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p, i) => (
-              <RevealItem key={p.slug} className={cn(p.span === "wide" && "lg:col-span-2")}>
-                {/* On a desktop screen the first cover is the page's LCP. */}
-                <ProjectCard project={p} eager={i === 0} />
+            {projects.map((p) => (
+              <RevealItem
+                key={p.slug}
+                className={cn(
+                  p.span === "wide" && "lg:col-span-2",
+                  p.span === "full" && "sm:col-span-2 lg:col-span-3",
+                )}
+              >
+                {p.span === "full" ? <SpotlightCard project={p} /> : <ProjectCard project={p} />}
               </RevealItem>
             ))}
 
-            <RevealItem className="sm:col-span-2 lg:col-span-3">
+            <RevealItem className="lg:col-span-2">
               <a
                 href={site.socials.github}
                 target="_blank"

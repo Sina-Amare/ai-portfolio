@@ -1,6 +1,9 @@
 // @vitest-environment node
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
+import { localizedPath } from "@/lib/locale";
+import { projects } from "@/lib/projects";
+import { site } from "@/lib/site";
 import nextConfig from "@/next.config";
 import vercel from "@/vercel.json";
 
@@ -14,6 +17,46 @@ describe("next.config", () => {
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
     });
+  });
+
+  it("saves the résumés under his name, on top of the security headers", async () => {
+    const [security, ...rules] = await nextConfig.headers!();
+    expect(security!.source).toBe("/:path*");
+    expect(rules).toEqual([
+      {
+        source: site.resume.en,
+        headers: [
+          { key: "Content-Disposition", value: 'inline; filename="Sina-Amareh-Resume.pdf"' },
+        ],
+      },
+      {
+        source: site.resume.fa,
+        headers: [
+          { key: "Content-Disposition", value: 'inline; filename="Sina-Amareh-Resume-FA.pdf"' },
+        ],
+      },
+    ]);
+    for (const file of Object.values(site.resume))
+      expect(existsSync(`public${file}`), `${file} is missing: run \`npm run resume\``).toBe(true);
+  });
+
+  it("sends RubricEval's old address to its page, in both languages, for good", async () => {
+    const page = "/projects/rubric-eval";
+    expect(projects.map((p) => `/projects/${p.slug}`)).toContain(page);
+    expect(await nextConfig.redirects!()).toEqual(
+      (["en", "fa"] as const).map((lang) => ({
+        source: localizedPath("/projects/github-code-review", lang),
+        destination: localizedPath(page, lang),
+        permanent: true,
+      })),
+    );
+  });
+
+  it("answers /favicon.ico with the tab icon", async () => {
+    expect(await nextConfig.rewrites!()).toEqual([
+      { source: "/favicon.ico", destination: "/icon.png" },
+    ]);
+    expect(existsSync("app/icon.png")).toBe(true);
   });
 
   it("doesn't let the router guess routes, which the /en rewrite breaks", () => {

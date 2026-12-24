@@ -1,142 +1,181 @@
 # Frequently asked questions
 
-## What is Sina's strongest area?
-Sina is strongest in Python backend development and LLM application engineering. He builds resilient backend services with FastAPI and Django/DRF, and designs multi-provider LLM systems with RAG, automatic failover, and API-key rotation. He also works the other side of the problem — evaluating frontier models adversarially at Mercor to find where they break — which is what makes the systems he builds distrust model output by default and verify it instead.
+## What is Sina working on now?
+Sina is working on three things now, and he has time for more. First comes PremShop, his own online shop for digital subscriptions and gift cards: he built it from zero, launched it at premshop.ir and runs all of it. Second is contract work through Mercor, done remotely: he tests leading AI models and writes the answers and criteria used to score them. Third is his M.Sc. in Software Engineering in Tehran. On top of that he is open to new backend and AI projects and roles, remote from Tehran.
 
-## How many years of experience does Sina have?
-Around a year of professional software-engineering experience: six months as a Software Developer at Dekamond (2025) and six months as a Django backend developer at Arnikup (2024, including a two-month internship). On top of that, since April 2026 he has been working remotely as an AI training and evaluation contractor with Mercor, doing adversarial evaluation of frontier language models. He is early in his career and actively growing.
+## What is PremShop?
+PremShop (پرم‌شاپ) is Sina's own business and his most important project: an online shop for digital subscriptions and gift cards, in Persian. It is launched and live at premshop.ir. He built it from zero and runs all of it: idea, product, design, code and operations. A buyer signs in with a phone number and a one-time code, orders, and gets the details of the purchase delivered encrypted on the order page, with a warranty behind it. The code is public at github.com/Sina-Amare/premshop.
+
+## Does Sina have his own business?
+Yes. Sina is the founder of PremShop, an online shop for digital subscriptions and gift cards. He has been building and running it since 2026, from Tehran: the product, the code and the daily operations. It is live at premshop.ir.
+
+## Is PremShop launched, and what is its address?
+Yes, PremShop is launched and live. The address is premshop.ir, and that is also the place for products, prices and orders. The code is public at github.com/Sina-Amare/premshop.
 
 ## What does Sina do at Mercor?
-Sina works with Mercor as an AI training and evaluation contractor (remote, since April 2026), and the work is adversarial evaluation — deliberately trying to break frontier language models. He designs prompts and evaluation tasks built to make strong models fail, aimed at the places they're weakest: web search and retrieval (forcing the model to actually find and use a source instead of recalling it from memory), multi-step reasoning (where one wrong intermediate step quietly poisons the final answer), and the edge cases where a model sounds completely confident and is simply wrong. For each task he writes a verified golden answer and a single-answer rubric, so every failure is reproducible and can be scored objectively instead of argued about. It's the flip side of building with LLMs: to make them reliable, you first have to know exactly how they break.
+Sina does AI training and evaluation through Mercor, on contract and remotely, since April 2026. He tests leading AI models with challenging questions that show where they make mistakes, in areas such as web research and complex reasoning. He also writes the reference answers and the grading criteria used to score the models. The work is confidential, so he doesn't name clients or labs, share examples or count tasks.
 
-## What is Mercor?
-Mercor is a talent marketplace that connects domain experts with frontier AI labs. It builds the benchmarks, evaluation environments, and large-scale human datasets used to post-train and stress-test frontier models — work like adversarial prompt writing, evaluation task design, rubrics, and verified reference answers. Sina contributes to that as an AI training and evaluation contractor.
+## What is Mercor, and where is it based?
+Mercor is a company in San Francisco, California, USA, that connects experts with companies building AI models, for work such as testing models and writing reference answers and scoring rubrics. Sina works with Mercor remotely from Tehran, on contract.
+
+## Is Sina's Mercor work full time?
+No. It is contract work, next to his own business, PremShop. So he has time for new backend and AI projects and roles.
 
 ## Does Sina have experience evaluating or red-teaming LLMs?
-Yes — it's a core part of his current work. At Mercor he designs adversarial prompts and tasks that expose where frontier models fail on web search, multi-step reasoning, and edge cases, and writes verified golden answers and rubrics so each failure is reproducible and objectively scorable. The same instinct shows up in what he builds: RubricEval grades code against a versioned rubric but leaves the final accept / review / reject call to deterministic code rather than the model, and this portfolio's chatbot refuses out-of-scope questions instead of guessing.
+Yes, it is part of his current work. Through Mercor he writes challenging questions that show where leading AI models make mistakes, in areas such as web research and complex reasoning, together with the reference answers and grading criteria. He uses the same thinking in his own projects: in RubricEval the model grades each criterion and plain code makes the final decision, and this site's assistant is tested with a large set of tricky messages, such as prompt injection and false claims.
+
+## What is Sina's strongest area?
+Python backend development and AI engineering, and taking a product all the way from an idea to something people can use. PremShop shows the backend side: orders, payments, private data, tests and releases with Django and PostgreSQL. ScrapeGPT, Aigram and this site's assistant show the AI side: several model providers behind one interface, RAG, automatic failover, and code that checks what the model says.
+
+## How many years of experience does Sina have?
+Sina has worked in software since 2024: six months as a Django Developer at Arnikup (2024, two of them an internship), six months as a Software Developer at Dekamond (2025), AI evaluation on contract through Mercor since April 2026, and his own business, PremShop, since 2026, which he built from zero and runs. He started programming around 2020.
 
 ## What is Sina's core tech stack?
-Python, FastAPI, Django/DRF, PostgreSQL, Redis, Docker, SQLAlchemy/Alembic, Git, and Linux. For LLM work he uses RAG, LangGraph, multi-provider integration (OpenRouter and Google AI), prompt design, and token budgeting. On the frontend he has used React and TypeScript.
+Python, Django, Django REST Framework, FastAPI, PostgreSQL, Redis, Celery and Docker on the backend. For AI he uses RAG, LangGraph, MCP and several model providers through LiteLLM, OpenRouter and Google AI. On the frontend he uses TypeScript, React, Next.js and Tailwind CSS, and he tests with pytest and Playwright and automates checks with GitHub Actions.
 
 ## Is Sina available for new opportunities?
-Yes — Sina is a backend and AI engineer who is open to discussing new opportunities. He works remotely from Tehran (UTC+3:30). The best way to reach him is by email at sinaamareh0263@gmail.com.
+Yes. Sina has time for new backend and AI work, both projects and roles, and works remotely from Tehran (UTC+3:30). The best way to reach him is by email at sinaamareh0263@gmail.com.
+
+## Can Sina build something for my business?
+Yes, that is the kind of work he is open to: a backend, an API, an online shop, an AI agent or assistant, a data pipeline, automation or an internal tool. PremShop is a full online shop he built from zero, Pooya Workshop is a website with an admin panel for a cabinet maker, and at work he built agents that analyze a company's data. Email sinaamareh0263@gmail.com with what you need and he will reply, usually within about a day.
 
 ## Does Sina work remotely?
-Yes. Sina is based in Tehran, Iran, and works remotely (UTC+3:30). He has prior remote experience from his backend role at Arnikup.
+Yes. Sina works remotely from Tehran, Iran (UTC+3:30). His work through Mercor, which is in San Francisco, is remote, and so was his job at Arnikup.
 
 ## Where is Sina based?
-Tehran, Iran, working remotely in the UTC+3:30 time zone.
+Sina is based in Tehran, Iran (UTC+3:30), and works remotely. PremShop is in Tehran, Dekamond and Arnikup are in Tehran too, and Mercor is in San Francisco, USA.
 
-## What is Sina's educational background?
-Sina holds a B.Sc. in Computer Science from the University of Guilan (Rasht, 2020–2024) and is pursuing an M.Sc. in Software Engineering at Islamic Azad University, Science & Research Branch, Tehran (2025–present).
+## Where did Sina study, and what is his educational background?
+Sina is studying for an M.Sc. in Software Engineering at Islamic Azad University, Science and Research Branch, Tehran, since 2025. He holds a B.Sc. in Computer Science from the University of Guilan in Rasht (2020–2024).
 
 ## What was Sina's undergraduate research about?
-Sina's undergraduate research at the University of Guilan was on Particle Swarm Optimization (PSO) — a population-based optimization algorithm inspired by the collective behavior of swarms, used to search for good solutions to optimization problems.
+Sina's undergraduate research at the University of Guilan was on Particle Swarm Optimization (PSO), an optimization algorithm inspired by the way flocks and swarms move, used to search for good solutions to hard problems.
 
 ## Has Sina won any awards?
-Yes — Sina placed 2nd in a team Python programming competition at the University of Guilan in 2023.
+Yes. Sina placed 2nd in a team Python programming competition at the University of Guilan in 2023.
 
 ## What languages does Sina speak?
 English at a professional working proficiency, and Persian as his native language.
 
 ## What programming languages does Sina use?
-Primarily Python. He also uses TypeScript and JavaScript on the frontend (for example, React in ScrapeGPT), and works day to day on Linux with Git.
+Mainly Python. He also uses TypeScript and JavaScript, for example in this site, PromptAmp, Pooya Workshop and the ScrapeGPT interface, and SQL with PostgreSQL. He works on Linux and with Git.
 
 ## What did Sina do at Dekamond?
-At Dekamond (2025, six months, Tehran, hybrid), Sina built AI and automation features for Kaleri.ai across business-intelligence tooling, RAG systems, and internal developer tools. He wrote a number of automation systems and data-scraping pipelines to collect and process the data those features run on. He developed multi-provider LLM workflows using LangGraph and RAG behind FastAPI services, integrating OpenRouter and Google AI, and cut LLM running costs by roughly 70% through model routing, caching, and prompt optimization.
+At Dekamond (2025, six months, Tehran, hybrid) Sina was a Software Developer and the team's all-rounder. He wrote Python scripts, built scraping pipelines that collect and process data from the web, automated business work and made internal tools. He also built AI features for Kaleri.ai with RAG, LangGraph and FastAPI, connected to OpenRouter and Google AI, and cut its LLM running costs by about 70% through model routing, caching and prompt optimization. So the job was wider than AI alone.
 
 ## What did Sina do at Arnikup?
-At Arnikup (2024, six months, remote, including a two-month internship), Sina built and maintained REST APIs for a food-delivery platform as part of a five-person team (two backend, three frontend). With Django REST Framework and PostgreSQL he modeled the catalog and order data; he offloaded background work like order processing and notifications to Celery, used Redis for caching and as the task broker, and containerized services with Docker. The team collaborated via GitLab and Trello, and tested with pytest and Postman.
+At Arnikup (2024, six months, Tehran, remote, two of the months an internship) Sina was a Django Developer on a food delivery platform. He built REST APIs, data models and background jobs with Django REST Framework, PostgreSQL, Celery and Redis, and packaged the services with Docker. He was one of two backend developers in a team of five. The team worked with GitLab and Trello and tested with pytest and Postman.
+
+## How did Sina's work at Dekamond differ from Arnikup?
+Arnikup (2024) was backend work on one product, a food delivery platform: REST APIs, PostgreSQL, Celery and Redis, in a team of five. At Dekamond (2025) he was the all-rounder: Python scripts, scraping, business automation, internal tools, and AI features for Kaleri.ai. After those two he started doing AI evaluation through Mercor and built his own business, PremShop.
 
 ## What is Kaleri.ai?
-Kaleri.ai is the product Sina built AI and automation features for during his time at Dekamond — spanning business-intelligence tooling, RAG systems, and internal developer tools.
+Kaleri.ai is the product Sina built AI features for at Dekamond in 2025, with RAG, LangGraph and FastAPI. He cut its LLM running costs by about 70% through model routing, caching and prompt optimization.
 
 ## What is RAG, and does Sina build it?
-RAG (retrieval-augmented generation) means grounding a language model's answers in a retrieved knowledge base so they stay accurate instead of being made up. Sina builds RAG systems — at Dekamond, and in this very portfolio chatbot.
+RAG (retrieval-augmented generation) means a language model answers from material that was looked up for the question, instead of from memory, so answers stay accurate. Sina builds RAG systems: he did at Dekamond for Kaleri.ai, and this site's assistant is one.
 
 ## What databases does Sina know?
-PostgreSQL as his primary relational database and Redis for caching and queues. He uses SQLAlchemy and Alembic for ORM and migrations.
+PostgreSQL is his main database, and he uses Redis for caching and queues. In PremShop he lets PostgreSQL itself guard the money: it refuses a refund that is larger than the payment. He works with the Django ORM and with SQLAlchemy and Alembic, and has used SQLite in smaller projects.
 
 ## What is Sina's experience with Docker?
-Sina containerizes services with Docker. He did this on the food-delivery platform at Arnikup and in his own projects.
+Sina used Docker to package the services of the food delivery platform at Arnikup, and to run his two workplace agents on a schedule. In PremShop every code change builds the production Docker image and rehearses a deploy, a rollback and a restore on a test machine. Aigram and RubricEval run with Docker Compose.
 
 ## Tell me about a hard problem Sina solved.
-At Dekamond, Sina cut LLM running costs by roughly 70% through model routing, caching, and prompt optimization, while keeping multi-provider LLM workflows reliable under rate limits using automatic failover and API-key rotation.
+At Dekamond the AI features of Kaleri.ai cost too much to run. Sina cut those costs by about 70% with model routing, caching and prompt optimization. In PremShop the hard part was trust: people pay first and get their account afterwards, so he designed the checkout, the encrypted delivery and the refunds to protect the buyer's money and private details. For example, when two people buy the last item at the same moment, only one order goes through and the other buyer keeps their cart.
 
-## What kind of projects does Sina build?
-Production-minded open-source tools: ScrapeGPT (a self-hosted, AI-assisted web scraper where an LLM proposes the selectors and the app re-validates and self-heals them against the real HTML), Aigram (formerly SakaiBot — a self-hosted, installable AI messenger on your own Telegram account: read and send messages with inline media, with an AI co-pilot in every chat for ask-anything, translate, summarize, image generation, and voice, backed by API-key rotation and provider failover), RubricEval (a rubric-driven code-evaluation platform — repo github.com/Sina-Amare/rubric-eval — where an LLM grades a submitted repo or ZIP against a versioned rubric but deterministic code makes the final accept / review / reject decision), and PromptAmp (a BYOK browser extension, live on Firefox Add-ons, that turns a rough draft into an engineered prompt inside any text field on any site).
+## What projects has Sina built?
+Sina's public projects are PremShop (his own online shop, live at premshop.ir), For You (an encrypted love letter that plays like a short film), Site Assistant (this site and the assistant on it), ScrapeGPT (an AI-assisted web scraper), RubricEval (AI code evaluation where plain code makes the final decision), Aigram (an AI messenger on your own Telegram account), PromptAmp (a browser extension that turns a rough draft into a clear prompt) and Pooya Workshop (a website and admin panel for a cabinet maker). At work he also built two private agent systems: the Business Intelligence Agents, which analyze the data of every department, and the Social Research Agent, which turns daily posts on X into a short brief.
+
+## Which of Sina's projects can I try online?
+PremShop is live at premshop.ir, Pooya Workshop at pooya-choob.vercel.app, PromptAmp is on Firefox Add-ons, and the assistant on this site is a project of its own. ScrapeGPT, Aigram and RubricEval are self-hosted, so you run them from their code on GitHub, and For You comes with two sample letters you can run on your own computer.
+
+## What is For You?
+For You is an encrypted love letter that plays like a short film, made from your own photos and words. The reader answers a question, and the right answer unlocks it. Everything is encrypted before it is published, so it can sit on free public hosting. Anyone can make one: the code is public under the MIT licence, with an English and a Persian sample, at github.com/Sina-Amare/for-you. Sina's own letter is private.
+
+## What is Pooya Workshop?
+Pooya Workshop (کارگاه پویا) is a Persian website and admin panel Sina built for a cabinet maker, live at pooya-choob.vercel.app. Visitors browse kitchens, wardrobes and other work, filter and search them, and new photos are added from a phone through a simple admin panel. The code is public at github.com/Sina-Amare/pooya-workshop.
 
 ## What is PromptAmp?
-PromptAmp is Sina's browser extension — "the prompt amplifier: your keys, any site." A small button appears in any text field on any website; press it and your rough draft is rewritten into an engineered prompt using your own API key (OpenAI, Anthropic, Gemini, Groq, OpenRouter via one-click OAuth, local Ollama/LM Studio, or any OpenAI-compatible endpoint), shown next to the original, and inserted only when you accept. Pasted code or logs come back byte-for-byte — only the ask gets engineered — and drafts work in any language: the prompt comes back in the draft's language, or in any output language you choose from a list of fourteen (plus a custom option), so for example a Persian draft can become a polished English prompt. It's private by construction: no backend, no telemetry, keys stored only locally. The hard part under the hood is a five-tier insertion engine that tries the tiers suited to each kind of editor and writes through input-event paths so React- and ProseMirror-based editors keep working (and, where possible, your Ctrl+Z), checks the text actually landed, and rolls back if it didn't. It's live on Firefox Add-ons, with Chrome and Edge builds from the same WXT codebase.
+PromptAmp is Sina's browser extension. A small button appears in almost any text box; press it and your rough draft becomes a clear prompt, shown next to the original and inserted only when you accept. It uses your own API key (OpenAI, Anthropic, Gemini, Groq, NVIDIA, OpenRouter, a local model, or any OpenAI-compatible address). The model is told to keep pasted code or text exactly as it is and rewrite only the request, and you can see every change before you accept it. Drafts work in any language, and the prompt can come out in another one. There is no server and no tracking, and keys stay in the browser. It is live on Firefox Add-ons; on Chrome and Edge it is loaded by hand for now.
 
 ## Tell me about ScrapeGPT.
-ScrapeGPT is a self-hosted, AI-assisted web data-extraction app (FastAPI + PostgreSQL + React). You paste a URL and an LLM proposes the extraction fields and CSS selectors from a distilled summary of the page; the app then re-validates those selectors against the real HTML and self-heals the ones that miss, with a table-structure fallback, so even an imperfect AI guess still returns data. It also detects interactive controls (like Metric/Imperial toggles) and drives a real browser to capture each variant, and it's secure by default — SSRF hardening and encrypted bring-your-own keys. It does not solve CAPTCHAs (that's a deliberate non-goal).
+ScrapeGPT is a self-hosted, AI-assisted web scraper (FastAPI, PostgreSQL, React). You paste a URL, and an LLM reads a short summary of the page and suggests what to extract and where. ScrapeGPT then tries those suggestions on the real page, repairs the ones that miss, and marks a run with no results as failed. It can also read each version of a page with a switch, such as Metric and Imperial. You review the fields before anything runs, and export as CSV, JSON, XLSX or Markdown. It does not solve CAPTCHAs itself.
 
 ## What can Aigram do?
-Aigram (formerly SakaiBot) turns your own Telegram account into a self-hosted, installable AI messenger. It's a real web-app messenger — read and send messages with inline media, grouped bubbles, dark/light — with an AI co-pilot in every chat: ask anything, translate (with Persian phonetics), summarize and analyze recent chat history, generate images, and do two-way voice (text-to-speech and transcription). AI results render in a side panel, so you decide what actually gets sent. The point is that Telegram has no built-in AI, and Aigram adds it without leaving the chat or handing your account to a third party. Under the hood it rotates across multiple API keys and fails over Gemini → OpenRouter so it keeps working through rate limits, and a single audited send-bridge with FloodWait-safe throttling keeps the account safe.
+Aigram (formerly SakaiBot) turns your own Telegram account into a self-hosted messenger with AI in every chat. In its web app you read and send messages with photos, voice and files, and the AI can answer questions, translate, summarize or analyze a chat, make images, and turn voice into text and back. In the web app the AI's answer opens in a side panel and nothing is sent until you send it; commands typed inside Telegram answer in the chat. It rotates several API keys and moves from Gemini to OpenRouter when Gemini fails. It runs on your own server with your own keys.
 
 ## What is RubricEval (the GitHub Code Review project)?
-RubricEval is a rubric-driven code-evaluation platform (a Next.js + FastAPI web app; the repo is github.com/Sina-Amare/rubric-eval). You define a versioned rubric of weighted, gated criteria, then submit a GitHub repo or a ZIP; an LLM grades each criterion against the real code, and — crucially — a deterministic policy function in code makes the final accept / review / reject decision, so the model never has the last word. Every citation the model makes is verified against the actual files (so hallucinated evidence is dropped), rubrics are content-hashed for reproducibility, and the whole engine can run offline with a FakeLLM for tests. It's built on a clean ports-and-adapters design and a durable, crash-tolerant job queue.
+RubricEval is a code-evaluation platform (Next.js and FastAPI; the repo is github.com/Sina-Amare/rubric-eval). You write a rubric of weighted criteria and submit a GitHub repo or a ZIP. An LLM grades each criterion against the real code, and plain code makes the final accept, review or reject decision, so the model never has the last word. Every quote the model gives as evidence is checked against the real files, and what can't be verified is marked in the report. It reads submitted code and never runs it.
+
+## What are the two agents Sina built at work?
+Two private agent systems, both built in 2025. The Business Intelligence Agents analyze the data of every department against predefined business criteria (KPIs, targets and ratios) and write reports for managers: what changed, what deserves attention and what to do next. Sina also built the MCP server that connects these agents to company data. The Social Research Agent turns the daily posts on X into a short brief with a link to every source. Both use LangGraph and run in Docker. Their code is private and Sina doesn't name the company they were built for.
+
+## Does Sina have experience with AI agents and MCP servers?
+Yes, both building them and working with them. At work he built two agent systems with LangGraph: one analyzes every department against predefined business criteria, the other turns daily posts on X into a short brief. For the first one he built the MCP server himself: it gives the agents the company's data, earlier reports and managers' feedback as tools. In his daily work he directs AI coding agents, such as Claude Code and Codex, together with MCP servers, through a clear process: written plan, automated tests, code review, release.
 
 ## Why should we hire Sina?
-Sina ships production-minded work and writes tests. He's strong on the reliability and security details that matter for backend and LLM systems — multi-provider failover, crash-tolerant jobs, SSRF-safe fetching, and encrypted credentials — and he owns features end to end.
+Because he takes a product from an idea to something people can use, and answers for the result. He built PremShop from zero, launched it and runs it himself. At Dekamond he cut AI running costs by about 70%. He knows both sides of AI: he builds AI agents and products, and through Mercor he tests where leading models make mistakes. And his employer at Dekamond told him: "Never had to explain something twice. Never came back empty-handed."
 
 ## Is Sina a student?
-Sina is pursuing an M.Sc. in Software Engineering while working as a developer, so he balances graduate study with professional and open-source work.
+Yes, part of the time. He is studying for an M.Sc. in Software Engineering at Islamic Azad University, Science and Research Branch, in Tehran, next to running PremShop and his work through Mercor.
 
 ## Does Sina write tests?
-Yes — Sina treats tests as part of shipping. He has used pytest and Postman, and writing tests is something he highlights as part of how he works.
+Yes, tests are part of shipping for him. PremShop runs more than 6,000 automated tests for every code change, more than 1,000 of them in a real browser. ScrapeGPT has more than 750 and PromptAmp more than 450. He uses pytest, Playwright, Vitest and Postman.
 
 ## How can I contact Sina?
-By email at sinaamareh0263@gmail.com, on GitHub at github.com/Sina-Amare, or on LinkedIn at linkedin.com/in/sina-amareh-909987286.
+By email at sinaamareh0263@gmail.com, or with the contact form on this site. He is also on LinkedIn at linkedin.com/in/sina-amare-909987286 and on GitHub at github.com/Sina-Amare.
 
 ## What is Sina's working style?
-Sina likes to own a feature end to end — API, data model, tests, and the UI parts that matter. He learns by building, ships steadily with meaningful commits, writes tests as part of the work, and refactors when it helps rather than leaving things half-finished. He cares most about reliability, security by default, and code that's maintainable.
+Sina likes to own a product from end to end and to work in small steps, each one tested before the next. He starts from the problem, looks for the root cause instead of patching the symptom, keeps things simple, and calls something done only when it is proven. AI coding agents do much of the building, inside a process he runs.
+
+## How does Sina work with AI agents?
+AI agents do much of the building, inside a process Sina runs. Every change starts with a short written brief, and nothing is built until he says go. An agent then writes the tests first and the code after. A second agent that had no part in the build tries to break it, and automated checks run on the exact version that ships. When money, sign-in or personal data is involved, he reads the review himself before it goes out. He has five rules: I decide, agents build. No builder signs off its own code. Done means proven. Risky changes wait for me. Mistakes become rules. He uses the agents wherever they help, at work and in his own projects.
 
 ## How does Sina use AI in his work?
-Sina treats AI tools as a serious part of his engineering workflow — a reasoning partner, not a replacement for engineering judgment. He uses coding agents like Claude Code, Cursor, Codex, and Antigravity, and works deliberately: analyze the problem and its edge cases, write a short PRD and design the architecture, then build an MVP incrementally with continuous testing. He keeps things simple, digs for root causes instead of patching symptoms, and never blindly accepts a suggestion.
+In three ways. He builds with AI: the AI coding tools he uses are Claude Code, Codex, Cursor and Antigravity, together with MCP servers, and they do much of the building inside a process he runs. He builds AI into products: ScrapeGPT, Aigram, RubricEval, PromptAmp and this site's assistant all use language models, and at Dekamond he built AI features for Kaleri.ai. And he evaluates AI: through Mercor he tests where leading models make mistakes.
+
+## Does AI write Sina's code?
+He uses AI coding agents wherever they help, and they write a good part of the code in many of his projects. The process around them is his: he decides what gets built and how, a second agent reviews what the first one wrote, tests have to pass, and he answers for the result.
 
 ## What is Sina like to work with?
-He's a relentless problem solver who hunts root causes, tool-agnostic and always learning, fast and creative with unconventional solutions, and patient with hard problems. His employer at Dekamond summed up his strength as: "Never had to explain something twice. Never came back empty-handed. Your biggest strength? Being a problem solver."
+He looks for the root cause, isn't tied to one tool, works fast and stays patient with hard problems. His employer at Dekamond told him: "Never had to explain something twice. Never came back empty-handed. Your biggest strength? Being a problem solver."
 
 ## How quickly does Sina deliver and respond?
-Quickly on both. He's comfortable going from prototype to production in days rather than weeks, and he usually replies to messages within about a day.
+Sina usually replies to messages within about a day. He works fast, from a first version to something people can use, and doesn't trade away the tests for speed. For a date on something specific, email him what you need.
 
 ## What kind of work is Sina available for?
-Remote, hybrid, contract, or full-time. He's based in Tehran (UTC+3:30), is available for work now, and has prior remote experience, so working across time zones is familiar.
+Backend and AI work, both projects and roles, remote from Tehran (UTC+3:30). That includes contract work.
 
 ## When can Sina start?
-He's currently available and open to new opportunities. The exact timing is easy to work out — the best next step is to email him at sinaamareh0263@gmail.com so he can talk through the specifics of the role.
+Sina has time for new work now. The exact start depends on the project or role, so the best next step is an email to sinaamareh0263@gmail.com.
 
-## What are Sina's salary or rate expectations?
-That really depends on the role, scope, and arrangement, so Sina prefers to discuss compensation directly rather than quote a fixed number up front. Reach out by email at sinaamareh0263@gmail.com and he's happy to talk it through.
+## What are Sina's salary or rate expectations for a job or project?
+That depends on the role, the scope and the arrangement, so Sina prefers to talk about pay directly with the employer or client instead of quoting a number up front. Email him at sinaamareh0263@gmail.com and he's happy to talk it through.
 
 ## Is Sina open to relocation?
-Sina is remote-first and based in Tehran, and he's open to discussing what a role needs. The best way to talk through specifics like location is by email at sinaamareh0263@gmail.com.
+Sina works remotely and is based in Tehran, and he's open to discussing what a role needs. The best way to talk through specifics like location is by email at sinaamareh0263@gmail.com.
 
 ## Can Sina work with US or European time zones?
-Yes. He's in the UTC+3:30 zone, which overlaps comfortably with European hours and the start of the US day, and he has remote experience working across a distributed team, so he's used to coordinating asynchronously.
+Yes. Tehran is UTC+3:30, which overlaps comfortably with European hours and the start of the US day. His work through Mercor, in San Francisco, is already remote.
 
 ## Can Sina do frontend work?
-Sina is primarily a backend and AI engineer, but he's comfortable on the frontend when a project needs it — he's built UIs with React and TypeScript, including the ScrapeGPT interface. His center of gravity is backend services and LLM systems.
+Yes. Sina is mainly a backend and AI engineer, but he builds the interface too. He built this site and Pooya Workshop with Next.js, React and TypeScript, the PremShop storefront with Tailwind CSS, the ScrapeGPT interface with React, and For You with plain JavaScript and animation.
 
-## What is Sina focused on or learning right now?
-AI and LLM engineering is his main focus — multi-provider systems, RAG, and agent workflows — alongside his M.Sc. in Software Engineering, where he's going deeper on software architecture and AI systems. Right now that also includes hands-on frontier-model evaluation: his contract work with Mercor has him designing adversarial prompts and tasks that find exactly where strong models fail (web search, multi-step reasoning, edge cases), which feeds straight back into building LLM systems that don't fall over in production.
+## What is Sina learning or focusing on right now?
+Sina is studying for an M.Sc. in Software Engineering. In his work the focus is on running PremShop as a real business, and on getting reliable results from AI: testing where leading models make mistakes, and building with AI agents inside a process that catches theirs.
 
 ## Why does Sina work on AI and LLM systems?
-It fits how he thinks. He has an R&D mindset and enjoys problems where the ground shifts quickly, and he's drawn to the engineering challenges of making LLM systems reliable — failover across providers, cost control, and grounding answers so they stay accurate.
+It fits how he thinks. He likes to research, try things out and work on problems where the ground shifts quickly. What draws him to AI is the engineering around it: keeping it running when a provider fails, keeping its cost under control, and checking its answers before anyone relies on them.
 
 ## What was Sina's biggest achievement?
-At Dekamond he cut LLM running costs by roughly 70% through model routing, caching, and prompt optimization, while keeping multi-provider workflows reliable under rate limits.
+PremShop: an online shop he took from zero to launched, live at premshop.ir, and runs himself, from the idea and the design to the code and the daily operations. From his jobs, the clearest one is cutting the AI running costs of Kaleri.ai at Dekamond by about 70%.
 
 ## Does Sina have teaching or mentoring experience?
-Yes — he taught English and Konkur (university-entrance) students, which sharpened how he explains technical ideas and works with people.
+Yes. He taught English and Konkur (university entrance exam) students, which sharpened how he explains technical ideas and works with people.
 
-## Can I see Sina's code or resume?
-His projects are open source on GitHub at github.com/Sina-Amare, and there's a downloadable résumé on this site. Feel free to dig in.
+## Can I see Sina's code or résumé?
+Yes. His code is public on GitHub at github.com/Sina-Amare, and his résumé can be downloaded from this site at sinaamareh.ir/resume.pdf. ScrapeGPT, Aigram, RubricEval, PromptAmp and For You are open source under the MIT licence.
 
 ## How is Sina's English?
-Professional working proficiency — he's comfortable interviewing, collaborating, and writing in English day to day. Persian is his native language.
-
-## What's the difference between Sina's two jobs?
-At Arnikup (2024) he was a Django backend developer on a food-delivery platform — REST APIs, PostgreSQL, Redis, Celery, Docker. At Dekamond (2025) he moved into AI/LLM engineering, building multi-provider LLM workflows with LangGraph and RAG behind FastAPI for Kaleri.ai. So the arc is backend foundations into applied AI.
+Professional working proficiency. He is comfortable interviewing, working and writing in English every day. Persian is his native language.

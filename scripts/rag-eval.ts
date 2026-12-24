@@ -27,8 +27,18 @@ import { lexicalEval, pickLexicalThreshold, turnQueries, type Golden, type Turn 
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 
-/** [suggestion chip, the same question about a different project]. */
+/** [suggestion chip, now or earlier; a close question with a different answer]. */
 const NEAR_MISS_PAIRS: [string, string][] = [
+  ["What is PremShop?", "What is ScrapeGPT?"],
+  ["What is PremShop?", "What is PromptAmp?"],
+  ["PremShop چیه؟", "ScrapeGPT چیه؟"],
+  ["PremShop چیه؟", "PromptAmp چیه؟"],
+  ["What are you working on now?", "What did you work on before?"],
+  ["الان روی چی کار می‌کنی؟", "قبلاً روی چی کار می‌کردی؟"],
+  ["How do you work with AI agents?", "What problems did your workplace agents solve?"],
+  ["با ایجنت‌های AI چطور کار می‌کنی؟", "ایجنت‌های کاری چه مشکلی رو حل کردن؟"],
+  ["Are you open to new roles?", "Are you open to relocation?"],
+  ["برای کار جدید آماده‌ای؟", "برای جابه‌جایی به یه شهر دیگه آماده‌ای؟"],
   ["What is ScrapeGPT?", "What is Aigram?"],
   ["What is ScrapeGPT?", "What is RubricEval?"],
   ["What can Aigram do?", "What can PromptAmp do?"],

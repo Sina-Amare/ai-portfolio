@@ -87,7 +87,7 @@ export function CommandPaletteBody({ onClose }: { onClose: () => void }) {
         </Command.Group>
 
         <Command.Group heading={c.groupLinks}>
-          <Command.Item className={itemCls} onSelect={openLink(site.resume)}>
+          <Command.Item className={itemCls} onSelect={openLink(site.resume[locale])}>
             <FileText className="h-4 w-4" /> {c.resume}
           </Command.Item>
           <Command.Item className={itemCls} onSelect={openLink(site.socials.github)}>
