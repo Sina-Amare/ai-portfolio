@@ -51,7 +51,7 @@ const DEADLINE_MS = 50_000;
  * request and never answers spends the whole deadline (seen 2026-12-24). Healthy
  * rungs start within about 3 s.
  */
-const FIRST_TEXT_MS = 12_000;
+const FIRST_TEXT_MS = 8_000;
 
 // Only the shape the UI actually sends. A forged "system" turn or a null entry
 // is a 400 and never reaches the model; extra fields (providerMetadata, …) are
@@ -84,6 +84,9 @@ const CHIP_QUESTIONS = new Set(
  */
 const COOLDOWN_MS = 60_000;
 const cooledUntil = new Map<string, number>();
+
+/** The model behind a rung id ("gemini-3.1-flash-lite#2"): its keys share an overload. */
+const modelOf = (rungId: string) => rungId.split("#")[0];
 
 /** Turns the model sees; older ones are dropped server-side. */
 const MAX_HISTORY = 12;
@@ -381,7 +384,9 @@ export async function POST(req: Request) {
         shown += delta;
       };
 
-      for (const provider of ladder) {
+      let queue = [...ladder];
+      while (queue.length) {
+        const provider = queue.shift()!;
         const left = deadline - Date.now();
         if (left < 1_000) break; // out of time → the fallback below
         // streamText reports provider errors here, not by throwing.
@@ -502,8 +507,16 @@ export async function POST(req: Request) {
           clearTimeout(silent);
         }
         // A 429 means this key/model is out of quota or rate-limited: rest it.
-        if (APICallError.isInstance(failure) && failure.statusCode === 429) {
+        const status = APICallError.isInstance(failure) ? failure.statusCode : undefined;
+        if (status === 429) {
           cooledUntil.set(provider.id, Date.now() + COOLDOWN_MS);
+        }
+        // A 503 or silence is the model being overloaded, whichever key asks: rest
+        // all its rungs, and let other models go first for this visitor too.
+        if (status === 503 || silence.signal.aborted) {
+          const busy = (p: ChatProvider) => modelOf(p.id) === modelOf(provider.id);
+          for (const p of all.filter(busy)) cooledUntil.set(p.id, Date.now() + COOLDOWN_MS);
+          queue = [...queue.filter((p) => !busy(p)), ...queue.filter(busy)];
         }
       }
 

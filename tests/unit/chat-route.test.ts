@@ -556,7 +556,7 @@ describe("POST /api/chat", () => {
         lang: "en",
       });
       await vi.waitFor(() => expect(streamText).toHaveBeenCalledTimes(1));
-      await vi.advanceTimersByTimeAsync(12_000);
+      await vi.advanceTimersByTimeAsync(8_000);
       const res = await pending;
       expect(streamText).toHaveBeenCalledTimes(2);
       expect(res.text).not.toContain("couldn't answer");
@@ -564,6 +564,36 @@ describe("POST /api/chat", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("leaves an overloaded model at once, whichever key it was asked with", async () => {
+    const ladder = [
+      { id: "busy#0", label: "B", model: { name: "busy-0" } },
+      { id: "busy#1", label: "B", model: { name: "busy-1" } },
+      { id: "free#0", label: "F", model: { name: "free-0" } },
+    ] as unknown as ReturnType<typeof chatLadder>;
+    vi.mocked(chatLadder).mockReturnValueOnce(ladder).mockReturnValueOnce(ladder);
+    vi.mocked(streamText).mockImplementationOnce(((opts: {
+      onError: (e: { error: unknown }) => void;
+    }) => {
+      opts.onError({
+        error: new APICallError({
+          message: "high demand",
+          url: "https://provider.example",
+          requestBodyValues: {},
+          statusCode: 503,
+        }),
+      });
+      return { textStream: (async function* () {})(), finishReason: Promise.resolve("error") };
+    }) as unknown as typeof streamText);
+    const ask = () =>
+      callChat({ messages: [userMessage("What did Sina build at Dekamond?")], lang: "en" });
+    const asked = () =>
+      vi.mocked(streamText).mock.calls.map(([o]) => (o.model as unknown as { name: string }).name);
+    await ask();
+    expect(asked()).toEqual(["busy-0", "free-0"]);
+    await ask(); // the next visitor starts on the free one
+    expect(asked()).toEqual(["busy-0", "free-0", "free-0"]);
   });
 
   it("rests a rung that answered 429 so the next request starts on another one", async () => {
