@@ -66,7 +66,7 @@ export function MediaGallery({ items, label }: { items: MediaItem[]; label: stri
               track("gallery_open");
             }}
             aria-label={captionOf(m) ?? t.projects.openPreview}
-            className="group bg-surface border-border hover:border-accent/50 relative block aspect-video w-full overflow-hidden rounded-xl border transition-all duration-200 hover:-translate-y-0.5"
+            className="group bg-surface border-border hover:border-accent/50 relative block aspect-[16/10] w-full overflow-hidden rounded-xl border transition-all duration-200 hover:-translate-y-0.5"
           >
             {/* A resized thumbnail; the lightbox below keeps the full-size file.
                 Two columns from sm, beside the 270 px sidebar from lg. The first
@@ -77,6 +77,7 @@ export function MediaGallery({ items, label }: { items: MediaItem[]; label: stri
               loading={i === 0 ? "eager" : undefined}
               fill
               sizes="(min-width: 1180px) 385px, (min-width: 640px) 50vw, 100vw"
+              quality={90}
               className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
             />
             {m.type === "video" && (

@@ -20,7 +20,14 @@ relevance gate → Groq/Gemini/OpenRouter failover ladder (streamed). Analytics 
   Super (0.8 s). The three Gemini models, the embedding model and Nemotron 3 Ultra were checked and still
   answer. `content/chatbot.md` re-embedded (1 chunk), eval 136/136, 528 tests.
 
-- 2026-12-24 site and résumé refresh (branch `site-refresh`, live once the owner says so): PremShop leads as
+- 2026-12-24 cards and notes (branch `site-refresh`, live once the owner says so): every project card slides
+  through that project's real screens (2560×1600, sample data; `media` in `lib/projects.ts`, all 16:10), and each
+  project page has a "Technical notes" section (`tech`), checked against that project's code. PromptAmp's rewrites
+  in the pictures are sample text, and RubricEval's grades come from its built-in test model. `/admin` keeps the
+  password in place until the dashboard is there; text typed into the chat before the scripts load is kept.
+  Next: put the same notes into `content/**` and re-embed.
+
+- 2026-12-24 site and résumé refresh (live since the same day): PremShop leads as
   his launched business with a moving showreel; For You added; `/projects/github-code-review` redirects to
   `/projects/rubric-eval`; project and workplace texts rewritten at their real size, English and Persian
   separately; an experience timeline; two one-page résumés built from `resume/*.html`; drawn link-preview cards;

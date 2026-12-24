@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { Search } from "lucide-react";
 import { LocaleProvider } from "@/components/locale-provider";
 import { ProjectCard, ProjectCardView } from "@/components/projects/project-card";
@@ -40,7 +40,7 @@ describe("ProjectCard", () => {
     expect(screen.getAllByRole("link")[0]).toHaveAttribute("href", "/fa/projects/scrapegpt");
   });
 
-  it("serves the cover resized to the card, not the full-size file", () => {
+  it("serves the screens resized to the card, not the full-size files", () => {
     const { container } = render(
       <LocaleProvider locale="en">
         <ProjectCard project={getProject("scrapegpt")!} />
@@ -49,5 +49,23 @@ describe("ProjectCard", () => {
     const img = container.querySelector("img")!;
     expect(img.getAttribute("srcset")).toContain("/_next/image?url=");
     expect(img.getAttribute("sizes")).toContain("50vw");
+  });
+
+  it("slides through the project's screens, with controls the whole-card link doesn't cover", () => {
+    const project = getProject("scrapegpt")!;
+    const [first, second] = project.media!;
+    render(
+      <LocaleProvider locale="en">
+        <ProjectCard project={project} />
+      </LocaleProvider>,
+    );
+    const bars = project.media!.map((m) => screen.getByRole("button", { name: m.caption }));
+    expect(bars[0]).toHaveAttribute("aria-current", "true");
+    expect(bars[0]!.closest(".pointer-events-auto")).not.toBeNull();
+
+    fireEvent.click(bars[1]!);
+    expect(bars[1]).toHaveAttribute("aria-current", "true");
+    expect(screen.getByRole("img", { name: second!.caption })).toBeInTheDocument();
+    expect(screen.queryByRole("img", { name: first!.caption })).toBeNull();
   });
 });

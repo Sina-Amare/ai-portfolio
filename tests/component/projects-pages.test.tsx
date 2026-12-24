@@ -3,7 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { LocaleProvider } from "@/components/locale-provider";
 import { ProjectsIndex } from "@/components/projects/projects-index";
 import { CaseStudy } from "@/components/projects/case-study";
-import { getProject } from "@/lib/projects";
+import { getProject, projects } from "@/lib/projects";
 import { dict } from "@/lib/dictionary";
 
 // <Reveal> server-renders `opacity: 0` until JS runs; a page title must not sit in one.
@@ -20,7 +20,7 @@ describe("above-the-fold page titles", () => {
     expect(hiddenUntilJs(h1)).toBeNull();
   });
 
-  it("/projects loads the first cover (the desktop LCP) eagerly, the rest lazily", () => {
+  it("/projects loads the first screen (the desktop LCP) eagerly, the rest lazily", () => {
     const { container } = render(
       <LocaleProvider locale="en">
         <ProjectsIndex />
@@ -77,5 +77,22 @@ describe("case study pipeline", () => {
       "tabindex",
       "0",
     );
+  });
+});
+
+describe("technical notes", () => {
+  it.each(["en", "fa"] as const)("every project page has its own, in %s", (locale) => {
+    for (const p of projects) {
+      const notes = locale === "fa" ? p.fa.tech : p.tech;
+      expect(notes?.length, p.slug).toBeGreaterThanOrEqual(4);
+      const { unmount } = render(
+        <LocaleProvider locale={locale}>
+          <CaseStudy project={p} />
+        </LocaleProvider>,
+      );
+      expect(screen.getByText(dict[locale].projects.tech)).toBeInTheDocument();
+      for (const n of notes!) expect(screen.getByText(n.title)).toBeInTheDocument();
+      unmount();
+    }
   });
 });

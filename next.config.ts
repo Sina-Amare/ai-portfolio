@@ -3,6 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
+  // 90 is for the project screens: their small text blurs at the default 75.
+  images: { qualities: [75, 90] },
   // `next dev` would otherwise append its "read the bundled docs" block to
   // AGENTS.md whenever it detects a coding agent. AGENTS.md §1 already says it.
   agentRules: false,

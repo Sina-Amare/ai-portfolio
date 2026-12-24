@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { Lock } from "lucide-react";
+import { LoaderCircle, Lock } from "lucide-react";
 import { useLocale } from "@/components/locale-provider";
 import { pageCopy } from "@/lib/page-copy";
 
@@ -12,12 +12,15 @@ export function LoginForm() {
   const router = useRouter();
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(false);
+  // Lasts until the dashboard has replaced this form, so it never empties or unlocks in between.
+  const [entering, startEntering] = useTransition();
+  const busy = checking || entering;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (busy || !password) return;
-    setBusy(true);
+    setChecking(true);
     setError("");
     try {
       const res = await fetch("/api/admin/login", {
@@ -26,8 +29,7 @@ export function LoginForm() {
         body: JSON.stringify({ password }),
       });
       if (res.ok) {
-        setPassword("");
-        router.refresh();
+        startEntering(() => router.refresh());
         return;
       }
       const { error: code } = (await res.json().catch(() => ({}))) as {
@@ -47,7 +49,7 @@ export function LoginForm() {
     } catch {
       setError(t.network);
     } finally {
-      setBusy(false);
+      setChecking(false);
     }
   }
 
@@ -72,6 +74,7 @@ export function LoginForm() {
         value={password}
         onChange={(e) => setPassword(e.target.value)}
         autoFocus
+        readOnly={busy}
         aria-label={t.password}
         className="text-text border-border focus:border-accent/60 mt-5 w-full rounded-xl border bg-transparent px-3 py-2.5 text-sm outline-none"
       />
@@ -83,8 +86,10 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={busy || !password}
-        className="bg-accent text-accent-contrast mt-4 w-full rounded-xl py-2.5 text-sm font-medium transition-opacity disabled:opacity-40"
+        className="bg-accent text-accent-contrast mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-medium transition-opacity disabled:opacity-40 aria-busy:opacity-80"
+        aria-busy={busy}
       >
+        {busy && <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden />}
         {busy ? t.checking : t.signIn}
       </button>
     </form>

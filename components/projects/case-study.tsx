@@ -102,7 +102,7 @@ export function CaseStudy({ project }: { project: Project }) {
   );
 }
 
-/** The body of a case study: problem, role, pipeline, highlights, outcomes.
+/** The body of a case study: problem, role, pipeline, highlights, technical notes, outcomes.
  *  `level` is the heading level of the section labels (tile titles go one
  *  deeper), so the same blocks can sit under an h3 on /projects#workplace. */
 export function CaseStudySections({ c, level = 2 }: { c: Project["fa"]; level?: 2 | 3 | 4 }) {
@@ -147,6 +147,23 @@ export function CaseStudySections({ c, level = 2 }: { c: Project["fa"]; level?: 
           ))}
         </div>
       </Reveal>
+
+      {c.tech && (
+        <Reveal delay={0.05} className="mt-12">
+          <H className="eyebrow">{p.tech}</H>
+          <dl className="border-border mt-4 border-b">
+            {c.tech.map((n) => (
+              <div
+                key={n.title}
+                className="border-border grid gap-x-8 gap-y-1.5 border-t py-4 sm:grid-cols-[13rem_1fr]"
+              >
+                <dt className="text-sm leading-relaxed font-semibold">{n.title}</dt>
+                <dd className="text-muted text-sm leading-relaxed">{n.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+      )}
 
       <Reveal delay={0.05} className="mt-12">
         <H className="eyebrow">{p.outcomes}</H>

@@ -24,12 +24,16 @@ export function Featured() {
           />
         </Reveal>
 
-        {/* The project people can open today gets the full row; the other four
-            tile as a clean 2×2 (three columns would leave an orphan card). */}
+        {/* PremShop gets the full row; the other four tile as a clean 2×2
+            (three columns would leave an orphan card). */}
         <RevealGroup className="mt-10 grid gap-4 sm:grid-cols-2">
-          {featuredProjects.map((p) => (
-            <RevealItem key={p.slug} className={p.span === "full" ? "sm:col-span-2" : undefined}>
-              {p.span === "full" ? <SpotlightCard project={p} /> : <ProjectCard project={p} />}
+          {featuredProjects.map((p, i) => (
+            <RevealItem key={p.slug} className={i === 0 ? "sm:col-span-2" : undefined}>
+              {i === 0 ? (
+                <SpotlightCard project={p} />
+              ) : (
+                <ProjectCard project={p} delay={(i % 2) * 1.8} />
+              )}
             </RevealItem>
           ))}
         </RevealGroup>

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { Container } from "@/components/ui/container";
@@ -27,21 +28,59 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 const ALLOWED_RANGES = [7, 30, 90];
 
-export default async function AdminPage({ params, searchParams }: Props) {
-  const locale = toLocale((await params).lang);
-  const p = pageCopy[locale].admin;
-  const authed = verifySessionToken((await cookies()).get(ADMIN_COOKIE)?.value);
+/** The slow part (every number comes from Redis), streamed in after the page itself. */
+async function Data({
+  query,
+  locale,
+}: {
+  query: Awaited<Props["searchParams"]>;
+  locale: ReturnType<typeof toLocale>;
+}) {
   // Only accept known ranges — the value sizes a Redis pipeline, so an arbitrary
   // ?range=100000 would turn one page load into a huge command burst.
-  const query = await searchParams;
   const requested = Number(query.range);
   const range = ALLOWED_RANGES.includes(requested) ? requested : 30;
   // Conversations shown (each costs a visit-record read), chip and search: clamped too.
   const { conv, filter, search, chat } = convParams(query);
-  const [data, chats] =
-    authed && analyticsEnabled()
-      ? await Promise.all([getInsights(range), getConversations(range, conv)])
-      : [null, null];
+  const [data, chats] = analyticsEnabled()
+    ? await Promise.all([getInsights(range), getConversations(range, conv)])
+    : [null, null];
+  if (data && chats) {
+    return (
+      <Dashboard
+        data={data}
+        chats={chats}
+        openChat={chat}
+        convFilter={filter}
+        convSearch={search}
+        locale={locale}
+      />
+    );
+  }
+  const p = pageCopy[locale].admin;
+  return (
+    <div className="glass rounded-[var(--radius-card)] p-6">
+      <h2 className="text-base font-semibold">{p.disconnected}</h2>
+      <p className="text-muted mt-2 text-sm leading-relaxed">{p.disconnectedBody}</p>
+    </div>
+  );
+}
+
+function Loading() {
+  return (
+    <div aria-busy className="grid gap-4 motion-safe:animate-pulse sm:grid-cols-4">
+      {["h-24", "h-24", "h-24", "h-24", "h-72 sm:col-span-4"].map((size, i) => (
+        <div key={i} className={`glass rounded-[var(--radius-card)] ${size}`} />
+      ))}
+    </div>
+  );
+}
+
+export default async function AdminPage({ params, searchParams }: Props) {
+  const locale = toLocale((await params).lang);
+  const p = pageCopy[locale].admin;
+  const authed = verifySessionToken((await cookies()).get(ADMIN_COOKIE)?.value);
+  const query = await searchParams;
 
   return (
     <section className="pt-28 pb-24 sm:pt-32">
@@ -65,21 +104,9 @@ export default async function AdminPage({ params, searchParams }: Props) {
               <SignOut />
             </div>
 
-            {data && chats ? (
-              <Dashboard
-                data={data}
-                chats={chats}
-                openChat={chat}
-                convFilter={filter}
-                convSearch={search}
-                locale={locale}
-              />
-            ) : (
-              <div className="glass rounded-[var(--radius-card)] p-6">
-                <h2 className="text-base font-semibold">{p.disconnected}</h2>
-                <p className="text-muted mt-2 text-sm leading-relaxed">{p.disconnectedBody}</p>
-              </div>
-            )}
+            <Suspense fallback={<Loading />}>
+              <Data query={query} locale={locale} />
+            </Suspense>
           </>
         )}
       </Container>

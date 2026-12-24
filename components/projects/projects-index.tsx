@@ -3,11 +3,9 @@
 import { ArrowUpRight } from "lucide-react";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
-import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { ProjectCard } from "@/components/projects/project-card";
 import { SpotlightCard } from "@/components/projects/spotlight-card";
 import { WorkProjects } from "@/components/projects/work-projects";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal";
@@ -27,24 +25,11 @@ export function ProjectsIndex() {
             description={t.projects.description}
           />
 
-          {/* Bento: PremShop takes the first row. At lg the two "wide" projects each
-            take 2 of 3 columns and pair with a narrow cell, [wide|normal] /
-            [normal|wide] / [wide|GitHub tile]. Below lg everything else is one
-            column wide (a clean 2×3 on sm), since a 2-col span there would leave holes. */}
-          <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p) => (
-              <RevealItem
-                key={p.slug}
-                className={cn(
-                  p.span === "wide" && "lg:col-span-2",
-                  p.span === "full" && "sm:col-span-2 lg:col-span-3",
-                )}
-              >
-                {p.span === "full" ? (
-                  <SpotlightCard project={p} eager />
-                ) : (
-                  <ProjectCard project={p} />
-                )}
+          {/* One project per row, so its screens stay large enough to read. */}
+          <RevealGroup className="mt-12 grid gap-4 sm:gap-6">
+            {projects.map((p, i) => (
+              <RevealItem key={p.slug}>
+                <SpotlightCard project={p} eager={i === 0} />
               </RevealItem>
             ))}
 
@@ -53,23 +38,18 @@ export function ProjectsIndex() {
                 href={site.socials.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group glass border-accent/15 hover:border-accent/40 flex h-full flex-col justify-center gap-4 rounded-[var(--radius-card)] p-6 transition-all duration-300 hover:-translate-y-0.5"
+                className="group glass border-accent/15 hover:border-accent/40 flex items-center gap-4 rounded-[var(--radius-card)] p-6 transition-colors duration-200"
               >
-                {/* Centred, not top/bottom-anchored: this tile stretches to the
-                  height of the tall project card beside it, and pinning the icon
-                  and text to opposite edges left a big empty gap down the middle. */}
-                <div className="flex items-center justify-between">
-                  <div className="bg-accent/15 text-accent grid h-10 w-10 place-items-center rounded-full">
-                    <GitHubIcon className="h-5 w-5" />
-                  </div>
-                  <ArrowUpRight className="text-muted group-hover:text-accent h-5 w-5 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <div className="bg-accent/15 text-accent grid h-10 w-10 shrink-0 place-items-center rounded-full">
+                  <GitHubIcon className="h-5 w-5" />
                 </div>
-                <div>
+                <div className="flex-1">
                   <h3 className="text-lg font-semibold tracking-tight">
                     {t.projects.moreOnGithub}
                   </h3>
                   <p className="text-muted mt-1 text-sm">{t.projects.moreOnGithubNote}</p>
                 </div>
+                <ArrowUpRight className="text-muted group-hover:text-accent h-5 w-5 shrink-0 transition-colors duration-200 rtl:-scale-x-100" />
               </a>
             </RevealItem>
           </RevealGroup>

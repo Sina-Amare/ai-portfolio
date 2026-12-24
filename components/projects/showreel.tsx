@@ -17,10 +17,18 @@ export function Showreel({
   items,
   address,
   eager,
+  sizes,
+  delay = 0,
+  className,
 }: {
   items: MediaItem[];
-  address: string;
+  /** Shown in the frame's bar when people can open the product at an address. */
+  address?: string;
   eager?: boolean;
+  sizes: string;
+  /** Seconds the first screen waits longer, so reels side by side don't all move at once. */
+  delay?: number;
+  className?: string;
 }) {
   const { locale, t } = useLocale();
   const ref = useRef<HTMLDivElement>(null);
@@ -28,20 +36,23 @@ export function Showreel({
   const [paused, setPaused] = useState(false);
   // One extra slide, a copy of the first, makes last → first slide forward; `at` then snaps back.
   const [{ at, snap }, setAt] = useState({ at: 0, snap: false });
+  // Screens are mounted one ahead of the current one: a card nobody watches loads two, not six.
+  const [ahead, setAhead] = useState(1);
   const count = items.length;
+  const go = (to: number) => {
+    setAt({ at: to, snap: false });
+    setAhead((a) => Math.max(a, to + 1));
+  };
   const current = at % count;
   const caption = (m: MediaItem) => (locale === "fa" ? m.captionFa : m.caption) ?? "";
 
   return (
-    <div ref={ref} className="flex min-w-0 flex-col">
-      <div
-        className="border-border bg-bg-2 flex items-center gap-1.5 border-b px-4 py-2.5"
-        dir="ltr"
-      >
+    <div ref={ref} className={cn("@container flex min-w-0 flex-col", className)}>
+      <div className="border-border bg-bg-2 flex h-10 items-center gap-1.5 border-b px-4" dir="ltr">
         <span aria-hidden className="bg-border-strong size-2 rounded-full" />
         <span aria-hidden className="bg-border-strong size-2 rounded-full" />
         <span aria-hidden className="bg-border-strong size-2 rounded-full" />
-        <span className="text-muted ms-2 font-mono text-[11px]">{address}</span>
+        {address && <span className="text-muted ms-2 font-mono text-[11px]">{address}</span>}
       </div>
 
       {/* ltr in both languages: the maths of the track, not the reading order. */}
@@ -56,40 +67,47 @@ export function Showreel({
         >
           {[...items, items[0]!].map((m, i) => (
             <div key={i} aria-hidden={i !== at} className="relative h-full w-full shrink-0">
-              <Image
-                src={m.src}
-                alt={i === at ? caption(m) : ""}
-                fill
-                loading={eager && i === 0 ? "eager" : undefined}
-                sizes="(min-width: 1180px) 660px, (min-width: 1024px) 58vw, 100vw"
-                className="object-cover object-top"
-              />
+              {(i <= ahead || i === count) && (
+                <Image
+                  src={m.src}
+                  alt={i === at ? caption(m) : ""}
+                  fill
+                  loading={eager && i === 0 ? "eager" : undefined}
+                  sizes={sizes}
+                  quality={90}
+                  className="object-cover object-top"
+                />
+              )}
             </div>
           ))}
         </div>
       </div>
 
-      <div className="border-border flex items-center gap-3 border-t px-4 py-2.5 max-sm:flex-wrap max-sm:gap-y-0">
-        {/* Two lines kept free on phones, so a longer caption never moves the page. */}
-        <p className="text-muted min-w-0 flex-1 truncate text-xs max-sm:line-clamp-2 max-sm:min-h-8 max-sm:basis-full max-sm:whitespace-normal">
+      {/* Above the link that covers a whole card, so its buttons can be pressed there. */}
+      <div className="border-border pointer-events-auto relative z-20 flex items-center gap-3 border-t px-4 py-2.5 @max-xl:flex-wrap @max-xl:gap-y-0">
+        {/* In a narrow reel the caption gets two lines of its own, kept free so the page never moves. */}
+        <p className="text-muted min-w-0 flex-1 truncate text-xs @max-xl:line-clamp-2 @max-xl:min-h-8 @max-xl:basis-full @max-xl:whitespace-normal">
           {caption(items[current]!)}
         </p>
-        <div className="flex shrink-0 items-center max-sm:-ms-1 max-sm:w-full">
+        <div className="flex shrink-0 items-center @max-xl:-ms-1 @max-xl:w-full">
           {items.map((m, i) => (
             <button
               key={m.src}
               type="button"
               aria-label={caption(m)}
               aria-current={i === current || undefined}
-              onClick={() => setAt({ at: i, snap: false })}
+              onClick={() => go(i)}
               className="group/bar rounded-full px-1 py-3"
             >
               <span className="bg-border-strong group-hover/bar:bg-muted relative block h-[3px] w-6 overflow-hidden rounded-full transition-colors">
                 {i === current && (
                   <span
                     key={at}
-                    onAnimationEnd={() => setAt({ at: at + 1, snap: false })}
-                    style={{ animationPlayState: inView && !paused ? "running" : "paused" }}
+                    onAnimationEnd={() => go(at + 1)}
+                    style={{
+                      animationPlayState: inView && !paused ? "running" : "paused",
+                      animationDelay: at === 0 ? `${delay}s` : undefined,
+                    }}
                     className="bg-accent absolute inset-0 origin-left rounded-full motion-safe:animate-[reel_3.6s_linear_forwards] rtl:origin-right"
                   />
                 )}

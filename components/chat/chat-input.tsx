@@ -31,6 +31,12 @@ export function ChatInput({
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
 
+  // On a slow connection people type before the page's scripts are in: keep that text.
+  useEffect(() => {
+    if (ref.current?.value) onChange(ref.current.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only what was there at mount
+  }, []);
+
   useEffect(() => {
     const el = ref.current;
     if (!el) return;

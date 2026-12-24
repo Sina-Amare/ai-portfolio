@@ -1,22 +1,23 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { ArrowUpRight, type LucideIcon } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
 import { GitHubIcon } from "@/components/icons";
 import { digits } from "@/lib/locale";
+import { Showreel } from "@/components/projects/showreel";
 
 export function ProjectCard({
   project,
-  eager,
+  delay,
   className,
 }: {
   project: Project;
-  eager?: boolean;
+  /** Offsets this card's slides from its neighbours', in seconds. */
+  delay?: number;
   className?: string;
 }) {
   const { locale, path } = useLocale();
@@ -30,8 +31,17 @@ export function ProjectCard({
       tagline={tagline}
       summary={locale === "fa" ? project.summaryFa : project.summary}
       stack={project.stack}
-      cover={project.cover}
-      eager={eager}
+      reel={
+        project.media && (
+          <Showreel
+            items={project.media}
+            address={project.live && new URL(project.live).host}
+            delay={delay}
+            sizes="(min-width: 1180px) 550px, (min-width: 640px) 50vw, 100vw"
+            className="border-border -mx-6 -mt-6 mb-5 border-b"
+          />
+        )
+      }
       repo={project.repo}
       className={className}
     />
@@ -48,8 +58,7 @@ export function ProjectCardView({
   tagline,
   summary,
   stack,
-  cover,
-  eager,
+  reel,
   repo,
   icon: Icon,
   className,
@@ -62,12 +71,11 @@ export function ProjectCardView({
   tagline: string;
   summary: string;
   stack: string[];
-  cover?: string;
-  /** Load the cover with the page: set on the card that is the LCP above the fold. */
-  eager?: boolean;
+  /** The project's screens, across the top of the card. */
+  reel?: ReactNode;
   /** GitHub button only when set. */
   repo?: string;
-  /** Shown when there is no cover. */
+  /** Shown when there are no screens. */
   icon?: LucideIcon;
   className?: string;
 }) {
@@ -102,25 +110,11 @@ export function ProjectCardView({
       <Link href={href} aria-label={label} className="absolute inset-0 z-0" />
 
       <div className="pointer-events-none relative z-10 flex flex-1 flex-col">
-        {cover && (
-          <div className="border-border relative -mx-6 -mt-6 mb-5 aspect-video overflow-hidden border-b">
-            {/* Resized to the card: the sources are 1440–1600 px wide. Two columns
-                from sm (three on /projects at lg, a little over-served), capped by the
-                1180 px container. */}
-            <Image
-              src={cover}
-              alt=""
-              fill
-              loading={eager ? "eager" : undefined}
-              sizes="(min-width: 1180px) 550px, (min-width: 640px) 50vw, 100vw"
-              className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
-            />
-          </div>
-        )}
+        {reel}
 
         <div className="flex items-start justify-between gap-3">
           <div>
-            {Icon && !cover && (
+            {Icon && !reel && (
               <div className="bg-accent/15 text-accent mb-4 grid h-10 w-10 place-items-center rounded-full">
                 <Icon aria-hidden="true" className="h-5 w-5" />
               </div>

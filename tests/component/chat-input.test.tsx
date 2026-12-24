@@ -1,6 +1,8 @@
 import { describe, it, expect, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
+import { renderToString } from "react-dom/server";
 import { ChatInput } from "@/components/chat/chat-input";
 
 function setup(overrides: { value?: string; isStreaming?: boolean } = {}) {
@@ -56,5 +58,31 @@ describe("ChatInput", () => {
     expect(screen.getByLabelText("Stop")).toBeInTheDocument();
     expect(screen.queryByLabelText("Send")).not.toBeInTheDocument();
     expect(onStop).not.toHaveBeenCalled();
+  });
+
+  it("keeps what was typed before the page's scripts loaded", () => {
+    function Box() {
+      const [value, setValue] = useState("");
+      return (
+        <ChatInput
+          value={value}
+          onChange={setValue}
+          onSubmit={() => {}}
+          onStop={() => {}}
+          isStreaming={false}
+          placeholder="Ask…"
+          dir="ltr"
+          sendLabel="Send"
+          stopLabel="Stop"
+        />
+      );
+    }
+    const container = document.createElement("div");
+    document.body.append(container);
+    container.innerHTML = renderToString(<Box />);
+    container.querySelector("textarea")!.value = "typed early";
+    render(<Box />, { container, hydrate: true });
+    expect(screen.getByLabelText("Ask…")).toHaveValue("typed early");
+    expect(screen.getByLabelText("Send")).toBeEnabled();
   });
 });

@@ -18,8 +18,6 @@ export type Project = {
   /** Where people can use it. */
   live?: string;
   featured: boolean;
-  /** Bento sizing on the projects grid; "full" is the row with the moving screens. */
-  span: "full" | "wide" | "normal";
   /** One-line outcome. */
   summary: string;
   /** Persian summary. */
@@ -27,6 +25,8 @@ export type Project = {
   problem: string;
   role: string;
   highlights: { title: string; body: string }[];
+  /** How it was built, for readers who write code: choices and their reasons. */
+  tech?: { title: string; body: string }[];
   outcomes: string[];
   /** Steps rendered as a CSS/SVG pipeline diagram on the case study. */
   architecture: string[];
@@ -35,13 +35,13 @@ export type Project = {
     problem: string;
     role: string;
     highlights: { title: string; body: string }[];
+    tech?: { title: string; body: string }[];
     outcomes: string[];
     architecture: string[];
   };
-  /** Card cover screenshot (projects grid + home). Optional — cards render
-   *  text-only when absent. */
+  /** The screenshot on the link-preview cards (scripts/og.ts). */
   cover?: string;
-  /** Optional screenshots / videos for the case-study gallery. */
+  /** Real screens: the slides on the cards and the case-study gallery. */
   media?: MediaItem[];
 };
 
@@ -56,7 +56,6 @@ export const projects: Project[] = [
     repo: "https://github.com/Sina-Amare/premshop",
     live: "https://premshop.ir",
     featured: true,
-    span: "full",
     summary:
       "An online shop where people in Iran buy subscriptions and gift cards for foreign services and pay in toman. The idea, the whole platform and the launch were mine, and I run the business.",
     summaryFa:
@@ -80,6 +79,28 @@ export const projects: Project[] = [
       {
         title: "Built for one person to run",
         body: "Products, orders, refunds, reviews and reports share one panel. Campaigns start on schedule, reminders go out on their own, and new orders can be paused for a holiday.",
+      },
+    ],
+    tech: [
+      {
+        title: "One codebase, two processes",
+        body: "Django renders the pages itself, with no separate front end. Order news, renewal reminders and the Telegram bot run in a second process with Huey and Redis, so no buyer waits for them.",
+      },
+      {
+        title: "A failed message can't touch an order",
+        body: "Messages about an order go into a queue in PostgreSQL after the change itself is saved. If Telegram or the mail server is down, the order stays as it is and the message is tried again, up to six times over several hours.",
+      },
+      {
+        title: "The database guards the money",
+        body: "Refunds can't add up to more than the payment, and an order's history can't be edited. PostgreSQL triggers enforce both, so even a bug in the Python code can't get past them.",
+      },
+      {
+        title: "One spelling for every way of typing",
+        body: "Product names are stored in one simplified spelling, and a search goes through the same step: Arabic letters, half-spaces, vowel marks and three kinds of digits become one form. PostgreSQL's trigram matching then handles typos.",
+      },
+      {
+        title: "Releases are rehearsed first",
+        body: "GitHub Actions builds the Docker image and plays through a deploy, a broken version that has to fall back on its own, a rollback and a restore from backup.",
       },
     ],
     outcomes: [
@@ -115,6 +136,28 @@ export const projects: Project[] = [
         {
           title: "یه نفر می‌تونه اداره‌ش کنه",
           body: "محصول، سفارش، بازپرداخت، نظر خریدارها و گزارش‌ها توی یه پنله. کمپین‌ها سر وقت شروع می‌شن، یادآوری‌ها خودکار می‌رن و برای تعطیلات هم می‌شه ثبت سفارش رو نگه داشت.",
+        },
+      ],
+      tech: [
+        {
+          title: "یه کد، دو تا پروسه",
+          body: "صفحه‌ها رو خود Django رندر می‌کنه و فرانت جدا نداره. خبر سفارش‌ها، یادآوری تمدید و ربات تلگرام توی یه پروسهٔ جدا با Huey و Redis اجرا می‌شن تا خریدار منتظر هیچ‌کدومشون نمونه.",
+        },
+        {
+          title: "قطعی تلگرام به سفارش کاری نداره",
+          body: "پیام‌های هر سفارش بعد از ذخیره شدن خود تغییر، توی یه صف داخل PostgreSQL می‌رن. اگه تلگرام یا ایمیل قطع باشه، سفارش سر جاشه و پیام توی چند ساعت تا شش بار دوباره امتحان می‌شه.",
+        },
+        {
+          title: "قانون‌های پول توی خود دیتابیسه",
+          body: "جمع بازپرداخت‌ها از مبلغ پرداخت بیشتر نمی‌شه و سابقهٔ سفارش رو هم نمی‌شه دست‌کاری کرد. این‌ها رو triggerهای PostgreSQL نگه می‌دارن، پس حتی یه باگ توی کد Python هم ازشون رد نمی‌شه.",
+        },
+        {
+          title: "یه املا برای همه جور تایپ کردن",
+          body: "اسم محصول‌ها با یه املای یکدست ذخیره می‌شه و عبارت جستجو هم از همون مرحله رد می‌شه: حروف عربی، نیم‌فاصله، اعراب و سه جور رقم یه شکل می‌شن. غلط تایپی رو هم trigram خود PostgreSQL پیدا می‌کنه.",
+        },
+        {
+          title: "هر انتشار اول تمرین می‌شه",
+          body: "روی GitHub Actions ایمیج Docker ساخته می‌شه و این مراحل اجرا می‌شن: انتشار، نسخهٔ خرابی که باید خودش به نسخهٔ قبل برگرده، rollback و برگردوندن بکاپ.",
         },
       ],
       outcomes: [
@@ -161,15 +204,15 @@ export const projects: Project[] = [
         type: "image",
         src: "/projects/premshop/panel.webp",
         caption:
-          "The panel I run the shop with: orders waiting for delivery, nearest deadline first. The orders and phone numbers here are made up.",
+          "The panel I run the shop with, nearest delivery deadline first. The orders are made up.",
         captionFa:
-          "پنلی که فروشگاه رو باهاش می‌گردونم: سفارش‌های توی صف، به‌ترتیب مهلت تحویل. سفارش‌ها و شماره‌های این عکس ساختگی‌ان.",
+          "پنلی که فروشگاه رو باهاش می‌چرخونم؛ نزدیک‌ترین مهلت تحویل اول میاد. سفارش‌ها ساختگی‌ان.",
       },
       {
         type: "image",
         src: "/projects/premshop/phone.webp",
-        caption: "The shop on a phone: the home page, a product and the offers.",
-        captionFa: "فروشگاه روی موبایل: صفحهٔ اول، یه محصول و تخفیف‌ها.",
+        caption: "The shop on a phone: the home page, a product and a delivered order.",
+        captionFa: "فروشگاه روی موبایل: صفحهٔ اول، یه محصول و یه سفارش تحویل‌شده.",
       },
     ],
   },
@@ -182,7 +225,6 @@ export const projects: Project[] = [
     stack: ["FastAPI", "PostgreSQL", "LiteLLM", "React", "TypeScript", "Playwright", "SQLAlchemy"],
     repo: "https://github.com/Sina-Amare/scrape-gpt",
     featured: true,
-    span: "wide",
     summary:
       "A web app that turns web pages into structured data. Give it a link and the AI works out what can be extracted. You review the plan, choose how far it crawls, and export CSV, JSON or Excel.",
     summaryFa:
@@ -204,12 +246,34 @@ export const projects: Project[] = [
         body: "If the app stops in the middle of a run, the unfinished pages go back in the queue. A check every minute finds stuck runs and restarts them, up to three times. Your earlier results stay in place until a new run succeeds.",
       },
       {
-        title: "It blocks links that point into your own network",
-        body: "A pasted link could point at your private network, an attack known as SSRF. The built-in fetcher refuses private addresses and checks every redirect and the address it really connects to.",
+        title: "From one page to a whole site",
+        body: "You choose how far it goes: this page, a numbered list, a list with its detail pages, or the whole site. Before it starts, it shows which links it found and why each one is in or out.",
+      },
+    ],
+    tech: [
+      {
+        title: "The model never gets the whole page",
+        body: "Scripts and styles are removed and the page becomes a summary of at most 10,000 characters: headings, repeated classes, sample rows and links. That's enough to find the structure, and every call stays small.",
+      },
+      {
+        title: "Three ways to read a page",
+        body: "It looks for repeated items first. If that doesn't work, it reads each column across the whole page, and after that the largest real table, matching its headers to your columns.",
+      },
+      {
+        title: "Each page has a five-minute lease",
+        body: "A worker takes a page in PostgreSQL for five minutes. If it stops, the time runs out and the page goes back in the queue. Rows are written with ON CONFLICT DO NOTHING, so a second try doesn't save anything twice.",
+      },
+      {
+        title: "A light request first, a browser when needed",
+        body: "Pages are fetched with httpx. Only the ones that need JavaScript move up to a real browser, which is slower and heavier.",
+      },
+      {
+        title: "Links into your own network are refused",
+        body: "A pasted link could point at a private address, an attack known as SSRF. The built-in fetcher checks every redirect and the address it really connects to, which also stops DNS rebinding.",
       },
     ],
     outcomes: [
-      "You choose how many pages it reads, and export to CSV, JSON or Excel.",
+      "The results download as CSV, JSON or Excel.",
       "With a real browser attached, it works a page's own controls, like a Metric and Imperial switch, and reads each version.",
       "Open source (MIT) and self-hosted. You bring your own AI key, and it is stored encrypted.",
     ],
@@ -239,12 +303,34 @@ export const projects: Project[] = [
           body: "اگه برنامه وسط کار قطع بشه، صفحه‌های نیمه‌کاره برمی‌گردن توی صف. هر دقیقه هم دنبال کارهای گیرکرده می‌گرده و تا سه بار دوباره راهشون می‌ندازه. نتیجهٔ قبلیت تا وقتی اجرای جدید موفق نشده، سر جاش می‌مونه.",
         },
         {
-          title: "حواسش هست لینک سر از شبکهٔ خودت درنیاره",
-          body: "ممکنه یه لینک به‌جای سایت، به شبکهٔ داخلی خودت اشاره کنه؛ به این حمله می‌گن SSRF. بخشی که صفحه رو می‌گیره آدرس داخلی رو قبول نمی‌کنه و هر redirect و آدرسی رو که واقعاً بهش وصل می‌شه هم بررسی می‌کنه.",
+          title: "از یه صفحه تا کل سایت",
+          body: "خودت می‌گی تا کجا بره: همین صفحه، یه لیست چندصفحه‌ای، لیست با صفحهٔ جزئیات هر مورد، یا کل سایت. قبل از شروع هم نشونت می‌ده چه لینک‌هایی پیدا کرده و هر کدوم رو چرا می‌خونه یا نمی‌خونه.",
+        },
+      ],
+      tech: [
+        {
+          title: "کل صفحه رو به مدل نمی‌دم",
+          body: "اسکریپت و استایل حذف می‌شه و صفحه می‌شه یه خلاصه، حداکثر ۱۰ هزار کاراکتر: تیترها، کلاس‌های تکراری، چند ردیف نمونه و لینک‌ها. برای پیدا کردن ساختار صفحه همین کافیه و هر درخواست هم سبک می‌مونه.",
+        },
+        {
+          title: "سه راه برای خوندن صفحه",
+          body: "اول دنبال بخش‌های تکراری می‌گرده. نشد، هر ستون رو توی کل صفحه می‌خونه. باز هم نشد، می‌ره سراغ بزرگ‌ترین جدول صفحه و سرستون‌هاش رو با ستون‌هایی که خواستی جور می‌کنه.",
+        },
+        {
+          title: "هر صفحه پنج دقیقه مهلت داره",
+          body: "هر worker یه صفحه رو توی PostgreSQL برای پنج دقیقه برمی‌داره. اگه وسطش قطع بشه، مهلت که تموم شد صفحه برمی‌گرده توی صف. ردیف‌ها هم با ON CONFLICT DO NOTHING ذخیره می‌شن تا دوباره‌کاری، ردیف تکراری نسازه.",
+        },
+        {
+          title: "مرورگر فقط وقتی لازمه",
+          body: "صفحه‌ها اول با یه درخواست سادهٔ httpx گرفته می‌شن. فقط اونایی که بدون JavaScript کامل باز نمی‌شن می‌رن سراغ مرورگر واقعی که کندتر و سنگین‌تره.",
+        },
+        {
+          title: "لینک شبکهٔ داخلی رو باز نمی‌کنه",
+          body: "یه لینک ممکنه به‌جای سایت به شبکهٔ داخلی خودت اشاره کنه؛ به این حمله می‌گن SSRF. برنامه هر redirect و آدرسی رو که واقعاً بهش وصل می‌شه چک می‌کنه و جلوی DNS rebinding رو هم می‌گیره.",
         },
       ],
       outcomes: [
-        "خودت تعیین می‌کنی چند صفحه رو بخونه و خروجی رو CSV، JSON یا Excel می‌گیری.",
+        "خروجی رو CSV، JSON یا Excel می‌گیری.",
         "با مرورگر واقعی هم کار می‌کنه؛ دکمه‌های خود صفحه، مثلاً Metric و Imperial، رو می‌زنه و هر حالت رو جدا می‌خونه.",
         "متن‌بازه (MIT) و روی سیستم خودت اجرا می‌شه، با کلید AI خودت که رمزنگاری‌شده ذخیره می‌شه.",
       ],
@@ -294,7 +380,6 @@ export const projects: Project[] = [
     stack: ["Python", "Telethon", "FastAPI", "JavaScript", "Gemini", "OpenRouter", "Docker"],
     repo: "https://github.com/Sina-Amare/aigram",
     featured: true,
-    span: "normal",
     summary:
       "A full messenger for your own Telegram account that runs on your own server and installs on your phone. Inside any chat, the AI can answer questions about the history, summarize, translate, create images and work with voice.",
     summaryFa:
@@ -318,6 +403,28 @@ export const projects: Project[] = [
       {
         title: "When a quota runs out, a backup steps in",
         body: "Free AI quotas run out quickly, so you can add up to four keys per service. When one hits its limit, Aigram tries a lighter Gemini model or the next key, and if Gemini still fails, OpenRouter answers. A line under each summary or answer names the model.",
+      },
+    ],
+    tech: [
+      {
+        title: "The AI part doesn't know where it's running",
+        body: "It returns a result and the caller decides what to do with it: the web app shows it in a panel, and a command typed in Telegram posts it in the chat.",
+      },
+      {
+        title: "Live updates over SSE",
+        body: "New messages, typing and online status arrive over one Server-Sent Events connection. If the browser doesn't support it or the connection closes, the app switches to polling.",
+      },
+      {
+        title: "One throttle for every request",
+        body: "At most three requests run at a time, with at least 0.35 seconds between them. When Telegram answers with FloodWait, a short wait is waited out and tried once more. A long one is shown to you.",
+      },
+      {
+        title: "A test watches the send path",
+        body: "If a send call turns up in a file that isn't allowed to make one, an automated test fails.",
+      },
+      {
+        title: "A web app with no build step",
+        body: "It's plain JavaScript with a service worker, so it installs from the browser and its shell opens offline. Avatars and media are cached on disk, which means fewer requests to Telegram.",
       },
     ],
     outcomes: [
@@ -353,6 +460,28 @@ export const projects: Project[] = [
         {
           title: "سهمیهٔ یه کلید تموم بشه، کار نمی‌خوابه",
           body: "سهمیهٔ رایگان AI کمه، برای همین هر سرویس تا چهار کلید می‌گیره. تموم که بشه، برنامه می‌ره سراغ یه مدل سبک‌تر Gemini یا کلید بعدی و اگه Gemini کلاً جواب نده، OpenRouter جاش رو می‌گیره. زیر خلاصه‌ها و جواب‌ها هم نوشته کدوم مدل جواب داده.",
+        },
+      ],
+      tech: [
+        {
+          title: "بخش AI نمی‌دونه کجا اجرا می‌شه",
+          body: "فقط نتیجه رو برمی‌گردونه و بقیه‌ش با کسیه که صداش زده: وب‌اپ جواب رو توی پنل نشون می‌ده و دستوری که توی خود تلگرام نوشتی، توی همون چت جواب می‌ده.",
+        },
+        {
+          title: "به‌روزرسانی زنده با SSE",
+          body: "پیام تازه، «در حال نوشتن» و آنلاین بودن از یه اتصال SSE میاد. اگه مرورگر پشتیبانیش نکنه یا اتصال بسته بشه، برنامه خودش می‌ره روی polling.",
+        },
+        {
+          title: "یه صف برای همهٔ درخواست‌ها",
+          body: "حداکثر سه درخواست هم‌زمان، با دست‌کم ۰٫۳۵ ثانیه فاصله. اگه تلگرام FloodWait بده، انتظار کوتاه رو صبر می‌کنه و یه بار دیگه امتحان می‌کنه. انتظار طولانی رو هم به خودت می‌گه.",
+        },
+        {
+          title: "یه تست مراقب مسیر ارساله",
+          body: "اگه جایی از کد وب‌اپ که اجازه‌ش رو نداره بخواد پیام بفرسته، تست خودکار رد می‌شه.",
+        },
+        {
+          title: "وب‌اپ بدون مرحلهٔ build",
+          body: "با جاوااسکریپت خالص و یه service worker نوشته شده؛ از مرورگر نصب می‌شه و آفلاین هم باز می‌شه. عکس‌ها و فایل‌ها روی دیسک کش می‌شن تا درخواست کمتری به تلگرام بره.",
         },
       ],
       outcomes: [
@@ -393,9 +522,9 @@ export const projects: Project[] = [
       },
       {
         type: "image",
-        src: "/projects/aigram/chat-mobile.webp",
-        caption: "The same chat on a phone. The app installs from the browser.",
-        captionFa: "همون چت روی گوشی؛ برنامه از مرورگر نصب می‌شه",
+        src: "/projects/aigram/phone.webp",
+        caption: "The same chat and a summary on a phone. The app installs from the browser.",
+        captionFa: "همون چت و خلاصه‌ش روی گوشی؛ برنامه از مرورگر نصب می‌شه",
       },
     ],
   },
@@ -409,7 +538,6 @@ export const projects: Project[] = [
     repo: "https://github.com/Sina-Amare/promptamp",
     live: "https://addons.mozilla.org/firefox/addon/promptamp-ai-prompt-enhancer/",
     featured: true,
-    span: "normal",
     summary:
       "It works right inside the text box, on ChatGPT and almost any other site. One click rewrites your draft, you compare the two versions, and nothing changes until you accept. It works with OpenAI, Anthropic, Gemini and most other AI services, using your own key.",
     summaryFa:
@@ -433,6 +561,28 @@ export const projects: Project[] = [
       {
         title: "Your key stays away from web pages",
         body: "PromptAmp has no server, accounts or tracking. Your key is saved in your browser and sent only to its AI service. The code on web pages never touches it, and an automatic check enforces that. The extension can only reach a short list of AI services and addresses you approve.",
+      },
+    ],
+    tech: [
+      {
+        title: "Why el.value = text isn't enough",
+        body: "React fields and editors like ProseMirror keep their own copy of the text, so a direct change is undone or ignored. The text goes in through the browser's input events instead, and for Monaco and CodeMirror a small bridge talks to the editor itself.",
+      },
+      {
+        title: "Two request formats for every service",
+        body: "OpenAI's and Anthropic's. Every other difference between the services sits in one table, so adding one means adding data, not a new code path.",
+      },
+      {
+        title: "Every error has a kind",
+        body: "A rejected key, a used-up quota, a refusal and a network fault are told apart. That decides whether the next service takes over, and what the message tells you to do.",
+      },
+      {
+        title: "The panel lives in a shadow root",
+        body: "It opens on other people's pages, so it's plain TypeScript inside a shadow root. The page's styles don't break it, and there's no framework to load.",
+      },
+      {
+        title: "Gemini's thinking mode is off",
+        body: "Rewriting a prompt doesn't need long reasoning, and with it on the panel stayed empty for seconds. Each service can carry request settings of its own.",
       },
     ],
     outcomes: [
@@ -469,29 +619,65 @@ export const projects: Project[] = [
           body: "نه سرور مرکزی داره، نه اکانت می‌خواد، نه آماری ازت جمع می‌کنه. کلیدت توی مرورگر خودت می‌مونه و فقط برای همون سرویس AI می‌ره. کدی که روی صفحه‌های وب اجرا می‌شه بهش دست نمی‌زنه و یه چک خودکار مراقب همینه. فقط هم به چند سرویس مشخص و آدرسی که خودت تأیید کنی وصل می‌شه.",
         },
       ],
+      tech: [
+        {
+          title: "چرا el.value = text کافی نیست",
+          body: "فیلدهای React و ادیتورهایی مثل ProseMirror نسخهٔ خودشون از متن رو دارن و تغییر مستقیم رو برمی‌گردونن یا اصلاً نمی‌بینن. برای همین متن از راه رویدادهای ورودی مرورگر نوشته می‌شه و برای Monaco و CodeMirror یه پل کوچیک مستقیم با ادیتور کار می‌کنه.",
+        },
+        {
+          title: "دو فرمت درخواست برای همهٔ سرویس‌ها",
+          body: "یا فرمت OpenAI یا فرمت Anthropic. بقیهٔ تفاوت‌ها توی یه جدوله، پس سرویس جدید فقط چند خط داده می‌خواد، نه کد تازه.",
+        },
+        {
+          title: "هر خطا نوع خودش رو داره",
+          body: "کلید اشتباه، تموم شدن سهمیه، رد شدن از طرف مدل و قطعی شبکه از هم جدا می‌شن. همین مشخص می‌کنه نوبت سرویس بعدی بشه یا نه و پیام خطا چه راهی پیشنهاد بده.",
+        },
+        {
+          title: "پنل داخل یه shadow root ساخته شده",
+          body: "چون روی صفحهٔ سایت‌های دیگه باز می‌شه، با TypeScript خالص و توی یه shadow root نوشتمش تا استایل اون سایت به‌همش نریزه و فریم‌ورکی هم لود نشه.",
+        },
+        {
+          title: "حالت thinking توی Gemini خاموشه",
+          body: "بازنویسی یه prompt استدلال طولانی نمی‌خواد و وقتی روشن بود، پنل چند ثانیه خالی می‌موند. هر سرویس می‌تونه تنظیم‌های خودش رو توی درخواست داشته باشه.",
+        },
+      ],
       outcomes: [
         "روی Firefox Add-ons منتشر شده، هم رایگانه هم متن‌باز (MIT).",
         "نسخه‌های Firefox و Chrome و Edge از یک کد ساخته می‌شن و با هر تغییر، ساخت هر سه‌تاشون هم چک می‌شه.",
       ],
       architecture: ["درخواست خام", "زدن دکمه", "سرویس AI خودت", "مقایسه", "تأیید", "درج و بررسی"],
     },
-    cover: "/projects/promptamp/preserve.webp",
+    cover: "/projects/promptamp/rewrite.webp",
     media: [
       {
         type: "image",
-        src: "/projects/promptamp/preserve.webp",
-        caption:
-          "Two example drafts with code in them, one in English and one in Persian. The request is rewritten and the code is kept.",
-        captionFa:
-          "دو نمونه که توشون کد هست، یکی انگلیسی و یکی فارسی. درخواست بهتر نوشته شده و کد همون مونده.",
+        src: "/projects/promptamp/rewrite.webp",
+        caption: "A sample request, and the clearer version waiting for your OK.",
+        captionFa: "یه درخواست نمونه و نسخهٔ واضح‌ترش که منتظر تأییدته",
       },
       {
         type: "image",
-        src: "/projects/promptamp/languages.webp",
-        caption:
-          "A rough English draft and a rough Persian one. The Persian draft becomes an English prompt, and the café's name stays in Persian.",
-        captionFa:
-          "یه درخواست خام انگلیسی و یکی فارسی. از متن فارسی یه prompt انگلیسی دراومده و اسم کافه فارسی مونده.",
+        src: "/projects/promptamp/changes.webp",
+        caption: "The same rewrite, word by word: what was added and what was taken out.",
+        captionFa: "همون بازنویسی، کلمه‌به‌کلمه: چی اضافه شده و چی حذف",
+      },
+      {
+        type: "image",
+        src: "/projects/promptamp/code.webp",
+        caption: "A sample with code in it: the request is rewritten and the code stays.",
+        captionFa: "یه نمونه با کد: درخواست بهتر نوشته شده و کد همون مونده",
+      },
+      {
+        type: "image",
+        src: "/projects/promptamp/persian.webp",
+        caption: "A Persian draft works too.",
+        captionFa: "با متن فارسی هم کار می‌کنه",
+      },
+      {
+        type: "image",
+        src: "/projects/promptamp/services.webp",
+        caption: "The order your AI services are tried in.",
+        captionFa: "ترتیب سرویس‌های AI که یکی‌یکی امتحان می‌شن",
       },
     ],
   },
@@ -504,7 +690,6 @@ export const projects: Project[] = [
     stack: ["FastAPI", "PostgreSQL", "LiteLLM", "Next.js", "Python", "TypeScript", "SQLAlchemy"],
     repo: "https://github.com/Sina-Amare/rubric-eval",
     featured: true,
-    span: "wide",
     summary:
       "Write your criteria, submit a GitHub repository or a ZIP file, and watch the AI grade each one live. Every score comes with evidence from the code itself, and fixed rules make the final decision.",
     summaryFa:
@@ -528,6 +713,28 @@ export const projects: Project[] = [
       {
         title: "A crash doesn't lose the review",
         body: "Reviews wait in a queue in the database. If the program crashes during one, that review is found and run again after a restart, once its five-minute reservation has run out. The live page also catches up after a dropped connection.",
+      },
+    ],
+    tech: [
+      {
+        title: "The engine isn't tied to any AI service",
+        body: "It asks an interface for grades and doesn't know what answers: a real model through LiteLLM, or a test model that needs no network. That's what lets the whole flow run offline and in CI.",
+      },
+      {
+        title: "Only the files that matter",
+        body: "A repository rarely fits in one prompt. For each criterion, the model gets a map of the project and the files that score highest for it, 34,000 characters at most by default.",
+      },
+      {
+        title: "PostgreSQL is the job queue",
+        body: "Workers claim jobs with FOR UPDATE SKIP LOCKED, so several can share one queue with no extra service to run. On SQLite, jobs go one at a time.",
+      },
+      {
+        title: "A live view that can be replayed",
+        body: "Each step is saved as an event and streamed over SSE. After a dropped connection, the browser sends Last-Event-ID and gets what it missed.",
+      },
+      {
+        title: "Made to work with cheaper models",
+        body: "Some of them are bad at JSON. The schema goes into the prompt, JSON mode is dropped for models that reject it, and a recovery step pulls the answer out of messy text.",
       },
     ],
     outcomes: [
@@ -566,6 +773,28 @@ export const projects: Project[] = [
           body: "ارزیابی‌ها توی یه صف داخل دیتابیس می‌مونن. اگه برنامه وسط یکی‌شون قطع بشه، بعد از راه افتادن دوباره و تموم شدن مهلت پنج‌دقیقه‌ایش، همون ارزیابی از اول اجرا می‌شه. صفحهٔ زنده هم بعد از قطع و وصل شدن عقب نمی‌مونه.",
         },
       ],
+      tech: [
+        {
+          title: "موتور نمره‌دهی به سرویس خاصی وابسته نیست",
+          body: "از یه interface نمره می‌خواد و نمی‌دونه پشتش چیه: یه مدل واقعی با LiteLLM یا یه مدل آزمایشی بدون اینترنت. برای همین کل مسیر آفلاین و توی CI هم اجرا می‌شه.",
+        },
+        {
+          title: "فقط فایل‌های مرتبط",
+          body: "یه ریپو معمولاً توی یه prompt جا نمی‌شه. برای هر معیار، نقشهٔ پروژه و فایل‌هایی که بیشترین ربط رو بهش دارن می‌ره برای مدل؛ در حالت عادی حداکثر ۳۴ هزار کاراکتر.",
+        },
+        {
+          title: "صف کارها توی خود PostgreSQL",
+          body: "چند worker با FOR UPDATE SKIP LOCKED از یه صف کار برمی‌دارن و سرویس جدایی برای صف لازم نیست. روی SQLite هم کارها یکی‌یکی جلو می‌رن.",
+        },
+        {
+          title: "صفحهٔ زنده از همون‌جا ادامه می‌ده",
+          body: "هر مرحله ذخیره و با SSE فرستاده می‌شه. اگه اتصال قطع و وصل بشه، مرورگر Last-Event-ID رو می‌فرسته و هر چی جا مونده رو می‌گیره.",
+        },
+        {
+          title: "با مدل‌های ارزون‌تر هم کار می‌کنه",
+          body: "بعضی‌هاشون JSON درست تحویل نمی‌دن. برای همین schema رو توی prompt می‌ذارم، JSON mode برای مدلی که قبولش نمی‌کنه خاموش می‌شه و یه مرحله هم جواب رو از متن به‌هم‌ریخته بیرون می‌کشه.",
+        },
+      ],
       outcomes: [
         "بررسی کد می‌شه یه کار تکرارپذیر که از معیارها تا تصمیم آخرش معلومه.",
         "هر تغییر کدش روی دو پروژهٔ نمونه تست می‌شه، یکی که باید قبول بشه و یکی که باید رد بشه، با یه مدل آزمایشی به‌جای AI.",
@@ -587,30 +816,34 @@ export const projects: Project[] = [
         type: "image",
         src: "/projects/rubric-eval/live-evaluation.webp",
         caption:
-          "The live view at the end of a review: five criteria graded, then the decision. A sample project, graded by the built-in test model.",
+          "A review as it finishes: every criterion graded, then the decision. A sample project, graded by the built-in test model.",
         captionFa:
-          "صفحهٔ زنده، آخر یه ارزیابی: پنج معیار نمره گرفتن و تصمیم مشخص شده. پروژه نمونه‌ست و مدل آزمایشی برنامه بهش نمره داده.",
+          "صفحهٔ زندهٔ یه ارزیابی: معیارها نمره گرفتن و تصمیم مشخص شده. پروژه نمونه‌ست و مدل آزمایشی برنامه بهش نمره داده.",
       },
       {
         type: "image",
         src: "/projects/rubric-eval/report.webp",
         caption:
-          "The report for the same sample. Each grade points to a line of code, highlighted in the submitted file.",
-        captionFa: "گزارش همون نمونه. هر نمره به یه خط کد می‌رسه و همون خط توی فایل پررنگ می‌شه.",
+          "The report for the same sample. Each grade points to a line of code in the submitted file.",
+        captionFa: "گزارش همون نمونه. هر نمره به یه خط از کدی که فرستاده شده می‌رسه.",
       },
       {
         type: "image",
         src: "/projects/rubric-eval/task-builder.webp",
-        caption:
-          "Building a rubric: one must-pass check, four weighted criteria, and the scores needed for accept or review.",
-        captionFa:
-          "ساخت rubric با یک شرط لازم و چهار معیار وزن‌دار. نمرهٔ لازم برای قبول یا بازبینی هم همین‌جا تعیین می‌شه.",
+        caption: "Building a rubric: one must-pass check and weighted criteria.",
+        captionFa: "ساخت rubric با یک شرط لازم و چند معیار وزن‌دار.",
+      },
+      {
+        type: "image",
+        src: "/projects/rubric-eval/submit.webp",
+        caption: "Handing in work: a public GitHub repository or a ZIP file.",
+        captionFa: "تحویل کار: یه ریپوی عمومی GitHub یا یه فایل ZIP.",
       },
       {
         type: "image",
         src: "/projects/rubric-eval/dashboard.webp",
-        caption: "The start page, with three sample rubrics and the latest review.",
-        captionFa: "صفحهٔ اول، با سه rubric نمونه و آخرین ارزیابی.",
+        caption: "The start page, with sample rubrics and the latest reviews.",
+        captionFa: "صفحهٔ اول، با rubricهای نمونه و آخرین ارزیابی‌ها.",
       },
     ],
   },
@@ -633,7 +866,6 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/Sina-Amare/for-you",
     featured: false,
-    span: "wide",
     summary:
       "Your photos and words become a small website that plays like a film. It opens with one question, and the story stays encrypted until the answer is right.",
     summaryFa:
@@ -657,6 +889,24 @@ export const projects: Project[] = [
       {
         title: "Film effects for an ordinary phone",
         body: "Photos come into focus slowly, the way prints develop, and fogged glass clears under your finger. The blurred copy of each photo is made when you build the site, so the sharp one just fades in over it. That's lighter work for a phone than a live blur.",
+      },
+    ],
+    tech: [
+      {
+        title: "One random key, locked once per answer",
+        body: "The story is encrypted with a random AES-256-GCM key, and each accepted answer locks its own copy of that key. The browser opens it with Web Crypto's unwrapKey, so the raw key never reaches the page's code.",
+      },
+      {
+        title: "Persian lines that appear word by word",
+        body: "Each word is animated on its own, and that would reverse an English phrase inside a Persian line. Words that run the other way are kept together in one isolated piece.",
+      },
+      {
+        title: "What the browser already has",
+        body: "Web Crypto does the lock, the Web Animations API the movement, Web Audio the sound and canvas the fogged glass.",
+      },
+      {
+        title: "One script builds the site",
+        body: "A Node.js script resizes the photos with ffmpeg, converts them to WebP and encrypts everything. What comes out is static files, so any host with HTTPS will do.",
       },
     ],
     outcomes: [
@@ -695,6 +945,24 @@ export const projects: Project[] = [
           body: "عکس‌ها آروم‌آروم واضح می‌شن، انگار توی تاریک‌خونه ظاهرشون می‌کنی، و بخار روی شیشه با انگشتت پاک می‌شه. نسخهٔ تار هر عکس همون موقع ساخت سایت آماده می‌شه و عکس واضح فقط آروم روش میاد. این‌طوری کار گوشی سبک‌تره.",
         },
       ],
+      tech: [
+        {
+          title: "یه کلید تصادفی، برای هر جواب یه قفل",
+          body: "داستان با یه کلید تصادفی AES-256-GCM رمزنگاری می‌شه و هر جواب قابل قبول، یه نسخه از همون کلید رو قفل می‌کنه. مرورگر با unwrapKey بازش می‌کنه و خود کلید دست کد صفحه نمی‌افته.",
+        },
+        {
+          title: "متن فارسی که کلمه‌به‌کلمه میاد",
+          body: "هر کلمه انیمیشن خودش رو داره و همین می‌تونه ترتیب یه عبارت انگلیسی وسط جملهٔ فارسی رو برعکس کنه. کلمه‌هایی که جهتشون فرق داره با هم توی یه تکهٔ جدا می‌مونن.",
+        },
+        {
+          title: "همه‌چیز با ابزارهای خود مرورگر",
+          body: "قفل با Web Crypto، حرکت‌ها با Web Animations، صدا با Web Audio و شیشهٔ بخارگرفته با canvas.",
+        },
+        {
+          title: "یه اسکریپت کل سایت رو می‌سازه",
+          body: "عکس‌ها با ffmpeg کوچیک و به WebP تبدیل می‌شن و همه‌چیز رمزنگاری می‌شه. خروجی چند تا فایل استاتیکه و روی هر هاستی که HTTPS داشته باشه بالا میاد.",
+        },
+      ],
       outcomes: [
         "متن‌بازه (مجوز MIT) و خودت هم می‌تونی یکی بسازی: عکس‌ها توی یه پوشه، حرف‌ها توی یه فایل، بعد هم یه دستور.",
         "دو تا نمونهٔ کامل همراهشه، یکی انگلیسی و یکی فارسی، با نقاشی‌های موزهٔ متروپولیتن نیویورک که استفاده ازشون آزاده.",
@@ -716,41 +984,32 @@ export const projects: Project[] = [
         type: "image",
         src: "/projects/for-you/desktop.webp",
         caption:
-          "A scene on a wide screen: the picture in an arch and the story beside it, one line at a time. The samples use public-domain paintings.",
-        captionFa:
-          "یه صحنه روی صفحهٔ بزرگ: تصویر توی قاب قوسی و داستان کنارش، خط به خط. نمونه‌ها با نقاشی‌هایی ساخته شدن که استفاده ازشون آزاده.",
+          "A scene from the example story. The paintings are from The Met’s open collection.",
+        captionFa: "یه صحنه از داستان نمونه؛ نقاشی‌ها از مجموعهٔ آزاد موزهٔ متروپولیتنه",
       },
       {
         type: "image",
         src: "/projects/for-you/gate.webp",
-        caption:
-          "The sample's first screen: one question under a stained-glass window like those in old Persian houses. The right answer lights it pane by pane, and the story begins.",
-        captionFa:
-          "اولین صفحهٔ نمونه: یه سؤال زیر یه پنجرهٔ ارسی. جواب که درست باشه، شیشه‌های رنگیش یکی‌یکی روشن می‌شن و داستان شروع می‌شه.",
+        caption: "The locked page. The right answer is the key.",
+        captionFa: "صفحهٔ قفل؛ کلیدش جواب درسته",
       },
       {
         type: "image",
         src: "/projects/for-you/interlude.webp",
-        caption:
-          "From the English sample: “Do you love me? Tick one.” When you reach for No, it runs away with a new excuse. Here it has turned into “insufficient postage”.",
-        captionFa:
-          "نمونهٔ انگلیسی می‌پرسه «دوستم داری؟» و دستت که سمت «نه» می‌ره، دکمه با یه بهونهٔ جدید فرار می‌کنه. اینجا می‌گه «تمبرش کمه».",
+        caption: "“Do you love me? Tick one.” The No button runs away with an excuse.",
+        captionFa: "بازی «دوستم داری؟»؛ دکمهٔ «نه» هر بار با یه بهونه فرار می‌کنه",
       },
       {
         type: "image",
         src: "/projects/for-you/gallery.webp",
-        caption:
-          "The shared wall after the film, here with the sample paintings. Both people can keep adding photos, each with a short caption.",
-        captionFa:
-          "دیوار عکس مشترک بعد از فیلم، اینجا با نقاشی‌های نمونه. هر دو نفر می‌تونن عکس اضافه کنن و زیرش یه خط بنویسن.",
+        caption: "The shared photo wall that opens after the film.",
+        captionFa: "دیوار عکس مشترک که بعد از فیلم باز می‌شه",
       },
       {
         type: "image",
         src: "/projects/for-you/scene-fa.webp",
-        caption:
-          "The Persian sample, with miniature paintings. It was written in Persian from the start, and the whole layout runs right to left.",
-        captionFa:
-          "نمونهٔ فارسی با نقاشی‌های مینیاتور. متنش از اول به فارسی نوشته شده و کل چیدمانش راست‌به‌چپه.",
+        caption: "The Persian story reads right to left.",
+        captionFa: "نسخهٔ فارسی، راست‌به‌چپ",
       },
     ],
   },
