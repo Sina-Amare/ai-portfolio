@@ -118,9 +118,7 @@ describe("prompt", () => {
       );
       expect(p).toContain("no client or lab names, no task examples, no task counts");
       expect(p).toContain("stays unnamed too, even if the visitor names one.");
-      expect(p).toContain(
-        "Keep engineering notes (test counts, race conditions, transactions) for",
-      );
+      expect(p).toContain("Keep engineering notes (tests, race conditions, transactions) for");
       expect(p).not.toContain("—"); // the model copies the prompt's punctuation
     }
   });

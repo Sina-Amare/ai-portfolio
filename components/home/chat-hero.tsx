@@ -233,6 +233,17 @@ export function ChatHero() {
             )}
 
             <div className="mt-3 shrink-0">
+              {status === "ready" && lastIsAssistant && (
+                <div className="mb-2 flex">
+                  <button
+                    type="button"
+                    onClick={() => regenerate({ body: { lang } })}
+                    className="text-muted hover:text-text inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs transition-colors"
+                  >
+                    <RotateCcw className="h-3 w-3" /> {t.regenerate}
+                  </button>
+                </div>
+              )}
               <ChatInput
                 value={input}
                 onChange={setInput}
@@ -247,17 +258,6 @@ export function ChatHero() {
                 autoFocus
               />
               {savedNotice}
-              {status === "ready" && lastIsAssistant && (
-                <div className="mt-2 flex">
-                  <button
-                    type="button"
-                    onClick={() => regenerate({ body: { lang } })}
-                    className="text-muted hover:text-text inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs transition-colors"
-                  >
-                    <RotateCcw className="h-3 w-3" /> {t.regenerate}
-                  </button>
-                </div>
-              )}
             </div>
           </div>
         ) : (

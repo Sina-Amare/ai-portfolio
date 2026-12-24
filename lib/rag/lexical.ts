@@ -34,6 +34,7 @@ const STOP = new Set(
 );
 
 const LATIN = /[a-z0-9]/;
+const PERSIAN = /[\u0600-\u06ff]/;
 
 /** "agents" → "agent", "technologies" → "technology"; the index and the query alike. */
 function stem(t: string): string {
@@ -79,7 +80,8 @@ function indexOf(chunks: KBChunk[]): Index {
 }
 
 /**
- * What Persian visitors ask about, in the words the English notes use. Matched
+ * What Persian visitors ask about, in the words the English notes use (plus two
+ * English questions whose own words the notes never use). Matched
  * inside the folded text (no ZWNJ), so «پروژه‌هات» and «پروژه‌هایی» both count.
  * ponytail: the topics the golden set asks about, not a dictionary; add a row
  * when `/admin` shows a Persian "Keyword fallback" question being declined.
@@ -88,13 +90,22 @@ const FA_TERMS: [RegExp, string][] = [
   [/(?<!آ)درس|دانشگاه|تحصیل|ارشد/, "study university"], // not «آدرس»
   [/سابقه|تجربه/, "experience"],
   [/رزومه/, "résumé"],
-  [/مهارت|تکنولوژی|ابزار/, "skill stack"],
+  [/مهارت|تکنولوژی|ابزار|بلدی/, "skill stack"],
+  [/تیم/, "team"],
+  [/قوت|پشتکار/, "strength persistence"],
+  [/سربازی|نظام وظیفه/, "military service"],
   [/سبک کار|روش کار/, "working style"],
   [/حقوق|دستمزد/, "salary"],
   [/کار جدید|همکاری|استخدام|در دسترس/, "available work"],
   [/تماس|ایمیل|لینکدین/, "contact email"],
   [/انگلیسی/, "english"],
-  [/اهل کجا|کجایی|کجا زندگی/, "based tehran"],
+  [/اهل کجا|کجایی|کجا زندگی|where are you from/, "based tehran"],
+  [/چند سالت|how old/, "age birth"],
+  [/سینا|کی هستی|معرفی کن|چی ?کاره/, "sina amareh"],
+  [/وایب/, "vibe coder"],
+  [/تلگرام/, "telegram"],
+  [/سفارش/, "order"],
+  [/گارانتی/, "warranty"],
   [/پروژه/, "project"],
   [/کسب ?و ?کار/, "business"],
   [/(?<!\p{L})الان(?!\p{L})|این روز ?ها/u, "working now premshop mercor"],
@@ -146,6 +157,7 @@ export function lexicalRetrieve(chunks: KBChunk[], query: string, k: number): Sc
   const terms = queryTerms(query).map((t) => [t, idf(t) * (named.has(t) ? 2 : 1)] as const);
   const total = terms.reduce((a, [, w]) => a + w, 0);
   if (!total) return [];
+  const persian = PERSIAN.test(query);
   const scored: ScoredChunk[] = [];
   chunks.forEach((chunk, i) => {
     let s = 0;
@@ -153,6 +165,8 @@ export function lexicalRetrieve(chunks: KBChunk[], query: string, k: number): Sc
       const f = ix.tf[i].get(t);
       if (f) s += (w * f * (K1 + 1)) / (f + K1 * (1 - B + (B * ix.len[i]) / ix.avg));
     }
+    // A Persian question reads best from the notes written in Persian.
+    if (persian && PERSIAN.test(chunk.section)) s *= 1.5;
     if (s > 0) scored.push({ chunk, score: s / total });
   });
   scored.sort((a, b) => b.score - a.score);

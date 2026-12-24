@@ -56,6 +56,13 @@ describe("lexicalRetrieve (the committed knowledge base)", () => {
     expect(lexicalRetrieve(chunks, "آدرس بهترین رستوران کجاست؟", 5)).toEqual([]);
   });
 
+  it("answers a Persian question from the notes written in Persian", () => {
+    expect(top("سینا کیه و چی کار می‌کنه؟").chunk.source).toBe("About Sina Amareh");
+    expect(top("PremShop چیه؟").chunk.section).toMatch(/^پرم‌شاپ چیه/);
+    expect(top("RubricEval چیه؟").chunk.section).toMatch(/^RubricEval چیه/);
+    expect(top("وایب کدری؟").chunk.section).toMatch(/vibe coder/);
+  });
+
   it("keeps a follow-up on the project the chat is about", () => {
     const { scored, score } = lexicalTurn(
       chunks,

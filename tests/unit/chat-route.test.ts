@@ -537,6 +537,35 @@ describe("POST /api/chat", () => {
     }
   });
 
+  it("moves on from a rung that accepts the request and never sends a word", async () => {
+    vi.mocked(chatLadder).mockReturnValueOnce([
+      { id: "p1", label: "P1", model: {} },
+      { id: "p2", label: "P2", model: {} },
+    ] as unknown as ReturnType<typeof chatLadder>);
+    vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+    // Real SDK shape: an aborted stream just ends, without throwing.
+    vi.mocked(streamText).mockImplementationOnce(((opts: { abortSignal: AbortSignal }) => ({
+      textStream: (async function* () {
+        await new Promise((r) => opts.abortSignal.addEventListener("abort", r));
+      })(),
+      finishReason: Promise.resolve("other"),
+    })) as unknown as typeof streamText);
+    try {
+      const pending = callChat({
+        messages: [userMessage("What did Sina build at Dekamond?")],
+        lang: "en",
+      });
+      await vi.waitFor(() => expect(streamText).toHaveBeenCalledTimes(1));
+      await vi.advanceTimersByTimeAsync(12_000);
+      const res = await pending;
+      expect(streamText).toHaveBeenCalledTimes(2);
+      expect(res.text).not.toContain("couldn't answer");
+      expect(res.text).toBeTruthy();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("rests a rung that answered 429 so the next request starts on another one", async () => {
     const ladder = [
       { id: "cool-1", label: "P1", model: { name: "p1" } },

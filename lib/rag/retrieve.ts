@@ -112,7 +112,7 @@ export function retrievalQuery(messages: UIMessage[]): string {
  * rewrite of the question is the upgrade (docs/yagni.md).
  */
 const LEANS_BACK =
-  /\b(?:it|its|it's|itself|this|that|these|those|they|them|their|there|then|else|more|also|too|same|differently|instead)\b|^(?:and|but|so|what about|how about)\b|\bhardest part\b(?! of\b)|(?:^|\s)(?:این|اون|همین|همون|اینو|اونو|اینا|اونا|بیشتر|دیگه)(?=[\s؟?.!،]|$)|\S{2,}ش(?:و|رو)?(?=[\s؟?.!،]|$)/iu;
+  /\b(?:it|its|it's|itself|this|that|these|those|they|them|their|there|then|else|more|also|too|same|differently|instead)\b|^(?:and|but|so|what about|how about)\b|\bhardest part\b(?! of\b)|(?:^|\s)(?:این|اون|همین|همون|اینو|اونو|اینا|اونا|بیشتر|دیگه)(?=[\s؟?.!،]|$)|\S{2,}ش(?:و|رو)?(?=[\s؟?.!،]|$)|\sچی(?=[\s؟?]*$)/iu;
 
 export function isFollowUp(question: string): boolean {
   return question.split(/\s+/).filter(Boolean).length <= 3 || LEANS_BACK.test(question);

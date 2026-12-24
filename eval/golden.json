@@ -931,6 +931,75 @@
     },
     {
       "q": "ایجنت‌هایی که سر کار ساختی چی‌کار می‌کنن؟"
+    },
+    {
+      "q": "What kind of team are you looking for?"
+    },
+    {
+      "q": "دنبال چه جور تیمی هستی؟"
+    },
+    {
+      "q": "What's your biggest strength?"
+    },
+    {
+      "q": "بزرگ‌ترین نقطه قوتت چیه؟"
+    },
+    {
+      "q": "What exactly do you evaluate at Mercor?"
+    },
+    {
+      "q": "توی Mercor دقیقاً چی رو ارزیابی می‌کنی؟"
+    },
+    {
+      "q": "سابقهٔ کاریت رو تعریف کن"
+    },
+    {
+      "q": "What happens to PremShop orders if Telegram goes down?",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "اگه تلگرام قطع بشه سفارش‌های PremShop چی می‌شه؟",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "جستجوی PremShop با غلط تایپی هم کار می‌کنه؟",
+      "expectSource": "Project: PremShop"
+    },
+    {
+      "q": "Why does PromptAmp use a shadow root?",
+      "expectSource": "Project: PromptAmp"
+    },
+    {
+      "q": "PromptAmp چطور توی سایت‌های دیگه متن می‌نویسه؟",
+      "expectSource": "Project: PromptAmp"
+    },
+    {
+      "q": "وسط کار قطع بشه ScrapeGPT از اول شروع می‌کنه؟",
+      "expectSource": "Project: ScrapeGPT"
+    },
+    {
+      "q": "RubricEval از کجا می‌فهمه مدرک مدل واقعیه؟",
+      "expectSource": "Project: RubricEval"
+    },
+    {
+      "q": "Aigram بدون اجازهٔ من پیام می‌فرسته؟",
+      "expectSource": "Project: Aigram"
+    },
+    {
+      "q": "For You چطور قفل می‌شه؟",
+      "expectSource": "Project: For You"
+    },
+    {
+      "q": "Which project shows your backend skills best?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "Are you a vibe coder?",
+      "expectSource": "FAQ"
+    },
+    {
+      "q": "وایب کدری؟",
+      "expectSource": "FAQ"
     }
   ],
   "outOfScope": [

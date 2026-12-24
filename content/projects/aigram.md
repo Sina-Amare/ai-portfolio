@@ -40,3 +40,8 @@ Aigram signs in as a real Telegram account, which makes it a userbot. Its README
 
 ## Aigram requirements, caching and licence
 Aigram needs Python 3.10 or newer, FFmpeg for the audio features, and Telegram API credentials from my.telegram.org; it runs with Docker Compose or a plain virtualenv. It self-hosts its Inter and Vazirmatn fonts so the panel makes no external requests, keeps a disk cache of avatars, thumbnails and chat media to cut Telegram API calls, and its service worker keeps a copy of the app shell so the app can still open offline. It's open source under the MIT licence (2025–2026) at github.com/Sina-Amare/aigram.
+
+## Aigram چیه و چه کارهایی می‌کنه
+با Aigram یه پیام‌رسان کامل برای اکانت تلگرام خودت داری، که روی سرور خودت اجرا می‌شه و روی گوشی هم نصب می‌شه. توی هر چت می‌تونی از AI دربارهٔ حرف‌های قبلی بپرسی، خلاصه و ترجمه بگیری، عکس بسازی یا با ویس کار کنی. توی وب‌اپ جواب AI کنار چت باز می‌شه و تا خودت نفرستیش، طرف مقابل چیزی نمی‌بینه.
+
+سهمیهٔ رایگان AI که تموم بشه، برنامه می‌ره سراغ یه مدل سبک‌تر یا کلید بعدی، و اگه Gemini کلاً جواب نده OpenRouter جاش رو می‌گیره. پیام‌ها فقط از یه مسیر فرستاده می‌شن و بین درخواست‌ها فاصله می‌افته. تلگرام ممکنه اکانتی رو که با برنامهٔ غیررسمی کار می‌کنه محدود کنه یا ببنده؛ این کار خطر رو کمتر می‌کنه ولی صفر نمی‌کنه. با Python، Telethon و FastAPI ساخته شده و متن‌بازه (MIT): github.com/Sina-Amare/aigram

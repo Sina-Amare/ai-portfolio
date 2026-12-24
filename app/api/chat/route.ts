@@ -45,6 +45,14 @@ export const maxDuration = 60;
  */
 const DEADLINE_MS = 50_000;
 
+/**
+ * How long one rung may stay silent before the next one gets its turn. The SDK's
+ * chunkMs only starts at the first chunk, so without this a rung that accepts the
+ * request and never answers spends the whole deadline (seen 2026-12-24). Healthy
+ * rungs start within about 3 s.
+ */
+const FIRST_TEXT_MS = 12_000;
+
 // Only the shape the UI actually sends. A forged "system" turn or a null entry
 // is a 400 and never reaches the model; extra fields (providerMetadata, …) are
 // stripped here, and the turns are rebuilt from their text alone below.
@@ -379,6 +387,11 @@ export async function POST(req: Request) {
         // streamText reports provider errors here, not by throwing.
         let failure: unknown;
         let full = ""; // this rung's answer only: a failed rung's unsent text never prefixes it
+        const silence = new AbortController();
+        const silent = setTimeout(() => {
+          console.error(`[chat] ${provider.id} sent nothing for ${FIRST_TEXT_MS / 1000}s`);
+          silence.abort();
+        }, FIRST_TEXT_MS);
         try {
           const result = streamText({
             onError: ({ error }) => {
@@ -412,7 +425,7 @@ export async function POST(req: Request) {
             providerOptions: {
               google: { thinkingConfig: { thinkingLevel: "minimal" } },
             },
-            abortSignal: req.signal,
+            abortSignal: AbortSignal.any([req.signal, silence.signal]),
             // The rest of the budget; once streaming, a 10s gap between chunks
             // counts as a dead rung so the ladder moves on.
             timeout: { totalMs: left, chunkMs: 10_000 },
@@ -426,6 +439,7 @@ export async function POST(req: Request) {
           let held = "";
           let leak: string | undefined;
           for await (const delta of result.textStream) {
+            clearTimeout(silent);
             full += delta;
             held += delta;
             leak = LEAK_MARKERS.find((m) => held.includes(m));
@@ -484,6 +498,8 @@ export async function POST(req: Request) {
             return; // partial answer already sent — stop here
           }
           failure = err; // No text yet → try the next provider in the ladder.
+        } finally {
+          clearTimeout(silent);
         }
         // A 429 means this key/model is out of quota or rate-limited: rest it.
         if (APICallError.isInstance(failure) && failure.statusCode === 429) {
