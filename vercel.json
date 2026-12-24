@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "node scripts/key-check.mjs && npm test && npm run build",
+  "buildCommand": "npx tsx scripts/key-check.ts && npm test && npm run build",
   "crons": [
     {
       "path": "/api/cron/digest",
