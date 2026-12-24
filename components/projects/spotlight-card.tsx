@@ -21,7 +21,7 @@ export function SpotlightCard({ project, eager }: { project: Project; eager?: bo
           items={project.media!}
           address={address}
           eager={eager}
-          sizes="(min-width: 1180px) 660px, (min-width: 1024px) 58vw, 100vw"
+          sizes="(min-width: 1180px) 660px, (min-width: 1024px) 58vw, 90vw"
         />
       </div>
       <div className="flex flex-col p-6 sm:p-8">

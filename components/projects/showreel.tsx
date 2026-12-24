@@ -6,7 +6,7 @@ import { useInView } from "motion/react";
 import { Pause, Play } from "lucide-react";
 import type { MediaItem } from "@/lib/projects";
 import { useLocale } from "@/components/locale-provider";
-import { cn } from "@/lib/utils";
+import { cn, screenSizes } from "@/lib/utils";
 
 /**
  * A project's real screens, sliding by on their own. The amber bar of the current screen is the
@@ -25,6 +25,7 @@ export function Showreel({
   /** Shown in the frame's bar when people can open the product at an address. */
   address?: string;
   eager?: boolean;
+  /** The widths the screens are shown at. */
   sizes: string;
   /** Seconds the first screen waits longer, so reels side by side don't all move at once. */
   delay?: number;
@@ -73,7 +74,7 @@ export function Showreel({
                   alt={i === at ? caption(m) : ""}
                   fill
                   loading={eager && i === 0 ? "eager" : undefined}
-                  sizes={sizes}
+                  sizes={screenSizes(sizes)}
                   quality={90}
                   className="object-cover object-top"
                 />

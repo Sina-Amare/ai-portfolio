@@ -48,7 +48,9 @@ describe("ProjectCard", () => {
     );
     const img = container.querySelector("img")!;
     expect(img.getAttribute("srcset")).toContain("/_next/image?url=");
-    expect(img.getAttribute("sizes")).toContain("50vw");
+    expect(img.getAttribute("sizes")).toBe(
+      "(min-width: 1180px) 853px, (min-width: 640px) 78vw, 140vw",
+    );
   });
 
   it("slides through the project's screens, with controls the whole-card link doesn't cover", () => {

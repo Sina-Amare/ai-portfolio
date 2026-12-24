@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import type { MediaItem } from "@/lib/projects";
-import { cn } from "@/lib/utils";
+import { cn, screenSizes } from "@/lib/utils";
 import { useLocale } from "@/components/locale-provider";
 import { dirOf } from "@/lib/dictionary";
 import { digits } from "@/lib/locale";
@@ -76,7 +76,7 @@ export function MediaGallery({ items, label }: { items: MediaItem[]; label: stri
               alt={captionOf(m) ?? ""}
               loading={i === 0 ? "eager" : undefined}
               fill
-              sizes="(min-width: 1180px) 385px, (min-width: 640px) 50vw, 100vw"
+              sizes={screenSizes("(min-width: 1180px) 385px, (min-width: 640px) 50vw, 90vw")}
               quality={90}
               className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
             />

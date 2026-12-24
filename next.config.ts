@@ -4,7 +4,11 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
   // 90 is for the project screens: their small text blurs at the default 75.
-  images: { qualities: [75, 90] },
+  images: {
+    qualities: [75, 90],
+    // Closer steps than Next's own between 1200 and 2560, where `screenSizes` needs them.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1400, 1600, 1920, 2560],
+  },
   // `next dev` would otherwise append its "read the bundled docs" block to
   // AGENTS.md whenever it detects a coding agent. AGENTS.md §1 already says it.
   agentRules: false,

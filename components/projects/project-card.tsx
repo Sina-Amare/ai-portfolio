@@ -37,7 +37,7 @@ export function ProjectCard({
             items={project.media}
             address={project.live && new URL(project.live).host}
             delay={delay}
-            sizes="(min-width: 1180px) 550px, (min-width: 640px) 50vw, 100vw"
+            sizes="(min-width: 1180px) 550px, (min-width: 640px) 50vw, 90vw"
             className="border-border -mx-6 -mt-6 mb-5 border-b"
           />
         )
