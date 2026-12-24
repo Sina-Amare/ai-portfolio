@@ -84,9 +84,10 @@ export function Showreel({
       </div>
 
       {/* Above the link that covers a whole card, so its buttons can be pressed there. */}
-      <div className="border-border pointer-events-auto relative z-20 flex items-center gap-3 border-t px-4 py-2.5 @max-xl:flex-wrap @max-xl:gap-y-0">
-        {/* In a narrow reel the caption gets two lines of its own, kept free so the page never moves. */}
-        <p className="text-muted min-w-0 flex-1 truncate text-xs @max-xl:line-clamp-2 @max-xl:min-h-8 @max-xl:basis-full @max-xl:whitespace-normal">
+      <div className="border-border pointer-events-auto relative z-20 flex min-h-[57px] items-center gap-3 border-t px-4 py-2.5 @max-xl:flex-wrap @max-xl:gap-y-0">
+        {/* Two lines are always kept free, so a longer caption never moves the page. In a narrow
+            reel they get a row of their own. */}
+        <p className="text-muted line-clamp-2 min-w-0 flex-1 text-xs leading-[18px]! @max-xl:min-h-9 @max-xl:basis-full">
           {caption(items[current]!)}
         </p>
         <div className="flex shrink-0 items-center @max-xl:-ms-1 @max-xl:w-full">
