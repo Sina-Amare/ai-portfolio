@@ -58,8 +58,7 @@ export const ui = {
     chatSubtitle:
       "An AI that answers in Sina's own voice — grounded in his real CV & projects, so no made-up answers.",
     heroHeadline: "Ask me anything about my work.",
-    heroSubtitle:
-      "Projects, experience, how I work. Ask in English or Persian.",
+    heroSubtitle: "Projects, experience, how I work. Ask in English or Persian.",
     placeholder: "Ask about my experience, projects, or stack…",
     send: "Send",
     stop: "Stop",

@@ -55,7 +55,7 @@ export function About() {
 
             <figure className="border-accent/40 mt-8 border-s-2 ps-4">
               <blockquote className="text-text text-sm leading-relaxed">
-                &ldquo;{a.quote}&rdquo;
+                {locale === "fa" ? <>«{a.quote}»</> : <>&ldquo;{a.quote}&rdquo;</>}
               </blockquote>
               <figcaption className="text-muted mt-2 text-xs">{a.quoteBy}</figcaption>
             </figure>

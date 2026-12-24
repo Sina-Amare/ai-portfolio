@@ -81,7 +81,8 @@ export function CaseStudy({ project }: { project: Project }) {
               </dl>
               {project.live && (
                 <ButtonLink href={project.live} external size="md" className="mt-5 w-full">
-                  {p.visit} <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
+                  {project.live.includes("addons.mozilla.org") ? p.visitFirefox : p.visit}{" "}
+                  <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" />
                 </ButtonLink>
               )}
               <a

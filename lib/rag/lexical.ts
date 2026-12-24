@@ -99,6 +99,7 @@ const FA_TERMS: [RegExp, string][] = [
   [/کسب ?و ?کار/, "business"],
   [/(?<!\p{L})الان(?!\p{L})|این روز ?ها/u, "working now premshop mercor"],
   [/سایت|فروشگاه/, "website shop"],
+  [/کلاد|کدکس|کرسر|کرزر/, "claude codex cursor coding agents"],
   [/ایجنت/, "agent"],
   [/ایجنت(?:های)? کاری/, "workplace"],
   [/هوش مصنوعی/, "ai"],

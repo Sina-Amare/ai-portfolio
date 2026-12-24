@@ -77,7 +77,7 @@ test("workplace agent cards link to their write-ups on /projects", async ({ page
   const articles = page.locator("#workplace article");
   await expect(articles).toHaveCount(2);
   await expect(articles.first().getByRole("heading", { name: "How it works" })).toBeVisible();
-  await expect(articles.nth(1).getByText("Numbers first, narrative second")).toBeVisible();
+  await expect(articles.nth(1).getByText("Every result can be checked")).toBeVisible();
   // Private code: no repo or source links inside the write-ups.
   await expect(articles.locator("a")).toHaveCount(0);
 });
@@ -98,7 +98,7 @@ test("How it works wraps beside the sidebar on wide screens and scrolls sideways
   for (const width of [1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     // The longest pipeline, one in RTL, and both workplace agents.
-    for (const url of ["/projects/github-code-review", "/fa/projects/scrapegpt", "/projects"]) {
+    for (const url of ["/projects/rubric-eval", "/fa/projects/scrapegpt", "/projects"]) {
       await page.goto(url);
       const regions = await page.getByRole("region", { name: /^(How it works|مسیر کار)$/ }).all();
       expect(regions.length).toBeGreaterThan(0);
@@ -112,6 +112,30 @@ test("How it works wraps beside the sidebar on wide screens and scrolls sideways
   expect(await region.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
 });
 
+test("PremShop's screens move on their own, stop on pause and lead to the shop", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const card = page.locator("#work article").first();
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.getByRole("link", { name: "Visit the site" })).toHaveAttribute(
+    "href",
+    "https://premshop.ir",
+  );
+  const current = card.locator("button[aria-current]");
+  const first = await current.getAttribute("aria-label");
+  await expect(current).not.toHaveAttribute("aria-label", first!, { timeout: 8000 });
+  await card.getByRole("button", { name: "Pause" }).click();
+  const paused = await current.getAttribute("aria-label");
+  await page.waitForTimeout(4500); // longer than one screen's turn
+  await expect(current).toHaveAttribute("aria-label", paused!);
+});
+
+test("the old address of RubricEval still works", async ({ page }) => {
+  await page.goto("/projects/github-code-review");
+  await expect(page).toHaveURL(/\/projects\/rubric-eval$/);
+});
+
 test("Persian copy covers workplace agents, image captions, and privacy", async ({ page }) => {
   await page.goto("/fa/projects");
   await expect(page.locator("html")).toHaveAttribute("lang", "fa");
@@ -119,14 +143,14 @@ test("Persian copy covers workplace agents, image captions, and privacy", async 
   await expect(page).toHaveTitle(/پروژه‌ها/);
   await expect(page.getByRole("heading", { name: "ایجنت رصد شبکه‌های اجتماعی" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "ایجنت‌های تحلیل و گزارش‌گیری" })).toBeVisible();
-  await expect(page.getByText("اول عدد، بعد تحلیل")).toBeVisible();
+  await expect(page.getByText("حساب‌وکتاب رو کد انجام می‌ده")).toBeVisible();
 
   await page.goto("/fa/projects/scrapegpt");
   await page
-    .getByRole("button", { name: /۹۶ ردیف دادهٔ تمیز/ })
+    .getByRole("button", { name: /۹۶ خوراکی از یه صفحه/ })
     .first()
     .click();
-  await expect(page.getByText(/۹۶ ردیف دادهٔ تمیز/).last()).toBeVisible();
+  await expect(page.getByText(/۹۶ خوراکی از یه صفحه/).last()).toBeVisible();
 
   await page.goto("/fa/privacy");
   await expect(page).toHaveTitle(/حریم خصوصی/);

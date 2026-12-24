@@ -78,7 +78,7 @@ export const workProjects: WorkProject[] = [
           body: "هر دپارتمان با هدف‌هایی سنجیده می‌شه که شرکت از قبل گذاشته. ایجنت منابع انسانی KPIهای خود هر تیم رو ملاک می‌ذاره و ایجنت کمپین هزینهٔ هر بازدید رو با هدفش مقایسه می‌کنه.",
         },
         {
-          title: "حساب‌وکتاب با کده",
+          title: "حساب‌وکتاب رو کد انجام می‌ده",
           body: "بیشتر از ۲۰ نسبت مالی و تفاوتشون با دورهٔ قبل رو کد حساب می‌کنه. کار مدل اینه که بگه این عددها یعنی چی و باید چی‌کار کرد.",
         },
         {
@@ -129,11 +129,11 @@ export const workProjects: WorkProject[] = [
         },
         {
           title: "Every result can be checked",
-          body: "Each result has a summary of up to 200 characters, two or three sentences on why it matters, and the original text with its link. The reader can check the source before acting on it.",
+          body: "Each result has a short summary, the reason it matters, and the original text with its link. The team can check the source before acting on it.",
         },
         {
-          title: "Tests run without the network",
-          body: "The data sources sit behind a small interface with a stand-in version (a mock), so tests run the whole pipeline offline. Retries and a cache keep a short API failure from breaking the daily run.",
+          title: "A short outage doesn't stop the report",
+          body: "Retries and a cache carry the daily run through a short API failure. Each data source sits behind one small interface, so the whole pipeline can be tested without touching the network.",
         },
       ],
       outcomes: [
@@ -154,7 +154,7 @@ export const workProjects: WorkProject[] = [
       name: "ایجنت رصد شبکه‌های اجتماعی",
       tagline: "ایجنتی که موضوع‌های مهم تیم رو توی X دنبال می‌کنه و هر روز گزارش می‌ده",
       summary:
-        "هر روز موضوع‌ها، آدم‌ها و کامیونیتی‌هایی رو که برای تیم مهمن توی X می‌گرده، پست‌های بی‌ربط رو کنار می‌ذاره و یه گزارش کوتاه با لینک منبع می‌نویسه. سؤال مشخصی هم باشه، همون موقع دنبال جوابش می‌گرده.",
+        "هر روز توی X دنبال موضوع‌ها، آدم‌ها و کامیونیتی‌هایی می‌گرده که برای تیم مهمن، پست‌های بی‌ربط رو کنار می‌ذاره و یه گزارش کوتاه با لینک منبع می‌نویسه. سؤال مشخصی هم باشه، همون موقع دنبال جوابش می‌گرده.",
       problem:
         "تیم چند موضوع داغ رو توی X (توییتر) دنبال می‌کرد: دسته‌های موضوعی، آدم‌های مشخص، کامیونیتی‌ها و ترندها. برای عقب نموندن باید هر روز همون جست‌وجوها رو دستی تکرار می‌کرد، از بین کلی پست بی‌ربط رد می‌شد و باز هم ممکن بود پست مهمی از قلم بیفته. سؤال‌های مشخص، مثلاً اینکه چند تا حساب دربارهٔ یه موضوع چی می‌گن، از این هم وقت‌گیرتر بود.",
       role: "از طراحی تا اجرا با خودم بود: workflow با LangGraph (کتابخونه‌ای برای ایجنت‌های چندمرحله‌ای)، جمع‌آوری و فیلتر پست‌ها، promptها و اجرای زمان‌بندی‌شده با Docker که گزارش هر روز رو می‌سازه.",
@@ -169,11 +169,11 @@ export const workProjects: WorkProject[] = [
         },
         {
           title: "هر نتیجه با منبعش",
-          body: "هر نتیجه یه خلاصهٔ حداکثر ۲۰۰ کاراکتری داره، دو سه جمله دربارهٔ اینکه چرا مهمه، و متن اصلی با لینکش. خواننده قبل از هر تصمیمی می‌تونه منبع رو ببینه.",
+          body: "هر نتیجه یه خلاصهٔ کوتاه داره، دلیل مهم بودنش و متن اصلی با لینکش. تیم قبل از هر تصمیمی می‌تونه منبع رو ببینه.",
         },
         {
-          title: "کل مسیر بدون شبکه تست می‌شه",
-          body: "منبع‌های داده پشت یه interface کوچیک هستن که نسخهٔ آزمایشی (mock) هم داره. برای همین تست‌ها کل مسیر رو بدون شبکه اجرا می‌کنن. تلاش دوباره و cache هم نمی‌ذارن یه خطای موقت API اجرای اون روز رو خراب کنه.",
+          title: "با یه قطعی کوتاه، گزارش اون روز از دست نمی‌ره",
+          body: "اگه API برای مدت کوتاهی جواب نده، برنامه دوباره امتحان می‌کنه و از cache کمک می‌گیره. هر منبع داده هم پشت یه interface کوچیکه، برای همین کل مسیر رو می‌شه بدون شبکه تست کرد.",
         },
       ],
       outcomes: [

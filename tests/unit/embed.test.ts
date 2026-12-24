@@ -38,4 +38,22 @@ describe("embedText", () => {
     expect(fetch).toHaveBeenCalledTimes(2);
     expect(values).toEqual([0.6, 0.8]);
   });
+
+  it("sends a visitor's Persian tool names under the names the notes use", async () => {
+    vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "key-a");
+    vi.resetModules();
+    const { embedText } = await import("@/lib/rag/embed");
+    const sent: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((_url: string, init: RequestInit) => {
+        sent.push(JSON.parse(String(init.body)).content.parts[0].text);
+        return Promise.resolve(Response.json({ embedding: { values: [3, 4] } }));
+      }),
+    );
+    await embedText("با کلاد کد کد می‌زنی؟ کرسر و لنگ‌گراف چی؟", "RETRIEVAL_QUERY");
+    await embedText("کدکس", "RETRIEVAL_DOCUMENT"); // the notes themselves stay as written
+    await embedText("میکلادو", "RETRIEVAL_QUERY"); // part of another word
+    expect(sent).toEqual(["با Claude Code کد می‌زنی؟ Cursor و LangGraph چی؟", "کدکس", "میکلادو"]);
+  });
 });

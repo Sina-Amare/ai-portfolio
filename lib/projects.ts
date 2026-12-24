@@ -163,14 +163,15 @@ export const projects: Project[] = [
         type: "image",
         src: "/projects/premshop/panel.webp",
         caption:
-          "The panel I run the shop with: orders waiting for delivery, nearest deadline first.",
-        captionFa: "پنلی که فروشگاه رو باهاش می‌گردونم: سفارش‌های توی صف، به‌ترتیب مهلت تحویل.",
+          "The panel I run the shop with: orders waiting for delivery, nearest deadline first. The orders and phone numbers here are made up.",
+        captionFa:
+          "پنلی که فروشگاه رو باهاش می‌گردونم: سفارش‌های توی صف، به‌ترتیب مهلت تحویل. سفارش‌ها و شماره‌های این عکس ساختگی‌ان.",
       },
       {
         type: "image",
         src: "/projects/premshop/phone.webp",
-        caption: "The same shop on a phone.",
-        captionFa: "همون فروشگاه روی موبایل.",
+        caption: "The shop on a phone: the home page, a product and the offers.",
+        captionFa: "فروشگاه روی موبایل: صفحهٔ اول، یه محصول و تخفیف‌ها.",
       },
     ],
   },
@@ -202,10 +203,10 @@ export const projects: Project[] = [
       },
       {
         title: "After a crash, it picks up where it stopped",
-        body: "A page is reserved for five minutes at a time, so one left half done goes back in line. A check every minute finds stuck runs and restarts them, up to three times. Your earlier results stay in place until a new run succeeds.",
+        body: "If the app stops in the middle of a run, the unfinished pages go back in the queue. A check every minute finds stuck runs and restarts them, up to three times. Your earlier results stay in place until a new run succeeds.",
       },
       {
-        title: "It keeps links out of your own network",
+        title: "It blocks links that point into your own network",
         body: "A pasted link could point at your private network, an attack known as SSRF. The built-in fetcher refuses private addresses and checks every redirect and the address it really connects to.",
       },
     ],
@@ -238,7 +239,7 @@ export const projects: Project[] = [
         },
         {
           title: "وسط کار قطع بشه، از همون‌جا ادامه می‌ده",
-          body: "هر صفحه فقط پنج دقیقه رزرو می‌مونه، برای همین صفحهٔ نیمه‌کاره برمی‌گرده توی صف. هر دقیقه هم دنبال کارهای گیرکرده می‌گرده و تا سه بار دوباره راهشون می‌ندازه. نتیجهٔ قبلیت تا وقتی اجرای جدید موفق نشده، سر جاش می‌مونه.",
+          body: "اگه برنامه وسط کار قطع بشه، صفحه‌های نیمه‌کاره برمی‌گردن توی صف. هر دقیقه هم دنبال کارهای گیرکرده می‌گرده و تا سه بار دوباره راهشون می‌ندازه. نتیجهٔ قبلیت تا وقتی اجرای جدید موفق نشده، سر جاش می‌مونه.",
         },
         {
           title: "حواسش هست لینک سر از شبکهٔ خودت درنیاره",
@@ -312,7 +313,7 @@ export const projects: Project[] = [
       },
       {
         title: "The web app sends from one place only",
-        body: "Telegram can limit an account that sends too much. So all sending, editing and deleting in the web app goes through one path that keeps a safe pace. If Telegram asks for a wait, it waits or tells you how long.",
+        body: "Telegram can limit or ban an account that runs through an unofficial app like this. So all sending, editing and deleting in the web app goes through one path that keeps a steady pace. That lowers the risk but doesn't remove it. If Telegram asks for a wait, it waits or tells you how long.",
       },
       {
         title: "Live updates without extra requests",
@@ -348,7 +349,7 @@ export const projects: Project[] = [
         },
         {
           title: "وب‌اپ فقط از یه مسیر پیام می‌فرسته",
-          body: "تلگرام ممکنه اکانتی رو که زیاد پیام می‌فرسته محدود کنه. برای همین فرستادن، ویرایش و پاک کردن پیام توی وب‌اپ فقط از یه مسیر رد می‌شه که بین درخواست‌ها فاصله می‌ندازه. اگه تلگرام بگه صبر کن، صبر می‌کنه یا می‌گه چقدر طول می‌کشه.",
+          body: "تلگرام ممکنه اکانتی رو که با برنامهٔ غیررسمی کار می‌کنه محدود کنه یا ببنده. برای همین فرستادن، ویرایش و پاک کردن پیام توی وب‌اپ فقط از یه مسیر رد می‌شه که بین درخواست‌ها فاصله می‌ندازه. این کار خطر رو کمتر می‌کنه، ولی صفر نمی‌کنه. اگه تلگرام بگه صبر کن، صبر می‌کنه یا می‌گه چقدر طول می‌کشه.",
         },
         {
           title: "پیام تازه بدون درخواست اضافه می‌رسه",
@@ -534,12 +535,12 @@ export const projects: Project[] = [
       },
       {
         title: "A crash doesn't lose the review",
-        body: "Reviews wait in a queue in the database, and a worker takes each one on a five-minute lease. If it crashes, the next worker to start after the lease ends runs the review again. The live page also catches up after a dropped connection.",
+        body: "Reviews wait in a queue in the database. If the program crashes during one, that review is found and run again after a restart, once its five-minute reservation has run out. The live page also catches up after a dropped connection.",
       },
     ],
     outcomes: [
       "Turns code review into a process you can repeat and trace, from the criteria to the final decision.",
-      "Every change is tested against sample projects whose right answer is already known.",
+      "Every change to its code is tested on two sample projects, one that should pass and one that should fail, with a test model in place of the AI.",
       "The whole flow also runs offline with a built-in test model, so you can try it without an API key.",
       "Open source (MIT), and it starts with Docker Compose.",
     ],
@@ -570,12 +571,12 @@ export const projects: Project[] = [
         },
         {
           title: "ارزیابی وسط کار گم نمی‌شه",
-          body: "کارها توی صفی داخل دیتابیس می‌مونن و هر worker کارش رو با مهلت پنج‌دقیقه‌ای برمی‌داره. اگه crash کنه، اولین worker که بعد از این مهلت بالا بیاد همون ارزیابی رو از اول اجرا می‌کنه. صفحهٔ زنده هم بعد از قطع و وصل شدن عقب نمی‌مونه.",
+          body: "ارزیابی‌ها توی یه صف داخل دیتابیس می‌مونن. اگه برنامه وسط یکی‌شون قطع بشه، بعد از راه افتادن دوباره و تموم شدن مهلت پنج‌دقیقه‌ایش، همون ارزیابی از اول اجرا می‌شه. صفحهٔ زنده هم بعد از قطع و وصل شدن عقب نمی‌مونه.",
         },
       ],
       outcomes: [
         "بررسی کد می‌شه یه کار تکرارپذیر که از معیارها تا تصمیم آخرش معلومه.",
-        "هر تغییر روی پروژه‌های نمونه‌ای تست می‌شه که جواب درستشون از قبل معلومه.",
+        "هر تغییر کدش روی دو پروژهٔ نمونه تست می‌شه، یکی که باید قبول بشه و یکی که باید رد بشه، با یه مدل آزمایشی به‌جای AI.",
         "کل مسیر بدون اینترنت و با یه مدل آزمایشی هم اجرا می‌شه، پس برای امتحان کردنش کلید API لازم نیست.",
         "متن‌بازه (MIT) و با Docker Compose بالا میاد.",
       ],
@@ -640,7 +641,7 @@ export const projects: Project[] = [
     ],
     repo: "https://github.com/Sina-Amare/for-you",
     featured: false,
-    span: "normal",
+    span: "wide",
     summary:
       "Your photos and words become a small website that plays like a film. It opens with one question, and the story stays encrypted until the answer is right.",
     summaryFa:

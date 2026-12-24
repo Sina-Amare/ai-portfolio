@@ -60,8 +60,9 @@ the work it describes.
   a log of the last 50 visits, and a **Conversations** log of what each visit asked the
   chatbot and what it answered (kept 30 days, disclosed under the chat box and on `/privacy`).
   A daily Telegram digest summarizes yesterday.
-- **Case studies.** Four open-source projects (ScrapeGPT, Aigram, PromptAmp, RubricEval) with
-  galleries and how-it-works diagrams, plus two anonymized **workplace agents** (a LangGraph
+- **Case studies.** [PremShop](https://premshop.ir), my own online shop, first; then the
+  open-source projects (ScrapeGPT, Aigram, PromptAmp, RubricEval, For You) with galleries and
+  how-it-works diagrams, plus two anonymized **workplace agents** (a LangGraph
   social research agent and a multi-agent business-intelligence system) whose source and data
   stay private.
 - **Security basics done properly.** zod-validated chat input (a forged `system` turn is a
@@ -82,11 +83,11 @@ the work it describes.
     <td width="50%"><img src="docs/screenshots/hero-fa.png" alt="The Persian homepage at /fa: right-to-left layout, Persian headline and suggested questions, the navigation mirrored"><br><sub>Persian at <code>/fa</code>, right to left.</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/workplace-dark.png" alt="The 'Agents I shipped at work' section: cards for the Social Research Agent and the Business Intelligence Agents, each with a short description and its stack"><br><sub>Workplace agents, described without the private code.</sub></td>
-    <td><img src="docs/screenshots/case-study-dark.png" alt="The ScrapeGPT case study: year, one-line summary, stack chips, a View repository button and a gallery of app screenshots"><br><sub>A case study (<code>/projects/scrapegpt</code>).</sub></td>
+    <td><img src="docs/screenshots/workplace-dark.png" alt="The 'Agents I shipped at work' section: cards for the Business Intelligence Agents and the Social Research Agent, each with a short description and its stack"><br><sub>Workplace agents, described without the private code.</sub></td>
+    <td><img src="docs/screenshots/case-study-dark.png" alt="The PremShop case study: year, one-line summary, stack chips, Visit the site and View repository buttons and a gallery of the shop's screens"><br><sub>A case study (<code>/projects/premshop</code>).</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/projects-light.png" alt="The Projects page in light mode: ScrapeGPT and Aigram cards with cover images, year and description"><br><sub>Light theme, <code>/projects</code>.</sub></td>
+    <td><img src="docs/screenshots/projects-light.png" alt="The Projects page in light mode: the PremShop card with its moving screens, then the ScrapeGPT and Aigram cards"><br><sub>Light theme, <code>/projects</code>.</sub></td>
     <td><img src="docs/screenshots/admin-overview.png" alt="The /admin analytics dashboard with sample data: KPI cards for engaged visits, all visits, visitors, returning visitors, active time, pages per visit, chat questions and contact messages, above a visits-per-day chart"><br><sub><code>/admin</code>, rendered from sample data.</sub></td>
   </tr>
 </table>
@@ -310,6 +311,14 @@ changing the knowledge base, the system prompt or the canned replies, run
 `npm run redteam -- --judge`; the report lands in `eval/out/` (gitignored), and `-- fp- ext-`
 runs only the cases whose id starts with those prefixes.
 
+## The résumés and link previews
+
+`resume/resume.html` and `resume/resume-fa.html` are the two résumés; `npm run resume` prints
+them to `public/resume.pdf` and `public/resume-fa.pdf` (one page each, real text, tagged). The
+phone number isn't in the public source: set `RESUME_PHONE` in `.env.local` to print it. `npm
+run og` redraws the link-preview cards in `public/og/` and the app icon after a title, tagline
+or cover changes. Both use Playwright's Chromium.
+
 ---
 
 ## Project structure
@@ -335,7 +344,8 @@ content/                    # the knowledge base (markdown → kb.json)
 lib/rag/                    # intent, chunker, embed, retrieve, threshold, prompt, providers, cache
 lib/analytics/              # sessions, beacon contract, insights, store, limits, admin auth
 lib/locale.ts, lib/seo.ts   # locales, per-page canonical + hreflang
-scripts/                    # embed, rag-eval, redteam, collect-docs
+resume/                     # the two résumés (HTML → PDF)
+scripts/                    # embed, rag-eval, redteam, collect-docs, og cards, résumé PDFs
 eval/golden.json            # retrieval gate questions (npm run eval)
 eval/redteam.json           # red-team cases (offline in npm test, live in npm run redteam)
 docs/                       # analytics guide, decisions, progress, screenshots

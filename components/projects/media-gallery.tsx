@@ -77,7 +77,7 @@ export function MediaGallery({ items, label }: { items: MediaItem[]; label: stri
               loading={i === 0 ? "eager" : undefined}
               fill
               sizes="(min-width: 1180px) 385px, (min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
             />
             {m.type === "video" && (
               <span className="absolute inset-0 grid place-items-center">

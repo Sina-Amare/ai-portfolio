@@ -37,7 +37,7 @@ export function Timeline({ items }: { items: Dict["about"]["experience"] }) {
           </motion.span>
           <div className="flex flex-wrap items-baseline justify-between gap-x-3">
             <h3 className="text-sm font-medium">
-              {e.role} <span className="text-accent-text">· {e.org}</span>
+              <bdi>{e.role}</bdi> <span className="text-accent-text">· {e.org}</span>
             </h3>
             <span className="text-muted shrink-0 font-mono text-[11px]">{e.period}</span>
           </div>

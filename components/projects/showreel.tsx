@@ -69,9 +69,12 @@ export function Showreel({
         </div>
       </div>
 
-      <div className="border-border flex items-center gap-3 border-t px-4 py-2.5">
-        <p className="text-muted min-w-0 flex-1 truncate text-xs">{caption(items[current]!)}</p>
-        <div className="flex shrink-0 items-center">
+      <div className="border-border flex items-center gap-3 border-t px-4 py-2.5 max-sm:flex-wrap max-sm:gap-y-0">
+        {/* Two lines kept free on phones, so a longer caption never moves the page. */}
+        <p className="text-muted min-w-0 flex-1 truncate text-xs max-sm:line-clamp-2 max-sm:min-h-8 max-sm:basis-full max-sm:whitespace-normal">
+          {caption(items[current]!)}
+        </p>
+        <div className="flex shrink-0 items-center max-sm:-ms-1 max-sm:w-full">
           {items.map((m, i) => (
             <button
               key={m.src}
@@ -97,7 +100,7 @@ export function Showreel({
             type="button"
             aria-label={paused ? t.projects.play : t.projects.pause}
             onClick={() => setPaused(!paused)}
-            className="text-muted hover:text-text ms-1 grid size-8 place-items-center rounded-full transition-colors motion-reduce:hidden"
+            className="text-muted hover:text-text ms-auto grid size-8 place-items-center rounded-full transition-colors motion-reduce:hidden"
           >
             {paused ? <Play className="size-3.5" /> : <Pause className="size-3.5" />}
           </button>

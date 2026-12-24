@@ -47,12 +47,23 @@ const NEAR_MISS_PAIRS: [string, string][] = [
   ["Aigram چه کارهایی می‌کنه؟", "PromptAmp چه کارهایی می‌کنه؟"],
 ];
 
+/** The free tier allows about 100 embeddings a minute, fewer than the golden set asks for: wait it out. */
+async function embedQuery(text: string, tries = 3): Promise<number[]> {
+  try {
+    return await embedText(text, "RETRIEVAL_QUERY");
+  } catch (e) {
+    if (tries === 1 || !String(e).includes("429")) throw e;
+    await new Promise((r) => setTimeout(r, 30_000));
+    return embedQuery(text, tries - 1);
+  }
+}
+
 /** The top 5 and gate score the chat route gets for this question after these turns. */
 async function rank(chunks: KBChunk[], q: string, history: Turn[] = []) {
   const { question, conversation } = turnQueries(q, history);
   const [alone, chat] = await Promise.all([
-    embedText(question, "RETRIEVAL_QUERY"),
-    conversation === question ? null : embedText(conversation, "RETRIEVAL_QUERY"),
+    embedQuery(question),
+    conversation === question ? null : embedQuery(conversation),
   ]);
   return rankTurn(chunks, question, alone, chat, 5);
 }
@@ -154,10 +165,7 @@ async function main() {
   // A chip's cached answer is served to any first-turn question this close to
   // it, so a chip and the same question about another project must stay apart.
   for (const [chip, swapped] of NEAR_MISS_PAIRS) {
-    const [a, b] = await Promise.all([
-      embedText(chip, "RETRIEVAL_QUERY"),
-      embedText(swapped, "RETRIEVAL_QUERY"),
-    ]);
+    const [a, b] = await Promise.all([embedQuery(chip), embedQuery(swapped)]);
     const sim = cosineNormalized(a, b);
     const ok = sim < SEMANTIC_CACHE_THRESHOLD;
     if (ok) pass++;

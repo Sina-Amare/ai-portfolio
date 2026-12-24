@@ -30,5 +30,8 @@ Sina doesn't quote a salary or rate here. It depends on the role, scope and arra
 ## Things I'd rather discuss directly
 Some recruiter questions deserve a real conversation rather than a chatbot answer: Sina's biggest weakness, a project that failed or a decision that didn't go well, why a past role ended, his notice period, the level he's aiming for, and work authorization, contracts and how payment would work. For any of these, email Sina at sinaamareh0263@gmail.com and he'll answer personally.
 
+## Sina's age, military service and family
+These notes don't cover Sina's age or date of birth, his military service status (سن، خدمت سربازی، کارت پایان خدمت یا معافیت) or his family life (متاهل یا مجرد). An employer who needs any of these can ask him directly at sinaamareh0263@gmail.com. What the notes do cover is his work: his education, his jobs, his projects and what he's open to.
+
 ## Why did Sina leave Dekamond or Arnikup?
 Why Sina left Dekamond or Arnikup, or why any past role ended, is something he'd rather talk about in person than through a chatbot, so these notes don't cover it. What the notes do say: six months at Arnikup (2024, including a two-month internship), six months at Dekamond (2025), contract work through Mercor since April 2026, and his own business, PremShop, since 2026. For the reasons behind any move, email Sina at sinaamareh0263@gmail.com and he'll answer directly.

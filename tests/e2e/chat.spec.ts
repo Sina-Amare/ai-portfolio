@@ -34,9 +34,7 @@ async function mockChat(page: Page, body: string, status = 200) {
 test("happy path: streams a grounded answer with a source chip", async ({ page }) => {
   await mockChat(page, happy);
   await page.goto("/#chat");
-  await page
-    .getByRole("button", { name: "What problems did your workplace agents solve?" })
-    .click();
+  await page.getByRole("button", { name: "What did your AI agents do at work?" }).click();
   await expect(page.getByText("I built RAG systems at Dekamond.")).toBeVisible();
   await expect(page.getByText("CV", { exact: true })).toBeVisible();
 });
@@ -75,6 +73,6 @@ test("language toggle switches the UI and suggestions to Persian", async ({ page
     .click();
   await expect(page).toHaveURL(/\/fa#chat$/);
   await expect(
-    page.getByRole("button", { name: "ایجنت‌های کاری چه مشکلی رو حل کردن؟" }),
+    page.getByRole("button", { name: "ایجنت‌هایی که سر کار ساختی چی‌کار می‌کنن؟" }),
   ).toBeVisible();
 });

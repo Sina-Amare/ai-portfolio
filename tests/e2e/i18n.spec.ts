@@ -16,7 +16,7 @@ test("each page declares its own canonical, hreflang set, and link preview", asy
   expect(await attr(page, 'link[hreflang="fa"]', "href")).toMatch(/\/fa\/projects\/scrapegpt$/);
   expect(await attr(page, 'meta[property="og:url"]')).toBe(canonical);
   expect(await attr(page, 'meta[property="og:locale"]')).toBe("en_US");
-  expect(await attr(page, 'meta[property="og:image"]')).toMatch(/\/opengraph-image$/);
+  expect(await attr(page, 'meta[property="og:image"]')).toMatch(/\/og\/scrapegpt-en\.jpg$/);
   expect(await attr(page, 'meta[name="twitter:title"]')).toBe("ScrapeGPT — Sina Amareh");
 
   await page.goto("/fa/projects/scrapegpt");
@@ -24,7 +24,7 @@ test("each page declares its own canonical, hreflang set, and link preview", asy
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   expect(await attr(page, 'link[rel="canonical"]', "href")).toMatch(/\/fa\/projects\/scrapegpt$/);
   expect(await attr(page, 'meta[property="og:locale"]')).toBe("fa_IR");
-  expect(await attr(page, 'meta[property="og:image"]')).toMatch(/\/fa\/opengraph-image$/);
+  expect(await attr(page, 'meta[property="og:image"]')).toMatch(/\/og\/scrapegpt-fa\.jpg$/);
   // Persian pages write the name in Persian; the Latin one stays the logo.
   await expect(page).toHaveTitle("ScrapeGPT — سینا آماره");
   expect(await attr(page, 'meta[name="twitter:title"]')).toBe("ScrapeGPT — سینا آماره");

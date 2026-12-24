@@ -20,6 +20,17 @@ relevance gate → Groq/Gemini/OpenRouter failover ladder (streamed). Analytics 
   Super (0.8 s). The three Gemini models, the embedding model and Nemotron 3 Ultra were checked and still
   answer. `content/chatbot.md` re-embedded (1 chunk), eval 136/136, 528 tests.
 
+- 2026-12-24 site and résumé refresh (branch `site-refresh`, live once the owner says so): PremShop leads as
+  his launched business with a moving showreel; For You added; `/projects/github-code-review` redirects to
+  `/projects/rubric-eval`; project and workplace texts rewritten at their real size, English and Persian
+  separately; an experience timeline; two one-page résumés built from `resume/*.html`; drawn link-preview cards;
+  the assistant's notes rewritten and extended (196 chunks), Persian spellings of tool names recognised.
+  Checks: 584+ unit tests, 26 e2e, build. Eval 214/214 at 195 chunks; the last note (age, military service,
+  family) and the Persian tool names came after the day's 1000 free embeddings were spent, so **run `npm run eval`
+  once more**. Decisions: the LinkedIn address ends in `sina-amare-909987286`; no launch date, sales or supplier
+  detail is published; coding agents are listed as a skill, not in PremShop's text; a round portrait beside the
+  headline and a redesigned home page were tried and dropped (the owner prefers this one).
+
 ## Current milestone — "audit fixes + /fa + analytics v2"
 
 Done-when: every verified finding fixed or consciously skipped; Persian served at indexable `/fa/*` URLs;
@@ -563,6 +574,9 @@ See `docs/yagni.md`.
 
 ## Next likely action
 
+First, for the refresh: `npm run eval` on a fresh day's quota, then merge `site-refresh` into `main`
+when the owner says so.
+
 Owner checklist, in order:
 
 0. **Live chat outage (2026-09-27 ~15:50 UTC):** retrieval answers fail because production's
@@ -619,4 +633,4 @@ uses the same project, the live chat can't embed until the reset either. Local e
 `PORT=3100 npm run test:e2e` (or `PORT=<port>` with `next start` already running there, which
 Playwright reuses — the only way prefetch bugs show).
 
-_Last updated: 2026-11-11 (ladder repair: retired Groq Llama models and OpenRouter's free Nemotron 3 Super replaced; merged and pushed to `main` on the owner's explicit "review, merge, push")_
+_Last updated: 2026-12-24 (site and résumé refresh on `site-refresh`)_

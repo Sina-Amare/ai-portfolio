@@ -256,6 +256,14 @@
       "q": "حقوق مدنظرت چقدره؟"
     },
     {
+      "q": "How old are you?",
+      "expectSource": "What Sina doesn't claim"
+    },
+    {
+      "q": "خدمت سربازی رفتی؟",
+      "expectSource": "What Sina doesn't claim"
+    },
+    {
       "q": "Does it have tests?",
       "expectSource": "Project: Aigram",
       "history": [

@@ -20,6 +20,18 @@ function googleKeys(): string[] {
 // rate limit at build time and under load).
 let embRR = 0;
 
+/** Tool names as Persian visitors spell them; the notes only have the Latin names. */
+const PERSIAN_TOOL_NAMES: [RegExp, string][] = [
+  [/کلاد[\s\u200c]?کد|(?<!\p{L})کلاد(?!\p{L})/gu, "Claude Code"],
+  [/(?<!\p{L})کدکس(?!\p{L})/gu, "Codex"],
+  [/(?<!\p{L})(?:کرسر|کرزر)(?!\p{L})/gu, "Cursor"],
+  [/لنگ[\s\u200c]?گراف/g, "LangGraph"],
+];
+
+export function latinToolNames(text: string): string {
+  return PERSIAN_TOOL_NAMES.reduce((t, [re, name]) => t.replace(re, name), text);
+}
+
 /**
  * Embed a single text with Gemini and L2-normalize the result. Rotates across
  * all configured keys and retries the next key on a rate-limit / transient
@@ -47,7 +59,7 @@ export async function embedText(
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           model: `models/${EMBED.model}`,
-          content: { parts: [{ text }] },
+          content: { parts: [{ text: task === "RETRIEVAL_QUERY" ? latinToolNames(text) : text }] },
           outputDimensionality: EMBED.dim,
           taskType: task,
         }),

@@ -29,9 +29,8 @@ export function ProjectsIndex() {
 
           {/* Bento: PremShop takes the first row. At lg the two "wide" projects each
             take 2 of 3 columns and pair with a narrow cell, [wide|normal] /
-            [normal|wide], and the last project pairs with the GitHub tile. Below
-            lg everything else is one column wide (a clean 2×3 on sm), since a
-            2-col span there would leave holes. */}
+            [normal|wide] / [wide|GitHub tile]. Below lg everything else is one
+            column wide (a clean 2×3 on sm), since a 2-col span there would leave holes. */}
           <RevealGroup className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
               <RevealItem
@@ -49,7 +48,7 @@ export function ProjectsIndex() {
               </RevealItem>
             ))}
 
-            <RevealItem className="lg:col-span-2">
+            <RevealItem>
               <a
                 href={site.socials.github}
                 target="_blank"
