@@ -22,48 +22,47 @@ describe("chatLadder", () => {
     expect(new Set(second)).toEqual(new Set(first));
   });
 
-  it("leads English with Groq and Persian with Gemini 3.1, each model across every key", async () => {
+  it("orders the models by language, each one across every key", async () => {
     vi.stubEnv("GROQ_API_KEY", "g1,g2");
     vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "k1, k2");
     vi.stubEnv("OPENROUTER_API_KEY", "o1 o2");
     vi.resetModules();
     const { chatLadder } = await import("@/lib/rag/providers");
 
-    // Provider family of each rung, runs collapsed: "groq,gemini,or".
-    const families = (lang: "en" | "fa") =>
-      chatLadder(lang)
-        .map((p) => p.id.split(/[:-]/)[0])
-        .filter((f, i, all) => f !== all[i - 1])
-        .join(",");
-    expect(families("en")).toBe("groq,gemini,or");
-    expect(families("fa")).toBe("gemini,or,groq");
-
-    const fa = chatLadder("fa").map((p) => p.id);
-    // Persian opens on Gemini 3.1 (the best Persian) across both keys; Groq is its last resort.
-    expect(fa.slice(0, 2).every((id) => id.startsWith("gemini-3.1-flash-lite#"))).toBe(true);
-    expect(fa).toHaveLength(2 * (2 + 3 + 2)); // 2 keys × 7 models
+    const models = (lang: "en" | "fa") => {
+      const ids = chatLadder(lang).map((p) => p.id.split("#")[0]);
+      expect(ids).toHaveLength(2 * 5);
+      return ids.filter((id, i) => id !== ids[i - 1]);
+    };
+    expect(models("en")).toEqual([
+      "groq:openai/gpt-oss-120b",
+      "groq:qwen/qwen3.8-27b",
+      "gemini-3.1-flash-lite",
+      "gemini-3.5-flash-lite",
+      "or:nvidia/nemotron-3.5-super-vl:free",
+    ]);
+    // Persian opens on the most natural Persian, then alternates providers.
+    expect(models("fa")).toEqual([
+      "gemini-3.1-flash-lite",
+      "groq:qwen/qwen3.8-27b",
+      "gemini-3.5-flash-lite",
+      "groq:openai/gpt-oss-120b",
+      "or:nvidia/nemotron-3.5-super-vl:free",
+    ]);
   });
 
-  // The old `:free` slugs started answering 404 and the backstop died silently.
-  // Persian gets Ultra first (the only colloquial Persian), English gets the faster Super.
-  it("backs up with free Nemotron models, Persian Ultra first, reasoning off", async () => {
+  // With reasoning on, a Nemotron's first Persian token took 18 s (measured 2026-09-27).
+  it("keeps reasoning off on OpenRouter", async () => {
     vi.stubEnv("GROQ_API_KEY", "");
     vi.stubEnv("GOOGLE_GENERATIVE_AI_API_KEY", "");
     vi.stubEnv("OPENROUTER_API_KEY", "o1");
     vi.resetModules();
     const { chatLadder } = await import("@/lib/rag/providers");
 
-    const ultra = "or:nvidia/nemotron-3-ultra-550b-a55b:free#0";
-    const superId = "or:nvidia/nemotron-3.5-super-vl:free#0";
-    expect(chatLadder("fa").map((p) => p.id)).toEqual([ultra, superId]);
-    expect(chatLadder("en").map((p) => p.id)).toEqual([superId, ultra]);
-    for (const lang of ["en", "fa"] as const) {
-      // With reasoning on, Ultra's first Persian token took 18 s (measured 2026-09-27).
-      for (const p of chatLadder(lang)) {
-        expect((p.model as unknown as { settings: object }).settings).toMatchObject({
-          reasoning: { effort: "none" },
-        });
-      }
-    }
+    const [only, ...rest] = chatLadder("fa");
+    expect(rest).toEqual([]);
+    expect((only!.model as unknown as { settings: object }).settings).toMatchObject({
+      reasoning: { effort: "none" },
+    });
   });
 });

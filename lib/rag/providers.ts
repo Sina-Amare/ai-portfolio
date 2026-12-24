@@ -14,54 +14,58 @@ function parseKeys(name: string): string[] {
     .filter(Boolean);
 }
 
-// One provider instance per key, created once at module load.
-const groqProviders = parseKeys("GROQ_API_KEY").map((apiKey) => createGroq({ apiKey }));
-const googleProviders = parseKeys("GOOGLE_GENERATIVE_AI_API_KEY").map((apiKey) =>
-  createGoogleGenerativeAI({ apiKey }),
-);
-const openrouterProviders = parseKeys("OPENROUTER_API_KEY").map((apiKey) =>
-  createOpenRouter({ apiKey }),
-);
+type Via = "groq" | "google" | "openrouter";
+
+// One client per key, created once at module load.
+const clients: Record<Via, ((id: string) => LanguageModel)[]> = {
+  groq: parseKeys("GROQ_API_KEY").map((apiKey) => createGroq({ apiKey })),
+  google: parseKeys("GOOGLE_GENERATIVE_AI_API_KEY").map((apiKey) =>
+    createGoogleGenerativeAI({ apiKey }),
+  ),
+  openrouter: parseKeys("OPENROUTER_API_KEY").map((apiKey) => {
+    const openrouter = createOpenRouter({ apiKey });
+    return (id) => openrouter.chat(id, { reasoning: { effort: "none" } });
+  }),
+};
+const ID_PREFIX: Record<Via, string> = { groq: "groq:", google: "", openrouter: "or:" };
 
 // The chatbot describes this ladder to visitors: update content/chatbot.md when it changes.
-// Groq's LPU gives the fastest time-to-first-token, so it leads the ladder when
-// a key is configured. Falls through to Gemini → OpenRouter on rate limit.
-// Groq retired both Llama models (404 on 2026-11-11); GPT-OSS 120B and Qwen3.8 27B answered
-// a grounded English probe in 0.2–0.4 s, and each model keeps its own free daily counter.
-const GROQ_MODELS = [
-  { id: "openai/gpt-oss-120b", label: "GPT-OSS 120B · Groq" },
-  { id: "qwen/qwen3.8-27b", label: "Qwen3.8 27B · Groq" },
-];
-const GEMINI_MODELS = [
-  // 3.1 Flash-Lite leads: noticeably better Persian than 2.5 (verified against
-  // the production prompt on an EN+FA battery). Google closed 2.5 Flash / Flash-Lite
-  // to projects created after mid-2026 (404 "no longer available to new users" on the
-  // new production key, 2026-09-27), so the backups are 3.5 Flash-Lite and 3.6 Flash:
-  // both answered a Persian probe in colloquial Persian with a first token in ~2.5 s at
-  // thinkingLevel "minimal". 3.5 Flash was skipped (503s, and 28 s to first token).
-  { id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash-Lite" },
-  { id: "gemini-3.5-flash-lite", label: "Gemini 3.5 Flash-Lite" },
-  { id: "gemini-3.6-flash", label: "Gemini 3.6 Flash" },
-];
-// Picked 2026-09-27 on an EN+FA battery with the real prompt (the old Qwen3 Next and
-// Llama 3.3 `:free` slugs 404; Gemma 4 and Qwen3.8 were rate-limited upstream all day).
-// Ultra wrote the only colloquial Persian, so Persian tries it first. It streams at about
-// 8 tokens/s (one English answer took 50 s, the route's whole deadline), so English tries
-// Super first: grounded English, streams far faster (a Persian answer in 3 s), but formal
-// Persian. Reasoning off: with it on, Ultra's first Persian token took 18 s.
-// OpenRouter dropped the free Nemotron 3 Super slug (gone from its model list on 2026-11-11);
-// Nemotron 3.5 Super answered the same grounded English probe in 0.8 s.
-const NEMOTRON_ULTRA = {
-  id: "nvidia/nemotron-3-ultra-550b-a55b:free",
-  label: "Nemotron 3 Ultra · OpenRouter",
+// Every model below answered the real prompt with the site's own free keys on 2026-12-24.
+type Model = { via: Via; id: string; label: string };
+const GPT_OSS: Model = {
+  via: "groq",
+  id: "openai/gpt-oss-120b",
+  label: "GPT-OSS 120B · Groq",
 };
-const NEMOTRON_SUPER = {
+const QWEN: Model = { via: "groq", id: "qwen/qwen3.8-27b", label: "Qwen3.8 27B · Groq" };
+const GEMINI_31: Model = {
+  via: "google",
+  id: "gemini-3.1-flash-lite",
+  label: "Gemini 3.1 Flash-Lite",
+};
+const GEMINI_35: Model = {
+  via: "google",
+  id: "gemini-3.5-flash-lite",
+  label: "Gemini 3.5 Flash-Lite",
+};
+// Nvidia took the free Nemotron 3 Ultra down (404 on every key, 2026-12-24). The other free
+// OpenRouter models (Particle 1, Gemma 4, GLM 5.3, Intellect 4) were rate-limited upstream.
+const NEMOTRON: Model = {
+  via: "openrouter",
   id: "nvidia/nemotron-3.5-super-vl:free",
   label: "Nemotron 3.5 Super · OpenRouter",
 };
-const OPENROUTER_MODELS: Record<Lang, { id: string; label: string }[]> = {
-  en: [NEMOTRON_SUPER, NEMOTRON_ULTRA],
-  fa: [NEMOTRON_ULTRA, NEMOTRON_SUPER],
+
+/**
+ * English opens on Groq, the fastest first token (0.2 s). Persian opens on Gemini 3.1, the
+ * most natural Persian, then alternates providers, so one provider's bad hour costs one step:
+ * Qwen answers in clean Persian in about a second, but its free limit is ~2 questions a minute.
+ * GPT-OSS sits behind them because it misreads colloquial Persian («وایب کدری؟» became "web code").
+ * Gemini 3.6 Flash is out: 12-20 s to its first word, and the route moves on after 8.
+ */
+const LADDER: Record<Lang, Model[]> = {
+  en: [GPT_OSS, QWEN, GEMINI_31, GEMINI_35, NEMOTRON],
+  fa: [GEMINI_31, QWEN, GEMINI_35, GPT_OSS, NEMOTRON],
 };
 
 // Round-robin offset so load spreads across keys instead of always hammering the
@@ -83,38 +87,14 @@ function rotate<T>(arr: T[], by: number): [T, number][] {
  * Ordered failover ladder (the multi-provider + multi-key resilience pattern
  * from Sina's CV). Each model is tried across every configured key before
  * falling to the next; total capacity ≈ the sum of all keys.
- *
- * The order is language-aware: Groq's models are fast but weaker at Persian, while
- * Gemini handles Persian well. So Persian leads with Gemini and keeps Groq as a
- * last resort; English leads with Groq for the fastest first-token.
  */
 export function chatLadder(lang: Lang = "en"): ChatProvider[] {
   const by = rr++;
-
-  const groq: ChatProvider[] = [];
-  for (const m of GROQ_MODELS) {
-    rotate(groqProviders, by).forEach(([p, k]) =>
-      groq.push({ id: `groq:${m.id}#${k}`, label: m.label, model: p(m.id) }),
-    );
-  }
-  const gemini: ChatProvider[] = [];
-  for (const m of GEMINI_MODELS) {
-    rotate(googleProviders, by).forEach(([p, k]) =>
-      gemini.push({ id: `${m.id}#${k}`, label: m.label, model: p(m.id) }),
-    );
-  }
-  const openrouter: ChatProvider[] = [];
-  for (const m of OPENROUTER_MODELS[lang]) {
-    rotate(openrouterProviders, by).forEach(([p, k]) =>
-      openrouter.push({
-        id: `or:${m.id}#${k}`,
-        label: m.label,
-        model: p.chat(m.id, { reasoning: { effort: "none" } }),
-      }),
-    );
-  }
-
-  return lang === "fa"
-    ? [...gemini, ...openrouter, ...groq] // Persian: quality first, Groq last
-    : [...groq, ...gemini, ...openrouter]; // English: fastest first-token first
+  return LADDER[lang].flatMap(({ via, id, label }) =>
+    rotate(clients[via], by).map(([client, k]) => ({
+      id: `${ID_PREFIX[via]}${id}#${k}`,
+      label,
+      model: client(id),
+    })),
+  );
 }
