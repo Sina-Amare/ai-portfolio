@@ -20,15 +20,14 @@ relevance gate → Groq/Gemini/OpenRouter failover ladder (streamed). Analytics 
   Super (0.8 s). The three Gemini models, the embedding model and Nemotron 3 Ultra were checked and still
   answer. `content/chatbot.md` re-embedded (1 chunk), eval 136/136, 528 tests.
 
-- 2026-12-24 assistant update (branch `site-refresh`, **not finished**): the notes follow the wording the owner
+- 2026-12-24 assistant update (live since the same day): the notes follow the wording the owner
   approved for the site and résumé (Mercor as evaluation work, no test counts, no must-haves as strengths, no
   «بنیان‌گذار»), carry the new technical notes, and have Persian sections for every project and the work history.
   The keyword fallback knows more Persian and prefers Persian notes for Persian questions (193/195 in scope). A
   model that stays silent for 12 s now loses its turn; before, it could hold the visitor for the full 50 s.
-  Regenerate moved above the input. Tested with 60 real conversations on the keyword fallback, because the
-  day's 1000 free embeddings were spent. **Still to do once the quota resets (08:00 UTC):** `npm run embed`
-  (about 57 chunks), `npm run eval`, take the `git.deploymentEnabled` line out of `vercel.json` (it stops
-  previews of a branch whose `kb-sync` test can't pass yet), then live on the owner's word.
+  Regenerate moved above the input. Checked with about 85 real conversations in both languages and 14 trick
+  questions. Eval 235/235 at 205 chunks, 591 unit tests, 26 e2e, build. Reading the answers found one invented fact
+  the eval couldn't (account details "sent by email" when Telegram is down); the order notes now say it outright.
 
 - 2026-12-24 cards and notes (live since the same day): every project card slides
   through that project's real screens (2560×1600, sample data; `media` in `lib/projects.ts`, all 16:10), and each

@@ -30,7 +30,7 @@ Sina placed 2nd in a team Python programming competition at the University of Gu
 You can reach Sina by email at sinaamareh0263@gmail.com. His GitHub is github.com/Sina-Amare and his LinkedIn is linkedin.com/in/sina-amare-909987286. His portfolio is sinaamareh.ir, his résumé is at sinaamareh.ir/resume.pdf (Persian version: sinaamareh.ir/resume-fa.pdf), and his shop is premshop.ir.
 
 ## سابقهٔ کاری و تحصیلات سینا
-الان دو تا کار داره. یکی PremShop، فروشگاه آنلاین خودش، که از ۲۰۲۶ از ایده تا راه‌اندازی با خودش بوده و خودش هم می‌گردونتش. یکی هم Mercor در سان‌فرانسیسکو، از آوریل ۲۰۲۶، قراردادی و ریموت: مدل‌های پیشرفتهٔ AI رو توی Reasoning و Web Research ارزیابی می‌کنه، تسک‌هایی طراحی می‌کنه که نقطه‌ضعفشون رو نشون بده و Ground Truth و Rubric هر کدوم رو هم می‌نویسه.
+PremShop از ۲۰۲۶: فروشگاه آنلاین خودش که از ایده تا راه‌اندازی با خودش بوده و خودش هم می‌گردونتش. Mercor در سان‌فرانسیسکو از آوریل ۲۰۲۶، قراردادی و ریموت: مدل‌های پیشرفتهٔ AI رو توی Reasoning و Web Research ارزیابی می‌کنه، تسک‌هایی طراحی می‌کنه که نقطه‌ضعفشون رو نشون بده و Ground Truth و Rubric هر کدوم رو هم می‌نویسه.
 
 قبلش سال ۲۰۲۵ شش ماه توی Dekamond در تهران بوده، ترکیبی حضوری و ریموت. تقریباً همه‌کارهٔ پایتون تیم بوده: اتوماسیون، جمع‌آوری داده از وب، اسکریپت و ابزار داخلی. برای Kaleri.ai هم قابلیت‌های AI ساخته و هزینهٔ اجرای مدل‌هاش رو حدود ۷۰٪ پایین آورده. سرپرستش اونجا بهش گفته: «هیچ‌وقت لازم نشد چیزی رو دو بار بهت بگم. هیچ‌وقت دست‌خالی برنگشتی. بزرگ‌ترین نقطه‌قوتت؟ این‌که مشکل رو واقعاً حل می‌کنی.» سال ۲۰۲۴ هم شش ماه، که دو ماهش کارآموزی بوده، ریموت برای Arnikup توی یه تیم پنج‌نفره روی بک‌اند یه اپ سفارش غذا کار کرده؛ با Django REST Framework، PostgreSQL، Celery و Redis.
 

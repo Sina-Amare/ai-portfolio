@@ -139,7 +139,7 @@ In three ways. He builds with AI: the AI coding tools he uses are Claude Code, C
 He uses AI coding agents wherever they help, and they write a good part of the code in many of his projects. The process around them is his: he decides what gets built and how, a second agent reviews what the first one wrote, tests have to pass, and he answers for the result. The code is public, so anyone can look at it and judge.
 
 ## What is Sina like to work with?
-People know him for his persistence: he takes work from an idea to a finished product and doesn't leave it halfway. He learns quickly, isn't tied to one tool, and likes a team where everyone learns from each other. His lead at Dekamond told him: "Never had to explain something twice. Never came back empty-handed. Your biggest strength? Being a problem solver."
+People know him for his persistence: he takes work from an idea to a finished product and doesn't leave it halfway. He learns quickly, isn't tied to one tool, and likes a team where everyone learns from each other. His lead at Dekamond told him: "Never had to explain something twice. Never came back empty-handed. Your biggest strength? Being a problem solver." (in Persian: «هیچ‌وقت لازم نشد چیزی رو دو بار بهت بگم. هیچ‌وقت دست‌خالی برنگشتی. بزرگ‌ترین نقطه‌قوتت؟ این‌که مشکل رو واقعاً حل می‌کنی.»)
 
 ## How quickly does Sina deliver and respond?
 Sina usually replies to messages within about a day. He works fast, from a first version to something people can use, and doesn't trade away the tests for speed. For a date on something specific, email him what you need.
