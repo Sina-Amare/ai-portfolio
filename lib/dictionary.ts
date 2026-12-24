@@ -61,7 +61,7 @@ export const dict = {
       number: "03",
       eyebrow: "About",
       title: "A bit about me",
-      bio: "I'm a backend and AI engineer in Tehran. I built my own online shop, PremShop, from the first idea to launch, and now I run it. I know AI from both sides: at work I built agents that review every department for a company's managers, and these days, on contract with Mercor, I evaluate frontier AI models and pin down where they still fail. When I take something on, I look for the root cause and stay with it until it works. I'm also doing a master's in software engineering, and I have time for new projects and roles.",
+      bio: "I'm a backend and AI engineer in Tehran. I built my own online shop, PremShop, from the first idea to launch, and now I run it. I know AI from both sides: at work I built agents that review every department for a company's managers, and these days, on contract with Mercor, I evaluate frontier AI models and pin down where they still fail. I'm also doing a master's in software engineering, and I have time for new projects and roles.",
       strengthsLabel: "What I bring",
       strengths: [
         "Complete web platforms with Django or FastAPI, from the database to the interface",

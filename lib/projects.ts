@@ -196,8 +196,8 @@ export const projects: Project[] = [
         body: "The AI reads a short summary of the page and suggests a selector for each column. ScrapeGPT tries them all on the real page. If one finds nothing, it tries a simpler form when that's safe; if that fails too, the column reaches you switched off, with a warning.",
       },
       {
-        title: "An empty table counts as a failure",
-        body: "If the sample check finds no rows, the full run won't start. A run that ends with no rows is marked as failed, and it says why: nothing matched, every page failed, or the site blocked it.",
+        title: "You can trace every row",
+        body: "Each row keeps a link to the page it came from, and every column shows how completely it was filled. You can judge the data before you export it.",
       },
       {
         title: "After a crash, it picks up where it stopped",
@@ -209,7 +209,7 @@ export const projects: Project[] = [
       },
     ],
     outcomes: [
-      "Every result shows how complete each column is, and each row keeps a link to its source page.",
+      "You choose how many pages it reads, and export to CSV, JSON or Excel.",
       "With a real browser attached, it works a page's own controls, like a Metric and Imperial switch, and reads each version.",
       "Open source (MIT) and self-hosted. You bring your own AI key, and it is stored encrypted.",
     ],
@@ -231,8 +231,8 @@ export const projects: Project[] = [
           body: "مدل یه خلاصهٔ کوتاه از صفحه رو می‌خونه و برای هر ستون یه selector پیشنهاد می‌ده. برنامه همه رو روی خود صفحه امتحان می‌کنه و اگه یکی چیزی پیدا نکنه، تا جایی که بشه ساده‌ترش می‌کنه و دوباره امتحان می‌کنه. باز هم نشد، تیک اون ستون رو برمی‌داره و بهت هشدار می‌ده.",
         },
         {
-          title: "جدول خالی رو نتیجه حساب نمی‌کنه",
-          body: "اگه امتحان اولیه هیچ ردیفی پیدا نکنه، استخراج اصلی شروع نمی‌شه. اگه آخر کار هم ردیفی نباشه، اجرا ناموفق ثبت می‌شه و دلیلش رو می‌بینی: چیزی پیدا نشده، همهٔ صفحه‌ها خطا دادن یا سایت جلوش رو گرفته.",
+          title: "معلومه هر ردیف از کجا اومده",
+          body: "هر ردیف لینک صفحهٔ منبعش رو داره و کنار هر ستون نوشته چقدر کامل پر شده. قبل از دانلود می‌بینی داده‌ای که گرفتی چقدر قابل اعتماده.",
         },
         {
           title: "وسط کار قطع بشه، از همون‌جا ادامه می‌ده",
@@ -244,7 +244,7 @@ export const projects: Project[] = [
         },
       ],
       outcomes: [
-        "کنار هر نتیجه معلومه هر ستون چقدر کامل پر شده و هر ردیف لینک صفحهٔ منبعش رو داره.",
+        "خودت تعیین می‌کنی چند صفحه رو بخونه و خروجی رو CSV، JSON یا Excel می‌گیری.",
         "با مرورگر واقعی هم کار می‌کنه؛ دکمه‌های خود صفحه، مثلاً Metric و Imperial، رو می‌زنه و هر حالت رو جدا می‌خونه.",
         "متن‌بازه (MIT) و روی سیستم خودت اجرا می‌شه، با کلید AI خودت که رمزنگاری‌شده ذخیره می‌شه.",
       ],
