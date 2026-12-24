@@ -48,7 +48,6 @@ const GEMINI_35: Model = {
   id: "gemini-3.5-flash-lite",
   label: "Gemini 3.5 Flash-Lite",
 };
-const GEMINI_36: Model = { via: "google", id: "gemini-3.6-flash", label: "Gemini 3.6 Flash" };
 // Nvidia took the free Nemotron 3 Ultra down (404 on every key, 2026-12-24). The other free
 // OpenRouter models (Particle 1, Gemma 4, GLM 5.3, Intellect 4) were rate-limited upstream.
 const NEMOTRON: Model = {
@@ -61,12 +60,12 @@ const NEMOTRON: Model = {
  * English opens on Groq, the fastest first token (0.2 s). Persian opens on Gemini 3.1, the
  * most natural Persian, then alternates providers, so one provider's bad hour costs one step:
  * Qwen answers in clean Persian in about a second, but its free limit is ~2 questions a minute.
- * GPT-OSS sits behind them because it misreads colloquial Persian («وایب کدری؟» became "web
- * code"), and Gemini 3.6 Flash near the end because it was overloaded most of that day.
+ * GPT-OSS sits behind them because it misreads colloquial Persian («وایب کدری؟» became "web code").
+ * Gemini 3.6 Flash is out: 12-20 s to its first word, and the route moves on after 8.
  */
 const LADDER: Record<Lang, Model[]> = {
-  en: [GPT_OSS, QWEN, GEMINI_31, GEMINI_35, GEMINI_36, NEMOTRON],
-  fa: [GEMINI_31, QWEN, GEMINI_35, GPT_OSS, GEMINI_36, NEMOTRON],
+  en: [GPT_OSS, QWEN, GEMINI_31, GEMINI_35, NEMOTRON],
+  fa: [GEMINI_31, QWEN, GEMINI_35, GPT_OSS, NEMOTRON],
 };
 
 // Round-robin offset so load spreads across keys instead of always hammering the

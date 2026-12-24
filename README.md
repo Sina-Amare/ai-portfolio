@@ -141,8 +141,7 @@ providers whose key is set. The order depends on the answer's language:
 | 2     | **Groq**: Qwen3.8 27B                     | **Groq**: Qwen3.8 27B                     |
 | 3     | **Gemini** 3.1 Flash-Lite                 | **Gemini** 3.5 Flash-Lite                 |
 | 4     | **Gemini** 3.5 Flash-Lite                 | **Groq**: GPT-OSS 120B                    |
-| 5     | **Gemini** 3.6 Flash                      | **Gemini** 3.6 Flash                      |
-| 6     | **OpenRouter** (free): Nemotron 3.5 Super | **OpenRouter** (free): Nemotron 3.5 Super |
+| 5     | **OpenRouter** (free): Nemotron 3.5 Super | **OpenRouter** (free): Nemotron 3.5 Super |
 
 English leads with Groq for the fastest first token; Persian leads with Gemini 3.1, whose Persian
 is the most natural, then alternates providers. Each model is tried on every comma-separated key

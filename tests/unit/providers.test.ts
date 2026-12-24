@@ -31,7 +31,7 @@ describe("chatLadder", () => {
 
     const models = (lang: "en" | "fa") => {
       const ids = chatLadder(lang).map((p) => p.id.split("#")[0]);
-      expect(ids).toHaveLength(2 * 6);
+      expect(ids).toHaveLength(2 * 5);
       return ids.filter((id, i) => id !== ids[i - 1]);
     };
     expect(models("en")).toEqual([
@@ -39,7 +39,6 @@ describe("chatLadder", () => {
       "groq:qwen/qwen3.8-27b",
       "gemini-3.1-flash-lite",
       "gemini-3.5-flash-lite",
-      "gemini-3.6-flash",
       "or:nvidia/nemotron-3.5-super-vl:free",
     ]);
     // Persian opens on the most natural Persian, then alternates providers.
@@ -48,7 +47,6 @@ describe("chatLadder", () => {
       "groq:qwen/qwen3.8-27b",
       "gemini-3.5-flash-lite",
       "groq:openai/gpt-oss-120b",
-      "gemini-3.6-flash",
       "or:nvidia/nemotron-3.5-super-vl:free",
     ]);
   });
