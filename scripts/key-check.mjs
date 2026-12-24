@@ -47,64 +47,72 @@ const chat = (d) => ((d.choices?.[0]?.message?.content ?? "").trim() ? "answered
 const G = "https://generativelanguage.googleapis.com/v1beta/models/";
 
 const jobs = [];
-keys("GOOGLE_GENERATIVE_AI_API_KEY").forEach((k, i) => {
-  const h = { "x-goog-api-key": k };
-  const name = `google#${i} (${tag(k)})`;
-  jobs.push(async () => {
-    const doc = { content: { parts: [{ text: "hello" }] }, outputDimensionality: 768 };
-    await test(`${name} embedding`, `${G}gemini-embedding-001:embedContent`, json(h, doc), (d) =>
-      d.embedding?.values?.length === 768 ? "768 numbers" : "EMPTY",
-    );
-    for (const m of ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemini-3.6-flash"]) {
-      const ask = { contents: [{ parts: [{ text: "Reply with the word OK." }] }] };
-      await test(`${name} ${m}`, `${G}${m}:generateContent`, json(h, ask), (d) =>
-        d.candidates?.[0]?.content?.parts?.some((p) => p.text) ? "answered" : "EMPTY ANSWER",
-      );
-    }
-  });
-});
-const openai = (provider, env, url, models) =>
-  keys(env).forEach((k, i) => {
-    jobs.push(async () => {
-      for (const model of models) {
-        const ask = {
-          model,
-          messages: [{ role: "user", content: "Reply with the word OK." }],
-          max_tokens: 200,
-        };
-        if (provider === "openrouter") ask.reasoning = { effort: "none" };
-        await test(
-          `${provider}#${i} (${tag(k)}) ${model}`,
-          url,
-          json({ authorization: `Bearer ${k}` }, ask),
-          chat,
-        );
-      }
+const g = keys("GOOGLE_GENERATIVE_AI_API_KEY");
+const gemini = (i, m) => () =>
+  test(
+    `google#${i} (${tag(g[i])}) ${m}`,
+    `${G}${m}:generateContent`,
+    json(
+      { "x-goog-api-key": g[i] },
+      { contents: [{ parts: [{ text: "Reply with the word OK." }] }] },
+    ),
+    (d) => (d.candidates?.[0]?.content?.parts?.some((p) => p.text) ? "answered" : "EMPTY ANSWER"),
+  );
+g.forEach((_, i) => jobs.push(gemini(i, "gemini-3.6-flash")));
+if (g[1]) jobs.push(gemini(1, "gemini-3.1-flash-lite"));
+jobs.push(async () => {
+  const k = keys("OPENROUTER_API_KEY")[0];
+  const h = { authorization: `Bearer ${k}`, "content-type": "application/json" };
+  const base = "https://openrouter.ai/api/v1/";
+  const ask = async (model) => {
+    const t0 = Date.now();
+    const r = await fetch(`${base}chat/completions`, {
+      method: "POST",
+      headers: h,
+      signal: AbortSignal.timeout(25_000),
+      body: JSON.stringify({
+        model,
+        max_tokens: 220,
+        reasoning: { effort: "none" },
+        messages: [
+          {
+            role: "system",
+            content:
+              "Answer in friendly colloquial Iranian Persian (محاوره‌ای), two short sentences.",
+          },
+          {
+            role: "user",
+            content:
+              "PremShop چیه؟ (فروشگاه آنلاین اشتراک دیجیتال و گیفت‌کارت که خودم از صفر ساختم و می‌گردونمش)",
+          },
+        ],
+      }),
     });
-  });
-openai("groq", "GROQ_API_KEY", "https://api.groq.com/openai/v1/chat/completions", [
-  "openai/gpt-oss-120b",
-  "qwen/qwen3.8-27b",
-]);
-openai("openrouter", "OPENROUTER_API_KEY", "https://openrouter.ai/api/v1/chat/completions", [
-  "nvidia/nemotron-3.5-super-vl:free",
-  "nvidia/nemotron-3-ultra-550b-a55b:free",
-]);
-keys("TELEGRAM_BOT_TOKEN").forEach((t) => {
-  const api = `https://api.telegram.org/bot${t}/`;
-  const chatId = encodeURIComponent(process.env.TELEGRAM_CHAT_ID ?? "");
-  jobs.push(() => test("telegram bot token", `${api}getMe`, {}, () => "bot found"));
-  jobs.push(() =>
-    test("telegram chat id", `${api}getChat?chat_id=${chatId}`, {}, () => "chat reachable"),
+    const d = await r.json().catch(() => ({}));
+    const text = d.choices?.[0]?.message?.content ?? `ERROR ${d.error?.message ?? ""}`;
+    console.log(
+      `[keys] or ${model} | ${r.status} ${((Date.now() - t0) / 1000).toFixed(1)}s | ${text.replace(/\s+/g, " ").slice(0, 260)}`,
+    );
+  };
+  const all = (await (await fetch(`${base}models`)).json()).data.map((m) => m.id);
+  const free = all.filter((id) => id.endsWith(":free"));
+  console.log(`[keys] free models: ${free.join(", ")}`);
+  console.log(
+    `[keys] ultra ids: ${all.filter((id) => /nemotron.*ultra/.test(id)).join(", ") || "none"}`,
+  );
+  const pick = free
+    .filter((id) => !/coder|code|guard|safety|embed|rerank|vision|audio/.test(id))
+    .slice(0, 9);
+  await ask("nvidia/nemotron-3-ultra-550b-a55b:free").catch((e) =>
+    console.log("[keys] or ultra", e.name),
+  );
+  await Promise.all(
+    pick.map((m) => ask(m).catch((e) => console.log(`[keys] or ${m} | ${e.name}`))),
   );
 });
-for (const n of [
-  "GOOGLE_GENERATIVE_AI_API_KEY",
-  "GROQ_API_KEY",
-  "OPENROUTER_API_KEY",
-  "TELEGRAM_BOT_TOKEN",
-])
-  console.log(`[keys] ${n}: ${keys(n).length} set`);
-await Promise.race([Promise.all(jobs.map((j) => j())), wait(240_000)]);
+await Promise.race([
+  Promise.all(jobs.map((j) => j().catch((e) => console.log("[keys]", e.name)))),
+  wait(110_000),
+]);
 console.log("[keys] done");
 process.exit(0);
