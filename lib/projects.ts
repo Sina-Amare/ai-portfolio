@@ -66,27 +66,26 @@ export const projects: Project[] = [
     role: "I'm the founder. I came up with the idea, designed the product, built the storefront, the admin panel and the Telegram bot, launched it, and run it day to day.",
     highlights: [
       {
-        title: "From the first visit to the renewal",
-        body: "A search that understands the different ways people type Persian, sign-in with a one-time code, cart, checkout, order tracking, warranty claims, refunds, reviews and renewals. It is one complete system, designed and built by me.",
+        title: "From the first order to the renewal",
+        body: "Cart, checkout, order tracking, delivery, warranty claims, refunds, reviews and renewals work as one system. A buyer can renew a subscription with one click and gets a reminder before it ends.",
       },
       {
-        title: "Money and stock always add up",
-        body: "The price, the stock and the discount are worked out again at the moment of purchase and saved together. PostgreSQL has its own rules for refunds, so a mistake in the code can't pay back more than the customer paid.",
+        title: "A search made for Persian typing",
+        body: "People type the same Persian word in different ways: with Arabic letters, without half-spaces, with Persian or English digits, with a small typo. The search is built to find the product anyway.",
       },
       {
-        title: "Customers' details stay private",
-        body: "What a customer receives is stored encrypted and opens only with a one-time code. Every access is recorded, mine included, and old details are deleted on a schedule.",
+        title: "The shop in Telegram",
+        body: "Buyers can sign in with Telegram and follow their orders in the bot. News about an order goes to Telegram first, and to email if it doesn't get through.",
       },
       {
-        title: "Every release has a way back",
-        body: "GitHub Actions tests each change and rehearses the release with Docker: a new version goes up, the previous one is brought back, and a backup is restored. If a release goes wrong, the way back has already been tried.",
+        title: "Built for one person to run",
+        body: "Products, orders, refunds, reviews and reports share one panel. Campaigns start on schedule, reminders go out on their own, and new orders can be paused for a holiday.",
       },
     ],
     outcomes: [
       "Launched and open at premshop.ir.",
-      "One panel for products, orders, payments, refunds, reviews and reports.",
-      "A Telegram bot that keeps customers posted on their orders.",
-      "Thousands of automated tests on every change, many of them in a real browser.",
+      "The delivery time and the warranty are clear before anyone pays.",
+      "Every change is tested with GitHub Actions and shipped with Docker.",
     ],
     architecture: [
       "Cart",
@@ -99,30 +98,29 @@ export const projects: Project[] = [
     fa: {
       problem:
         "بیشتر سرویس‌های خارجی پولشون رو به دلار می‌گیرن و خریدار ایرانی تومان داره. یه فروشگاه می‌تونه این وسط کار رو راه بندازه، ولی خریدار نگرانه که پول بده و چیزی دستش نرسه. برای همین موقع ساختنش اعتماد خریدار از همه‌چیز مهم‌تر بود: زمان تحویل و گارانتی قبل از پرداخت معلومه، سفارش قدم‌به‌قدم پیگیری می‌شه و اطلاعات اکانت امن به دست خریدار می‌رسه.",
-      role: "بنیان‌گذارشم. ایده‌ش مال خودم بود، محصول رو خودم طراحی کردم، ویترین و پنل مدیریت و ربات تلگرامش رو ساختم، راهش انداختم و هر روز هم خودم می‌گردونمش.",
+      role: "ایده‌ش از خودم بود. محصول رو طراحی کردم، سایت و پنل مدیریت و ربات تلگرامش رو ساختم و الان هم می‌گردونمش.",
       highlights: [
         {
-          title: "از اولین بازدید تا تمدید",
-          body: "جستجویی که مدل‌های مختلف فارسی نوشتن رو می‌فهمه، ورود با کد یک‌بارمصرف، سبد خرید، ثبت و پیگیری سفارش، گارانتی، بازپرداخت، نظر خریدارها و تمدید. یه سیستم کامله که از اول تا آخرش رو خودم طراحی کردم و ساختم.",
+          title: "از سفارش تا تمدید",
+          body: "سبد خرید، ثبت و پیگیری سفارش، تحویل، گارانتی، بازپرداخت، نظر خریدارها و تمدید همه توی یه سیستمه. خریدار اشتراکش رو با یه کلیک تمدید می‌کنه و قبل از تموم شدنش هم یادآوری می‌گیره.",
         },
         {
-          title: "حساب پول و موجودی همیشه درسته",
-          body: "قیمت، موجودی و تخفیف لحظهٔ خرید دوباره حساب می‌شن و با هم ثبت می‌شن. بازپرداخت رو هم خود PostgreSQL کنترل می‌کنه؛ حتی اگه یه جای کد اشتباه باشه، بیشتر از پولی که خریدار داده برنمی‌گرده.",
+          title: "جستجویی که فارسی تایپ کردن رو می‌فهمه",
+          body: "هر کسی یه جور تایپ می‌کنه: با حروف عربی، بدون نیم‌فاصله، با عدد فارسی یا انگلیسی، با یه غلط کوچیک. جستجو طوری ساخته شده که با همهٔ این‌ها محصول رو پیدا کنه.",
         },
         {
-          title: "اطلاعات خریدار محرمانه می‌مونه",
-          body: "چیزی که خریدار تحویل می‌گیره رمزنگاری‌شده ذخیره می‌شه و فقط با کد یک‌بارمصرف باز می‌شه. هر کسی بازش کنه ثبت می‌شه، حتی خودم. مهلتش هم که تموم بشه، پاک می‌شه.",
+          title: "فروشگاه توی تلگرام",
+          body: "خریدار می‌تونه با تلگرام وارد بشه و سفارشش رو توی همون ربات دنبال کنه. خبر سفارش اول به تلگرام می‌ره و اگه نرسه، ایمیل می‌شه.",
         },
         {
-          title: "هر نسخه راه برگشت داره",
-          body: "هر تغییر اول با GitHub Actions تست می‌شه و انتشارش هم با Docker تمرین می‌شه: نسخهٔ جدید بالا میاد، نسخهٔ قبلی برمی‌گرده و یه بکاپ بازیابی می‌شه. اگه یه روز نسخه‌ای مشکل داشته باشه، راه برگشتش از قبل امتحان شده.",
+          title: "یه نفر می‌تونه اداره‌ش کنه",
+          body: "محصول، سفارش، بازپرداخت، نظر خریدارها و گزارش‌ها توی یه پنله. کمپین‌ها سر وقت شروع می‌شن، یادآوری‌ها خودکار می‌رن و برای تعطیلات هم می‌شه ثبت سفارش رو نگه داشت.",
         },
       ],
       outcomes: [
         "راه افتاده و روی premshop.ir بازه.",
-        "یه پنل برای همه‌چیز: محصول، سفارش، پرداخت، بازپرداخت، نظر خریدارها و گزارش.",
-        "یه ربات تلگرام که مشتری رو از وضعیت سفارشش باخبر می‌کنه.",
-        "هزاران تست خودکار که با هر تغییر اجرا می‌شن، خیلی‌هاشون توی مرورگر واقعی.",
+        "زمان تحویل و گارانتی قبل از پرداخت معلومه.",
+        "هر تغییر با GitHub Actions تست می‌شه و با Docker منتشر می‌شه.",
       ],
       architecture: [
         "سبد خرید",
@@ -214,7 +212,6 @@ export const projects: Project[] = [
       "Every result shows how complete each column is, and each row keeps a link to its source page.",
       "With a real browser attached, it works a page's own controls, like a Metric and Imperial switch, and reads each version.",
       "Open source (MIT) and self-hosted. You bring your own AI key, and it is stored encrypted.",
-      "More than 750 automated tests.",
     ],
     architecture: [
       "Paste a link",
@@ -250,7 +247,6 @@ export const projects: Project[] = [
         "کنار هر نتیجه معلومه هر ستون چقدر کامل پر شده و هر ردیف لینک صفحهٔ منبعش رو داره.",
         "با مرورگر واقعی هم کار می‌کنه؛ دکمه‌های خود صفحه، مثلاً Metric و Imperial، رو می‌زنه و هر حالت رو جدا می‌خونه.",
         "متن‌بازه (MIT) و روی سیستم خودت اجرا می‌شه، با کلید AI خودت که رمزنگاری‌شده ذخیره می‌شه.",
-        "بیشتر از ۷۵۰ تست خودکار داره.",
       ],
       architecture: [
         "لینک صفحه",
@@ -325,7 +321,6 @@ export const projects: Project[] = [
       },
     ],
     outcomes: [
-      "More than 300 automated tests run on every push.",
       "It installs on a phone from the browser, and the guide covers running it on a small server, a home computer, a Raspberry Pi or an Android phone.",
       "By default it only listens on your own machine, and it refuses to open to a network without HTTPS.",
       "It's open source under the MIT license.",
@@ -361,7 +356,6 @@ export const projects: Project[] = [
         },
       ],
       outcomes: [
-        "با هر push بیشتر از ۳۰۰ تست خودکار اجرا می‌شه.",
         "از مرورگر روی گوشی نصب می‌شه و راهنماش می‌گه چطور روی یه سرور کوچیک، کامپیوتر خونه، رزبری‌پای یا گوشی اندرویدی اجراش کنی.",
         "در حالت عادی فقط روی دستگاه خودت باز می‌شه و بدون HTTPS روی شبکه بالا نمیاد.",
         "متن‌بازه، با مجوز MIT.",
@@ -443,7 +437,6 @@ export const projects: Project[] = [
     ],
     outcomes: [
       "Published on Firefox Add-ons, free and open source (MIT).",
-      "More than 450 automated tests run on every change, over 100 of them in a real browser.",
       "The same code builds for Firefox, Chrome and Edge, and automatic checks build all three each time.",
     ],
     architecture: [
@@ -478,7 +471,6 @@ export const projects: Project[] = [
       ],
       outcomes: [
         "روی Firefox Add-ons منتشر شده، هم رایگانه هم متن‌باز (MIT).",
-        "با هر تغییر، بیشتر از ۴۵۰ تست خودکار اجرا می‌شه که بیشتر از ۱۰۰تاش توی مرورگر واقعیه.",
         "نسخه‌های Firefox و Chrome و Edge از یک کد ساخته می‌شن و با هر تغییر، ساخت هر سه‌تاشون هم چک می‌شه.",
       ],
       architecture: ["درخواست خام", "زدن دکمه", "سرویس AI خودت", "مقایسه", "تأیید", "درج و بررسی"],

@@ -61,7 +61,7 @@ export const dict = {
       number: "03",
       eyebrow: "About",
       title: "A bit about me",
-      bio: "I'm a backend and AI engineer in Tehran. I built my own online shop, PremShop, from the first idea to launch, and now I run it. I know AI from both sides: at work I built agents that review every department for a company's managers, and these days, on contract with Mercor, I look for the questions even strong models get wrong. When I take something on, I look for the root cause and stay with it until it works. I'm also doing a master's in software engineering, and I have time for new projects and roles.",
+      bio: "I'm a backend and AI engineer in Tehran. I built my own online shop, PremShop, from the first idea to launch, and now I run it. I know AI from both sides: at work I built agents that review every department for a company's managers, and these days, on contract with Mercor, I evaluate frontier AI models and pin down where they still fail. When I take something on, I look for the root cause and stay with it until it works. I'm also doing a master's in software engineering, and I have time for new projects and roles.",
       strengthsLabel: "What I bring",
       strengths: [
         "Complete web platforms with Django or FastAPI, from the database to the interface",
@@ -96,7 +96,7 @@ export const dict = {
           place: "San Francisco, remote",
           href: "",
           now: true,
-          note: "I write questions that show where leading AI models fail in web research and complex reasoning, with the reference answers and grading criteria.",
+          note: "I evaluate frontier AI models on complex reasoning and web research: I design tasks that expose where they fail, and write the ground-truth answers and scoring rubrics.",
         },
         {
           role: "Software Developer",
@@ -257,7 +257,7 @@ export const dict = {
       number: "۰۳",
       eyebrow: "دربارهٔ من",
       title: "کمی دربارهٔ من",
-      bio: "سینام، مهندس بک‌اند و AI، ساکن تهران. فروشگاه PremShop رو خودم از صفر ساختم و الان هم خودم می‌گردونمش؛ کارش فروش اشتراک دیجیتاله. با AI از دو طرف سروکار دارم: سر کار ایجنت‌هایی ساختم که وضع همهٔ دپارتمان‌ها رو برای مدیرها تحلیل می‌کنن، و این روزها قراردادی با Mercor دنبال سؤال‌هایی می‌گردم که مدل‌های قوی هنوز از پسشون برنمیان. ارشد نرم‌افزار هم می‌خونم. کاری رو که شروع کنم، تا دست آدم‌ها نرسه ول نمی‌کنم. اگه پروژه یا موقعیت کاری خوبی داری، وقتش رو دارم.",
+      bio: "سینام، مهندس بک‌اند و AI، ساکن تهران. فروشگاه PremShop رو خودم از صفر ساختم و الان هم خودم می‌گردونمش؛ کارش فروش اشتراک دیجیتاله. با AI از دو طرف سروکار دارم: سر کار ایجنت‌هایی ساختم که وضع همهٔ دپارتمان‌ها رو برای مدیرها تحلیل می‌کنن، و این روزها قراردادی با Mercor مدل‌های پیشرفتهٔ AI رو ارزیابی می‌کنم تا معلوم بشه هنوز کجا کم میارن. ارشد نرم‌افزار هم می‌خونم. کاری رو که شروع کنم، تا دست آدم‌ها نرسه ول نمی‌کنم. اگه پروژه یا موقعیت کاری خوبی داری، وقتش رو دارم.",
       strengthsLabel: "توی کار چه چیزهایی بلدم؟",
       strengths: [
         "ساختن یه سایت یا سرویس کامل با Django و FastAPI، از دیتابیس تا ظاهر کار",
@@ -277,7 +277,7 @@ export const dict = {
       experienceLabel: "سابقهٔ کاری",
       experience: [
         {
-          role: "بنیان‌گذار و مهندس نرم‌افزار",
+          role: "توسعه‌دهندهٔ نرم‌افزار، کسب‌وکار شخصی",
           org: "PremShop",
           period: "۲۰۲۶ · اکنون",
           place: "تهران",
@@ -292,7 +292,7 @@ export const dict = {
           place: "سان‌فرانسیسکو، دورکاری",
           href: "",
           now: true,
-          note: "سؤال‌هایی می‌نویسم که مدل‌های قوی AI توشون گیر می‌کنن، بیشتر دربارهٔ تحقیق توی وب و استدلال پیچیده. جواب درست و معیار نمره دادنش رو هم خودم می‌نویسم.",
+          note: "مدل‌های پیشرفتهٔ AI رو توی Reasoning و Web Research ارزیابی می‌کنم. تسک‌هایی طراحی می‌کنم که نقطه‌ضعفشون رو نشون بده و Ground Truth و Rubric هر کدوم رو هم خودم می‌نویسم.",
         },
         {
           role: "توسعه‌دهندهٔ نرم‌افزار",

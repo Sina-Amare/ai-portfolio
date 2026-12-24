@@ -111,6 +111,7 @@
       }
       .link {
         color: #9a5b0e;
+        white-space: nowrap;
       }
     </style>
   </head>
@@ -138,7 +139,7 @@
         <p>
           I’m a backend and AI engineer, and I learn best by building. People know me for being
           persistent: when something doesn’t work, I keep at it until I know why and it’s fixed. I’m
-          looking for a team or project with hard problems I can own from start to finish.
+          looking for hard problems I can own from start to finish.
         </p>
       </section>
 
@@ -160,13 +161,10 @@
               run the business.
             </li>
             <li>
-              Built the full platform with Python, Django, PostgreSQL and Redis: storefront,
-              customer accounts, checkout, order management, admin panel and a Telegram bot.
+              Built the full flow with Django, PostgreSQL and Redis, from checkout to delivery,
+              warranty claims and renewals.
             </li>
-            <li>Protected customer data with encryption, access logging and tested backups.</li>
-            <li>
-              Set up automated testing with GitHub Actions and Docker deployment with rollback.
-            </li>
+            <li>Built the admin panel and a Telegram bot where customers follow their orders.</li>
           </ul>
         </div>
 
@@ -175,10 +173,12 @@
           <p class="meta">Apr 2026 – Present · San Francisco, CA, USA (Remote)</p>
           <ul>
             <li>
-              Write challenging questions that show where leading AI models fail in web research and
-              complex reasoning.
+              Evaluate frontier AI models on complex reasoning and web research, designing tasks
+              that expose where they fail.
             </li>
-            <li>Prepare the reference answers and grading criteria used to score the models.</li>
+            <li>
+              Write the ground-truth answers and scoring rubrics the models are measured against.
+            </li>
           </ul>
         </div>
 
@@ -223,35 +223,40 @@
         <h2>Projects</h2>
         <ul class="projects">
           <li>
-            <b>AI Agents for Business Analysis and Research (private company systems):</b> analyze
-            every department against predefined business criteria, write reports with
-            recommendations for managers, and turn daily posts on X into short briefs with sources.
-            Built with LangGraph and a custom MCP server.
+            <b>AI Agents for Business Analysis (private company project):</b> measure every
+            department against predefined business criteria and tell managers what changed and what
+            to do next, with no report put together by hand. LangGraph, custom MCP server.
           </li>
           <li>
-            <b>ScrapeGPT:</b> web app that turns web pages into structured data, with AI suggesting
-            what to extract. Python, FastAPI, PostgreSQL, React.
+            <b>AI Research Agent (private company project):</b> follows a team’s topics on X and
+            sends a daily brief with sources.
+          </li>
+          <li>
+            <b>ScrapeGPT:</b> gets data from websites without writing a scraper. AI finds the fields
+            and exports to Excel, CSV or JSON; if a site changes, it reports a failure instead of an
+            empty file. Python, FastAPI, React.
             <a class="link" href="https://github.com/Sina-Amare/scrape-gpt"
               >github.com/Sina-Amare/scrape-gpt</a
             >
           </li>
           <li>
-            <b>RubricEval:</b> AI code review tool that scores code against custom criteria and
-            shows the evidence for each score. Python, FastAPI, Next.js.
+            <b>RubricEval:</b> AI code review that isn’t a matter of opinion: criteria are set
+            first, every score quotes the code, and fixed rules make the final decision. Python,
+            FastAPI, Next.js.
             <a class="link" href="https://github.com/Sina-Amare/rubric-eval"
               >github.com/Sina-Amare/rubric-eval</a
             >
           </li>
           <li>
-            <b>PromptAmp:</b> browser extension, published on Firefox Add-ons, that turns rough
-            drafts into clear AI prompts. TypeScript.
+            <b>PromptAmp:</b> turns a rough request into a clear prompt right in the text box, and
+            changes nothing until the user accepts. Published on Firefox Add-ons. TypeScript.
             <a class="link" href="https://github.com/Sina-Amare/promptamp"
               >github.com/Sina-Amare/promptamp</a
             >
           </li>
           <li>
             <b>AI Assistant on <a href="https://sinaamareh.ir">sinaamareh.ir</a>:</b> answers
-            visitor questions in English and Persian. RAG, Next.js.
+            visitors in English and Persian, from verified notes only. RAG, Next.js.
           </li>
         </ul>
       </section>
