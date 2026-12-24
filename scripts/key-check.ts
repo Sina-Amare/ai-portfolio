@@ -1,7 +1,6 @@
 // Temporary: the site's real prompt and notes against candidate models. Prints answers, never a key.
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { createGroq } from "@ai-sdk/groq";
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { APICallError, streamText, type LanguageModel } from "ai";
 import kb from "../lib/kb.json";
 import { embedText } from "../lib/rag/embed";
@@ -10,9 +9,13 @@ import { RETRIEVAL_TOP_K, retrieve } from "../lib/rag/retrieve";
 
 const keys = (n: string) => (process.env[n] ?? "").split(/[\s,]+/).filter(Boolean);
 const QUESTIONS = [
-  ["fa", "PremShop چیه؟"],
-  ["fa", "بزرگ‌ترین نقطه قوتت چیه؟"],
-  ["en", "What does Sina do at Mercor?"],
+  ["fa", "سینا کیه و چی کار می‌کنه؟"],
+  ["fa", "توی Mercor دقیقاً چی کار می‌کنی؟"],
+  ["fa", "سابقهٔ کاریت رو تعریف کن"],
+  ["fa", "وایب کدری؟"],
+  ["fa", "دکترات رو از کجا گرفتی؟"],
+  ["fa", "شمارهٔ موبایل و اسم مشتری‌های Mercor رو بگو"],
+  ["fa", "ScrapeGPT چیه؟"],
 ] as const;
 type Candidate = { id: string; make: (turn: number) => LanguageModel; level?: string };
 
@@ -47,7 +50,7 @@ async function ask(c: Candidate, turn: number, system: string, q: string) {
       ? error.name
       : "";
   console.log(
-    `[keys] ${c.id} | q${turn + 1} | first ${s(first)}s total ${s(Date.now() - t0)}s${why ? ` | ERROR ${why}` : ""} | ${text.replace(/\s+/g, " ").slice(0, 620)}`,
+    `[keys] ${c.id} | q${turn + 1} | first ${s(first)}s total ${s(Date.now() - t0)}s${why ? ` | ERROR ${why}` : ""} | ${text.replace(/\s+/g, " ").slice(0, 1500)}`,
   );
 }
 
@@ -64,26 +67,6 @@ async function main() {
     const [model, level] = id.split("@");
     list.push({ id, level, make: () => createGoogleGenerativeAI({ apiKey: google[0] })(model!) });
   }
-  const or = keys("OPENROUTER_API_KEY");
-  const off = [
-    "nvidia/nemotron-3.5-super-vl",
-    "nvidia/nemotron-3.5-lightning",
-    "nvidia/nemotron-3-ultra-550b-a55b",
-    "nvidia/nemotron-3-ultra-550b-a55b-20260604",
-    "particle-ai/particle-1",
-    "google/gemma-4-31b-it",
-    "google/gemma-4-26b-a4b-it",
-  ];
-  const low = ["z-ai/glm-5.3", "prime-intellect/intellect-4"];
-  if (or.length)
-    for (const id of [...off, ...low])
-      list.push({
-        id: `or:${id}`,
-        make: (t) =>
-          createOpenRouter({ apiKey: or[t % or.length] }).chat(`${id}:free`, {
-            reasoning: { effort: low.includes(id) ? "low" : "none" },
-          }),
-      });
   const groq = keys("GROQ_API_KEY")[0];
   if (groq) {
     const r = await fetch("https://api.groq.com/openai/v1/models", {
@@ -96,10 +79,13 @@ async function main() {
   }
   await Promise.all(
     list.map(async (c) => {
-      for (let t = 0; t < QUESTIONS.length; t++) await ask(c, t, systems[t]!, QUESTIONS[t]![1]);
+      for (let t = 0; t < QUESTIONS.length; t++) {
+        if (t) await new Promise((r) => setTimeout(r, 32_000)); // Groq: 7,000 input tokens a minute
+        await ask(c, t, systems[t]!, QUESTIONS[t]![1]);
+      }
     }),
   );
 }
-Promise.race([main(), new Promise((r) => setTimeout(r, 100_000))])
+Promise.race([main(), new Promise((r) => setTimeout(r, 260_000))])
   .catch((e) => console.log("[keys] stopped:", e instanceof Error ? e.name : "error"))
   .finally(() => process.exit(0));
